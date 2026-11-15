@@ -179,7 +179,6 @@ Airports definitions. An object (key = ICAO code)
   Each definition requires `callsign` and `suffixes` (an array); `prefixes` is optional.
 - `elevationFt`: Airport elevation in feets
 - `briefing`: This airport briefing link
-- `ctaf`: Airport CTAF frequency
 - `runways`: Runways configuration
     - `name`
     - `similar`

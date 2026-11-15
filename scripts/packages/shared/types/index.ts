@@ -55,7 +55,6 @@ export interface Airport {
     callsigns?: AirportCallsignDefinition[];
     elevationFt?: number;
     briefing?: string;
-    ctaf?: string;
     runways?: Array<string | RunwayDefinition>;
 }
 
@@ -67,6 +66,7 @@ export interface AirportCompiled extends Omit<Airport, 'runways' | 'positions'> 
     division: string;
     subdivision?: string;
     fir: string;
+    ctaf?: string;
 
     positions?: Array<PositionReference | { icao: string }>;
 }

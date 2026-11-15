@@ -115,10 +115,6 @@
         "type": "string",
         "description": "Airport briefing link"
       },
-      "ctaf": {
-        "type": "string",
-        "description": "Airport CTAF frequency"
-      },
       "runways": {
         "type": "array",
         "minItems": 1,
