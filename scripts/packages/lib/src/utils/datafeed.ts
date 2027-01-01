@@ -33,8 +33,8 @@ export function fetchDatafeed(this: OpenMapDataState): Promise<RequiredDatafeed>
         }
 
         assertActive(this)
-        if (!Array.isArray(data?.controllers)) {
-            throw new OpenMapDataError('Invalid datafeed: expected a controllers array')
+        if (!Array.isArray(data?.controllers) || !Array.isArray(data.atis)) {
+            throw new OpenMapDataError('Invalid datafeed: expected controllers and atis arrays')
         }
         this.datafeed = data
 

@@ -1,3 +1,4 @@
+import {isDeepStrictEqual} from "node:util";
 import type {CompileContext} from "../compile.ts";
 import type {
     Airport,
@@ -78,7 +79,16 @@ export function processPositions(positions: Positions, context: CompileContext) 
 
         const positionId = getId(id, 'position', context);
 
-        if (context.positions[positionId]) throw new Error(`Duplicate position ${id} (${positionId})`);
+        const existing = context.positions[positionId]
+        if (existing) {
+            // A division-level position can be shared across divisions. Keep one ID
+            // for the common owner, but reject conflicting definitions and local duplicates.
+            if (!context.currentFir && existing.division !== context.currentDivision && !position.parent && !existing.parent) {
+                const {id: _, division, subdivision, fir, parent, resolvedParent, sectors, ...definition} = existing
+                if (isDeepStrictEqual(definition, position)) continue
+            }
+            throw new Error(`Duplicate position ${id} (${positionId})`);
+        }
 
         context.positions[positionId] = {
             ...position,
@@ -99,6 +109,8 @@ export function processPositions(positions: Positions, context: CompileContext) 
 }
 
 export function processAirports(airports: Airports, context: CompileContext) {
+    const division = context.divisions[context.currentDivision]
+    const subdivision = context.currentSubdivision ? division?.subdivisions?.[context.currentSubdivision] : undefined
     for (let icao in airports) {
         if (icao === '$schema') continue
 
@@ -127,7 +139,7 @@ export function processAirports(airports: Airports, context: CompileContext) {
             runways: airport.runways?.map(x => typeof x === 'string' ? {name: x} : x),
             positions: [],
             resolvedPositions: [],
-            callsigns: airport.callsigns ?? context.divisions[context.currentDivision]?.callsigns,
+            callsigns: airport.callsigns ?? subdivision?.callsigns ?? division?.callsigns,
         }
 
         for (let subPosition of airport?.positions ?? []) {

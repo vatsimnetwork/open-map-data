@@ -1,0 +1,20 @@
+{
+  "NWC": {
+    "callsign": "North Western Russia Control",
+    "suffixes": [
+      "FSS"
+    ],
+    "prefixes": [
+      "RU-NWC"
+    ]
+  },
+  "BICC": {
+    "name": "Iceland Radio",
+    "prefixes": [
+      "BICC"
+    ],
+    "suffixes": [
+      "FSS"
+    ]
+  }
+}

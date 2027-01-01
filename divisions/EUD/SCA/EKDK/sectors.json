@@ -1,0 +1,90 @@
+{
+  "EKDK": {
+    "volumes": [
+      "EKDK"
+    ],
+    "positions": [
+      "EKDK"
+    ]
+  },
+  "EKDK-E": {
+    "volumes": [
+      "EKDK-E"
+    ],
+    "positions": [
+      "EKDK-E",
+      "EKDK_B",
+      "EKDK_C",
+      "EKDK_D",
+      "EKDK_E",
+      "EKDK_I",
+      "EKDK_UA",
+      "EKDK_UC"
+    ]
+  },
+  "EKDK-L": {
+    "volumes": [
+      "EKDK-L"
+    ],
+    "positions": [
+      "EKDK-L"
+    ]
+  },
+  "EKDK-W": {
+    "volumes": [
+      "EKDK-W"
+    ],
+    "positions": [
+      "EKDK-W",
+      "EKDK_N"
+    ]
+  },
+  "EKAH-APP": {
+    "volumes": [
+      "EKAH-APP"
+    ],
+    "positions": [
+      "EKAH-APP"
+    ]
+  },
+  "EKBI-APP": {
+    "volumes": [
+      "EKBI-APP"
+    ],
+    "positions": [
+      "EKBI-APP"
+    ]
+  },
+  "EKCH-APP": {
+    "volumes": [
+      "EKCH-APP"
+    ],
+    "positions": [
+      "EKCH-APP"
+    ]
+  },
+  "EKKA-APP": {
+    "volumes": [
+      "EKKA-APP"
+    ],
+    "positions": [
+      "EKKA-APP"
+    ]
+  },
+  "EKSP-APP": {
+    "volumes": [
+      "EKSP-APP"
+    ],
+    "positions": [
+      "EKSP-APP"
+    ]
+  },
+  "EKYT-APP": {
+    "volumes": [
+      "EKYT-APP"
+    ],
+    "positions": [
+      "EKYT-APP"
+    ]
+  }
+}

@@ -50,5 +50,31 @@
       111.732575,
       16.798906
     ]
+  },
+  "ZJSY-SAN1": {
+    "name": "Sanya ACC North 1 Sector - Sanya FIR - Sanya",
+    "prefixes": [
+      "ZJSY_N1"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      110.259774,
+      21.427439
+    ]
+  },
+  "ZJSY-SAS": {
+    "name": "Sanya ACC South Sector - Sanya FIR - Sanya",
+    "prefixes": [
+      "ZJSY_S"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      111.732575,
+      16.798906
+    ]
   }
 }

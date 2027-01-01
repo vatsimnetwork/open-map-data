@@ -1,0 +1,754 @@
+{
+  "EKVG": {
+    "name": "Soervaag-Vagar",
+    "coordinate": [
+      -7.277219,
+      62.063628
+    ]
+  },
+  "EKAB": {
+    "name": "Arnborg",
+    "coordinate": [
+      9.0125,
+      56.011944
+    ]
+  },
+  "EKAC": {
+    "name": "Aarhus Vandflyveplads",
+    "coordinate": [
+      10.255556,
+      56.143056
+    ]
+  },
+  "EKAE": {
+    "name": "Aeroe",
+    "coordinate": [
+      10.456403,
+      54.852597
+    ]
+  },
+  "EKAF": {
+    "name": "A6A",
+    "coordinate": [
+      3.992722,
+      55.790433
+    ]
+  },
+  "EKAH": {
+    "name": "Aarhus",
+    "coordinate": [
+      10.619008,
+      56.300017
+    ]
+  },
+  "EKAL": {
+    "name": "Aalborg Hems",
+    "coordinate": [
+      9.859056,
+      57.047017
+    ]
+  },
+  "EKAN": {
+    "name": "Syd Arne Nord",
+    "coordinate": [
+      4.219167,
+      56.095833
+    ]
+  },
+  "EKAO": {
+    "name": "Aeroe Heliport",
+    "coordinate": [
+      10.398333,
+      54.890556
+    ]
+  },
+  "EKAR": {
+    "name": "Syd Arne",
+    "coordinate": [
+      4.2304,
+      56.080281
+    ]
+  },
+  "EKAT": {
+    "name": "Anholt Island Station",
+    "coordinate": [
+      11.55,
+      56.7
+    ]
+  },
+  "EKAV": {
+    "name": "Avno Danish AFB",
+    "coordinate": [
+      11.78306,
+      55.08306
+    ]
+  },
+  "EKBH": {
+    "name": "Bolhede Flyveplads",
+    "coordinate": [
+      8.754167,
+      55.6325
+    ]
+  },
+  "EKBI": {
+    "name": "Billund",
+    "coordinate": [
+      9.151778,
+      55.740322
+    ]
+  },
+  "EKBR": {
+    "name": "Braedstrup",
+    "coordinate": [
+      9.653333,
+      55.943611
+    ]
+  },
+  "EKCB": {
+    "name": "Aarslev",
+    "coordinate": [
+      10.081111,
+      56.134444
+    ]
+  },
+  "EKCC": {
+    "name": "Koebenhavn Vandflyveplads",
+    "coordinate": [
+      12.627778,
+      55.707778
+    ]
+  },
+  "EKCE": {
+    "name": "Cecilie",
+    "coordinate": [
+      4.759622,
+      56.402114
+    ]
+  },
+  "EKCH": {
+    "name": "Copenhagen-Kastrup",
+    "coordinate": [
+      12.655972,
+      55.617917
+    ],
+    "iata": "CPH"
+  },
+  "EKCR": {
+    "name": "Christianshede",
+    "coordinate": [
+      9.392778,
+      56.105
+    ]
+  },
+  "EKDB": {
+    "name": "Dan B",
+    "coordinate": [
+      5.133064,
+      55.469039
+    ]
+  },
+  "EKDE": {
+    "name": "Dan E",
+    "coordinate": [
+      5.116183,
+      55.480642
+    ]
+  },
+  "EKDF": {
+    "name": "Dan F",
+    "coordinate": [
+      5.10555,
+      55.4781
+    ]
+  },
+  "EKEB": {
+    "name": "Esbjerg",
+    "coordinate": [
+      8.551111,
+      55.525833
+    ]
+  },
+  "EKEL": {
+    "name": "Endelave",
+    "coordinate": [
+      10.248611,
+      55.756389
+    ]
+  },
+  "EKFR": {
+    "name": "Freerslev",
+    "coordinate": [
+      12.245,
+      55.898611
+    ]
+  },
+  "EKFS": {
+    "name": "Voejstrup",
+    "coordinate": [
+      10.204167,
+      55.247778
+    ]
+  },
+  "EKFU": {
+    "name": "Fur",
+    "coordinate": [
+      8.986111,
+      56.824444
+    ]
+  },
+  "EKGC": {
+    "name": "Gorm C",
+    "coordinate": [
+      4.758914,
+      55.57985
+    ]
+  },
+  "EKGH": {
+    "name": "Groenholt",
+    "coordinate": [
+      12.381944,
+      55.939722
+    ]
+  },
+  "EKGL": {
+    "name": "Goerloese",
+    "coordinate": [
+      12.228056,
+      55.885556
+    ]
+  },
+  "EKGO": {
+    "name": "Goerlev",
+    "coordinate": [
+      11.195278,
+      55.552778
+    ]
+  },
+  "EKGR": {
+    "name": "Grenaa",
+    "coordinate": [
+      10.930556,
+      56.4425
+    ]
+  },
+  "EKHA": {
+    "name": "Halfdan A",
+    "coordinate": [
+      5.004175,
+      55.530858
+    ]
+  },
+  "EKHB": {
+    "name": "Halfdan B",
+    "coordinate": [
+      5.033333,
+      55.538614
+    ]
+  },
+  "EKHD": {
+    "name": "Harald",
+    "coordinate": [
+      4.271922,
+      56.344119
+    ]
+  },
+  "EKHE": {
+    "name": "Annisse",
+    "coordinate": [
+      12.214472,
+      55.984853
+    ]
+  },
+  "EKHG": {
+    "name": "Herning",
+    "coordinate": [
+      9.04445,
+      56.184747
+    ]
+  },
+  "EKHH": {
+    "name": "Holstebro Hems",
+    "coordinate": [
+      8.629069,
+      56.362561
+    ]
+  },
+  "EKHJ": {
+    "name": "Hjoerring Hems",
+    "coordinate": [
+      10.000492,
+      57.449642
+    ]
+  },
+  "EKHK": {
+    "name": "Holbaek",
+    "coordinate": [
+      11.602778,
+      55.732778
+    ]
+  },
+  "EKHL": {
+    "name": "Holsted",
+    "coordinate": [
+      8.910833,
+      55.496667
+    ]
+  },
+  "EKHM": {
+    "name": "Hammer",
+    "coordinate": [
+      9.453611,
+      55.906944
+    ]
+  },
+  "EKHN": {
+    "name": "Horns Rev B",
+    "coordinate": [
+      7.623817,
+      55.600167
+    ]
+  },
+  "EKHO": {
+    "name": "Lindtorp",
+    "coordinate": [
+      8.44972,
+      56.39972
+    ]
+  },
+  "EKHR": {
+    "name": "Horns Rev A",
+    "coordinate": [
+      7.874917,
+      55.50895
+    ]
+  },
+  "EKHS": {
+    "name": "Hadsund",
+    "coordinate": [
+      10.11639,
+      56.71667
+    ]
+  },
+  "EKHV": {
+    "name": "Haderslev",
+    "coordinate": [
+      9.5225,
+      55.302222
+    ]
+  },
+  "EKKA": {
+    "name": "Karup",
+    "coordinate": [
+      9.111111,
+      56.298611
+    ]
+  },
+  "EKKH": {
+    "name": "Kolding Hems",
+    "coordinate": [
+      9.483611,
+      55.504722
+    ]
+  },
+  "EKKL": {
+    "name": "Kalundborg",
+    "coordinate": [
+      11.250061,
+      55.700033
+    ]
+  },
+  "EKKO": {
+    "name": "Korsoer",
+    "coordinate": [
+      11.241667,
+      55.336944
+    ]
+  },
+  "EKKS": {
+    "name": "Kongsted",
+    "coordinate": [
+      12.062778,
+      55.252222
+    ]
+  },
+  "EKLS": {
+    "name": "Laesoe",
+    "coordinate": [
+      11.000083,
+      57.277228
+    ],
+    "iata": "BYR"
+  },
+  "EKLV": {
+    "name": "Lemvig",
+    "coordinate": [
+      8.311553,
+      56.503047
+    ]
+  },
+  "EKMB": {
+    "name": "Maribo Lufthavn",
+    "coordinate": [
+      11.44,
+      54.699167
+    ]
+  },
+  "EKMD": {
+    "name": "Maanedalen",
+    "coordinate": [
+      12.494528,
+      55.844944
+    ]
+  },
+  "EKML": {
+    "name": "Maaloev",
+    "coordinate": [
+      12.279006,
+      55.751803
+    ]
+  },
+  "EKMN": {
+    "name": "Koster Vig",
+    "coordinate": [
+      12.196267,
+      54.965428
+    ]
+  },
+  "EKNB": {
+    "name": "Nordborg",
+    "coordinate": [
+      9.753889,
+      55.075
+    ]
+  },
+  "EKNE": {
+    "name": "Nini East Helideck",
+    "coordinate": [
+      5.412678,
+      56.674831
+    ]
+  },
+  "EKNI": {
+    "name": "Nini",
+    "coordinate": [
+      5.321122,
+      56.640806
+    ]
+  },
+  "EKNM": {
+    "name": "Morsoe",
+    "coordinate": [
+      8.786367,
+      56.824458
+    ]
+  },
+  "EKOD": {
+    "name": "Odense-Beldringe",
+    "coordinate": [
+      10.330933,
+      55.476664
+    ]
+  },
+  "EKOH": {
+    "name": "Odense Hems",
+    "coordinate": [
+      10.363936,
+      55.384508
+    ]
+  },
+  "EKPB": {
+    "name": "Krusaa-Padborg",
+    "coordinate": [
+      9.279014,
+      54.870306
+    ]
+  },
+  "EKRA": {
+    "name": "Raarup",
+    "coordinate": [
+      9.938889,
+      55.778611
+    ]
+  },
+  "EKRB": {
+    "name": "Bornholm Hems",
+    "coordinate": [
+      14.708092,
+      55.09075
+    ]
+  },
+  "EKRC": {
+    "name": "Roskilde Hems",
+    "coordinate": [
+      12.0904,
+      55.634692
+    ]
+  },
+  "EKRD": {
+    "name": "Randers",
+    "coordinate": [
+      10.036389,
+      56.506667
+    ]
+  },
+  "EKRF": {
+    "name": "Rolf",
+    "coordinate": [
+      4.491339,
+      55.606156
+    ]
+  },
+  "EKRH": {
+    "name": "Rigshospitalet Hems",
+    "coordinate": [
+      12.566758,
+      55.696664
+    ]
+  },
+  "EKRK": {
+    "name": "Copenhagen-Roskilde",
+    "coordinate": [
+      12.131428,
+      55.585567
+    ]
+  },
+  "EKRN": {
+    "name": "Roenne",
+    "coordinate": [
+      14.759558,
+      55.063267
+    ]
+  },
+  "EKRO": {
+    "name": "Rolfsted",
+    "coordinate": [
+      10.581944,
+      55.325833
+    ]
+  },
+  "EKRS": {
+    "name": "Ringsted",
+    "coordinate": [
+      11.806822,
+      55.425853
+    ]
+  },
+  "EKRV": {
+    "name": "Ravn Wintershall",
+    "coordinate": [
+      4.234744,
+      55.881833
+    ]
+  },
+  "EKSA": {
+    "name": "Saeby/Ottestrup",
+    "coordinate": [
+      10.406944,
+      57.346667
+    ],
+    "iata": "QJS"
+  },
+  "EKSB": {
+    "name": "Soenderborg Lufthavn",
+    "coordinate": [
+      9.791731,
+      54.964367
+    ]
+  },
+  "EKSC": {
+    "name": "Skjold",
+    "coordinate": [
+      4.906689,
+      55.531594
+    ]
+  },
+  "EKSD": {
+    "name": "Spjald",
+    "coordinate": [
+      8.514167,
+      56.102778
+    ]
+  },
+  "EKSE": {
+    "name": "Slagelse Hems",
+    "coordinate": [
+      11.372883,
+      55.400597
+    ]
+  },
+  "EKSG": {
+    "name": "Schelenborg",
+    "coordinate": [
+      10.635833,
+      55.543889
+    ]
+  },
+  "EKSH": {
+    "name": "Aarhus Heartcenter Hems",
+    "coordinate": [
+      10.174941,
+      56.190768
+    ]
+  },
+  "EKSI": {
+    "name": "Siri",
+    "coordinate": [
+      4.911128,
+      56.482714
+    ]
+  },
+  "EKSK": {
+    "name": "Skive Hems",
+    "coordinate": [
+      8.975611,
+      56.557417
+    ]
+  },
+  "EKSL": {
+    "name": "Slaglille",
+    "coordinate": [
+      11.644722,
+      55.452222
+    ]
+  },
+  "EKSN": {
+    "name": "Sindal Flyveplads",
+    "coordinate": [
+      10.226944,
+      57.503333
+    ]
+  },
+  "EKSP": {
+    "name": "Vojens-Skrydstrup",
+    "coordinate": [
+      9.263931,
+      55.225553
+    ]
+  },
+  "EKSS": {
+    "name": "Samsoe",
+    "coordinate": [
+      10.613753,
+      55.889864
+    ]
+  },
+  "EKST": {
+    "name": "Sydfyns Flyveplads",
+    "coordinate": [
+      10.56639,
+      55.01667
+    ]
+  },
+  "EKSV": {
+    "name": "Skive Lufthavn",
+    "coordinate": [
+      9.172983,
+      56.550208
+    ]
+  },
+  "EKTD": {
+    "name": "Toender",
+    "coordinate": [
+      8.840317,
+      54.929625
+    ]
+  },
+  "EKTE": {
+    "name": "Tyra E",
+    "coordinate": [
+      4.802078,
+      55.721522
+    ]
+  },
+  "EKTH": {
+    "name": "Thisted Hems",
+    "coordinate": [
+      8.705833,
+      56.964861
+    ]
+  },
+  "EKTO": {
+    "name": "Toelloese",
+    "coordinate": [
+      11.76,
+      55.581389
+    ]
+  },
+  "EKTR": {
+    "name": "Aarhus Traumacenter Hems",
+    "coordinate": [
+      10.167538,
+      56.192944
+    ]
+  },
+  "EKTS": {
+    "name": "Thisted Lufthavn",
+    "coordinate": [
+      8.705225,
+      57.0688
+    ]
+  },
+  "EKTW": {
+    "name": "Tyra W",
+    "coordinate": [
+      4.750325,
+      55.716528
+    ]
+  },
+  "EKVA": {
+    "name": "Vandel",
+    "coordinate": [
+      9.213611,
+      55.701111
+    ]
+  },
+  "EKVB": {
+    "name": "Viborg",
+    "coordinate": [
+      9.409394,
+      56.40995
+    ]
+  },
+  "EKVD": {
+    "name": "Vamdrup",
+    "coordinate": [
+      9.330833,
+      55.436389
+    ]
+  },
+  "EKVH": {
+    "name": "Vesthimmerland",
+    "coordinate": [
+      9.458539,
+      56.847022
+    ]
+  },
+  "EKVJ": {
+    "name": "Stauning Lufthavn",
+    "coordinate": [
+      8.353611,
+      55.990278
+    ]
+  },
+  "EKVL": {
+    "name": "Vaerloese",
+    "coordinate": [
+      12.323889,
+      55.769444
+    ]
+  },
+  "EKVO": {
+    "name": "Vejroe",
+    "coordinate": [
+      11.348611,
+      55.025833
+    ]
+  },
+  "EKYT": {
+    "name": "Aalborg",
+    "coordinate": [
+      9.849164,
+      57.092789
+    ]
+  }
+}

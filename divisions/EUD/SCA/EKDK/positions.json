@@ -1,0 +1,212 @@
+{
+  "EKDK": {
+    "name": "Kobenhavn",
+    "prefixes": [
+      "EKDK"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      8.949445,
+      56.472916
+    ]
+  },
+  "EKDK-E": {
+    "name": "Kobenhavn (East)",
+    "prefixes": [
+      "EKDK_A"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.6085,
+      55.4116
+    ]
+  },
+  "EKDK_B": {
+    "name": "Kobenhavn (East)",
+    "prefixes": [
+      "EKDK_B"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.6085,
+      55.4116
+    ]
+  },
+  "EKDK_C": {
+    "name": "Kobenhavn (East)",
+    "prefixes": [
+      "EKDK_C"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.6085,
+      55.4116
+    ]
+  },
+  "EKDK_D": {
+    "name": "Kobenhavn (East)",
+    "prefixes": [
+      "EKDK_D"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.6085,
+      55.4116
+    ]
+  },
+  "EKDK_E": {
+    "name": "Kobenhavn (East)",
+    "prefixes": [
+      "EKDK_E"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.6085,
+      55.4116
+    ]
+  },
+  "EKDK_I": {
+    "name": "Kobenhavn (East)",
+    "prefixes": [
+      "EKDK_I"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.6085,
+      55.4116
+    ]
+  },
+  "EKDK_UA": {
+    "name": "Kobenhavn (East)",
+    "prefixes": [
+      "EKDK_UA"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.6085,
+      55.4116
+    ]
+  },
+  "EKDK_UC": {
+    "name": "Kobenhavn (East)",
+    "prefixes": [
+      "EKDK_UC"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.6085,
+      55.4116
+    ]
+  },
+  "EKDK-L": {
+    "name": "Kobenhavn (West Low)",
+    "prefixes": [
+      "EKDK_L"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      10.093472222222221,
+      56.79636111111112
+    ]
+  },
+  "EKDK-W": {
+    "name": "Kobenhavn (West)",
+    "prefixes": [
+      "EKDK_V"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      6.872173826086955,
+      56.010350231884054
+    ]
+  },
+  "EKDK_N": {
+    "name": "Kobenhavn (West)",
+    "prefixes": [
+      "EKDK_N"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      6.872173826086955,
+      56.010350231884054
+    ]
+  },
+  "EKAH-APP": {
+    "name": "Aarhus Approach",
+    "prefixes": [
+      "EKAH"
+    ],
+    "suffixes": [
+      "APP"
+    ]
+  },
+  "EKBI-APP": {
+    "name": "Billund Approach",
+    "prefixes": [
+      "EKBI"
+    ],
+    "suffixes": [
+      "APP"
+    ]
+  },
+  "EKCH-APP": {
+    "name": "Copenhagen Approach",
+    "prefixes": [
+      "EKCH"
+    ],
+    "suffixes": [
+      "APP"
+    ]
+  },
+  "EKKA-APP": {
+    "name": "Karup Approach",
+    "prefixes": [
+      "EKKA"
+    ],
+    "suffixes": [
+      "APP"
+    ]
+  },
+  "EKSP-APP": {
+    "name": "Skrydstrup Approach",
+    "prefixes": [
+      "EKSP"
+    ],
+    "suffixes": [
+      "APP"
+    ]
+  },
+  "EKYT-APP": {
+    "name": "Aalborg Approach",
+    "prefixes": [
+      "EKYT"
+    ],
+    "suffixes": [
+      "APP"
+    ]
+  }
+}

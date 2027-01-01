@@ -1,4 +1,2595 @@
 {
+  "EKVG": {
+    "name": "Soervaag-Vagar",
+    "coordinate": [
+      -7.277219,
+      62.063628
+    ],
+    "icao": "EKVG",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAB": {
+    "name": "Arnborg",
+    "coordinate": [
+      9.0125,
+      56.011944
+    ],
+    "icao": "EKAB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAC": {
+    "name": "Aarhus Vandflyveplads",
+    "coordinate": [
+      10.255556,
+      56.143056
+    ],
+    "icao": "EKAC",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAE": {
+    "name": "Aeroe",
+    "coordinate": [
+      10.456403,
+      54.852597
+    ],
+    "icao": "EKAE",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAF": {
+    "name": "A6A",
+    "coordinate": [
+      3.992722,
+      55.790433
+    ],
+    "icao": "EKAF",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAH": {
+    "name": "Aarhus",
+    "coordinate": [
+      10.619008,
+      56.300017
+    ],
+    "icao": "EKAH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAL": {
+    "name": "Aalborg Hems",
+    "coordinate": [
+      9.859056,
+      57.047017
+    ],
+    "icao": "EKAL",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAN": {
+    "name": "Syd Arne Nord",
+    "coordinate": [
+      4.219167,
+      56.095833
+    ],
+    "icao": "EKAN",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAO": {
+    "name": "Aeroe Heliport",
+    "coordinate": [
+      10.398333,
+      54.890556
+    ],
+    "icao": "EKAO",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAR": {
+    "name": "Syd Arne",
+    "coordinate": [
+      4.2304,
+      56.080281
+    ],
+    "icao": "EKAR",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAT": {
+    "name": "Anholt Island Station",
+    "coordinate": [
+      11.55,
+      56.7
+    ],
+    "icao": "EKAT",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKAV": {
+    "name": "Avno Danish AFB",
+    "coordinate": [
+      11.78306,
+      55.08306
+    ],
+    "icao": "EKAV",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKBH": {
+    "name": "Bolhede Flyveplads",
+    "coordinate": [
+      8.754167,
+      55.6325
+    ],
+    "icao": "EKBH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKBI": {
+    "name": "Billund",
+    "coordinate": [
+      9.151778,
+      55.740322
+    ],
+    "icao": "EKBI",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKBR": {
+    "name": "Braedstrup",
+    "coordinate": [
+      9.653333,
+      55.943611
+    ],
+    "icao": "EKBR",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKCB": {
+    "name": "Aarslev",
+    "coordinate": [
+      10.081111,
+      56.134444
+    ],
+    "icao": "EKCB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKCC": {
+    "name": "Koebenhavn Vandflyveplads",
+    "coordinate": [
+      12.627778,
+      55.707778
+    ],
+    "icao": "EKCC",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKCE": {
+    "name": "Cecilie",
+    "coordinate": [
+      4.759622,
+      56.402114
+    ],
+    "icao": "EKCE",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKCH": {
+    "name": "Copenhagen-Kastrup",
+    "coordinate": [
+      12.655972,
+      55.617917
+    ],
+    "iata": "CPH",
+    "icao": "EKCH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKCR": {
+    "name": "Christianshede",
+    "coordinate": [
+      9.392778,
+      56.105
+    ],
+    "icao": "EKCR",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKDB": {
+    "name": "Dan B",
+    "coordinate": [
+      5.133064,
+      55.469039
+    ],
+    "icao": "EKDB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKDE": {
+    "name": "Dan E",
+    "coordinate": [
+      5.116183,
+      55.480642
+    ],
+    "icao": "EKDE",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKDF": {
+    "name": "Dan F",
+    "coordinate": [
+      5.10555,
+      55.4781
+    ],
+    "icao": "EKDF",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKEB": {
+    "name": "Esbjerg",
+    "coordinate": [
+      8.551111,
+      55.525833
+    ],
+    "icao": "EKEB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKEL": {
+    "name": "Endelave",
+    "coordinate": [
+      10.248611,
+      55.756389
+    ],
+    "icao": "EKEL",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKFR": {
+    "name": "Freerslev",
+    "coordinate": [
+      12.245,
+      55.898611
+    ],
+    "icao": "EKFR",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKFS": {
+    "name": "Voejstrup",
+    "coordinate": [
+      10.204167,
+      55.247778
+    ],
+    "icao": "EKFS",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKFU": {
+    "name": "Fur",
+    "coordinate": [
+      8.986111,
+      56.824444
+    ],
+    "icao": "EKFU",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKGC": {
+    "name": "Gorm C",
+    "coordinate": [
+      4.758914,
+      55.57985
+    ],
+    "icao": "EKGC",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKGH": {
+    "name": "Groenholt",
+    "coordinate": [
+      12.381944,
+      55.939722
+    ],
+    "icao": "EKGH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKGL": {
+    "name": "Goerloese",
+    "coordinate": [
+      12.228056,
+      55.885556
+    ],
+    "icao": "EKGL",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKGO": {
+    "name": "Goerlev",
+    "coordinate": [
+      11.195278,
+      55.552778
+    ],
+    "icao": "EKGO",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKGR": {
+    "name": "Grenaa",
+    "coordinate": [
+      10.930556,
+      56.4425
+    ],
+    "icao": "EKGR",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHA": {
+    "name": "Halfdan A",
+    "coordinate": [
+      5.004175,
+      55.530858
+    ],
+    "icao": "EKHA",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHB": {
+    "name": "Halfdan B",
+    "coordinate": [
+      5.033333,
+      55.538614
+    ],
+    "icao": "EKHB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHD": {
+    "name": "Harald",
+    "coordinate": [
+      4.271922,
+      56.344119
+    ],
+    "icao": "EKHD",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHE": {
+    "name": "Annisse",
+    "coordinate": [
+      12.214472,
+      55.984853
+    ],
+    "icao": "EKHE",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHG": {
+    "name": "Herning",
+    "coordinate": [
+      9.04445,
+      56.184747
+    ],
+    "icao": "EKHG",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHH": {
+    "name": "Holstebro Hems",
+    "coordinate": [
+      8.629069,
+      56.362561
+    ],
+    "icao": "EKHH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHJ": {
+    "name": "Hjoerring Hems",
+    "coordinate": [
+      10.000492,
+      57.449642
+    ],
+    "icao": "EKHJ",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHK": {
+    "name": "Holbaek",
+    "coordinate": [
+      11.602778,
+      55.732778
+    ],
+    "icao": "EKHK",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHL": {
+    "name": "Holsted",
+    "coordinate": [
+      8.910833,
+      55.496667
+    ],
+    "icao": "EKHL",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHM": {
+    "name": "Hammer",
+    "coordinate": [
+      9.453611,
+      55.906944
+    ],
+    "icao": "EKHM",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHN": {
+    "name": "Horns Rev B",
+    "coordinate": [
+      7.623817,
+      55.600167
+    ],
+    "icao": "EKHN",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHO": {
+    "name": "Lindtorp",
+    "coordinate": [
+      8.44972,
+      56.39972
+    ],
+    "icao": "EKHO",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHR": {
+    "name": "Horns Rev A",
+    "coordinate": [
+      7.874917,
+      55.50895
+    ],
+    "icao": "EKHR",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHS": {
+    "name": "Hadsund",
+    "coordinate": [
+      10.11639,
+      56.71667
+    ],
+    "icao": "EKHS",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKHV": {
+    "name": "Haderslev",
+    "coordinate": [
+      9.5225,
+      55.302222
+    ],
+    "icao": "EKHV",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKKA": {
+    "name": "Karup",
+    "coordinate": [
+      9.111111,
+      56.298611
+    ],
+    "icao": "EKKA",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKKH": {
+    "name": "Kolding Hems",
+    "coordinate": [
+      9.483611,
+      55.504722
+    ],
+    "icao": "EKKH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKKL": {
+    "name": "Kalundborg",
+    "coordinate": [
+      11.250061,
+      55.700033
+    ],
+    "icao": "EKKL",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKKO": {
+    "name": "Korsoer",
+    "coordinate": [
+      11.241667,
+      55.336944
+    ],
+    "icao": "EKKO",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKKS": {
+    "name": "Kongsted",
+    "coordinate": [
+      12.062778,
+      55.252222
+    ],
+    "icao": "EKKS",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKLS": {
+    "name": "Laesoe",
+    "coordinate": [
+      11.000083,
+      57.277228
+    ],
+    "iata": "BYR",
+    "icao": "EKLS",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKLV": {
+    "name": "Lemvig",
+    "coordinate": [
+      8.311553,
+      56.503047
+    ],
+    "icao": "EKLV",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKMB": {
+    "name": "Maribo Lufthavn",
+    "coordinate": [
+      11.44,
+      54.699167
+    ],
+    "icao": "EKMB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKMD": {
+    "name": "Maanedalen",
+    "coordinate": [
+      12.494528,
+      55.844944
+    ],
+    "icao": "EKMD",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKML": {
+    "name": "Maaloev",
+    "coordinate": [
+      12.279006,
+      55.751803
+    ],
+    "icao": "EKML",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKMN": {
+    "name": "Koster Vig",
+    "coordinate": [
+      12.196267,
+      54.965428
+    ],
+    "icao": "EKMN",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKNB": {
+    "name": "Nordborg",
+    "coordinate": [
+      9.753889,
+      55.075
+    ],
+    "icao": "EKNB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKNE": {
+    "name": "Nini East Helideck",
+    "coordinate": [
+      5.412678,
+      56.674831
+    ],
+    "icao": "EKNE",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKNI": {
+    "name": "Nini",
+    "coordinate": [
+      5.321122,
+      56.640806
+    ],
+    "icao": "EKNI",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKNM": {
+    "name": "Morsoe",
+    "coordinate": [
+      8.786367,
+      56.824458
+    ],
+    "icao": "EKNM",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKOD": {
+    "name": "Odense-Beldringe",
+    "coordinate": [
+      10.330933,
+      55.476664
+    ],
+    "icao": "EKOD",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKOH": {
+    "name": "Odense Hems",
+    "coordinate": [
+      10.363936,
+      55.384508
+    ],
+    "icao": "EKOH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKPB": {
+    "name": "Krusaa-Padborg",
+    "coordinate": [
+      9.279014,
+      54.870306
+    ],
+    "icao": "EKPB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRA": {
+    "name": "Raarup",
+    "coordinate": [
+      9.938889,
+      55.778611
+    ],
+    "icao": "EKRA",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRB": {
+    "name": "Bornholm Hems",
+    "coordinate": [
+      14.708092,
+      55.09075
+    ],
+    "icao": "EKRB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRC": {
+    "name": "Roskilde Hems",
+    "coordinate": [
+      12.0904,
+      55.634692
+    ],
+    "icao": "EKRC",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRD": {
+    "name": "Randers",
+    "coordinate": [
+      10.036389,
+      56.506667
+    ],
+    "icao": "EKRD",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRF": {
+    "name": "Rolf",
+    "coordinate": [
+      4.491339,
+      55.606156
+    ],
+    "icao": "EKRF",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRH": {
+    "name": "Rigshospitalet Hems",
+    "coordinate": [
+      12.566758,
+      55.696664
+    ],
+    "icao": "EKRH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRK": {
+    "name": "Copenhagen-Roskilde",
+    "coordinate": [
+      12.131428,
+      55.585567
+    ],
+    "icao": "EKRK",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRN": {
+    "name": "Roenne",
+    "coordinate": [
+      14.759558,
+      55.063267
+    ],
+    "icao": "EKRN",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRO": {
+    "name": "Rolfsted",
+    "coordinate": [
+      10.581944,
+      55.325833
+    ],
+    "icao": "EKRO",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRS": {
+    "name": "Ringsted",
+    "coordinate": [
+      11.806822,
+      55.425853
+    ],
+    "icao": "EKRS",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKRV": {
+    "name": "Ravn Wintershall",
+    "coordinate": [
+      4.234744,
+      55.881833
+    ],
+    "icao": "EKRV",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSA": {
+    "name": "Saeby/Ottestrup",
+    "coordinate": [
+      10.406944,
+      57.346667
+    ],
+    "iata": "QJS",
+    "icao": "EKSA",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSB": {
+    "name": "Soenderborg Lufthavn",
+    "coordinate": [
+      9.791731,
+      54.964367
+    ],
+    "icao": "EKSB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSC": {
+    "name": "Skjold",
+    "coordinate": [
+      4.906689,
+      55.531594
+    ],
+    "icao": "EKSC",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSD": {
+    "name": "Spjald",
+    "coordinate": [
+      8.514167,
+      56.102778
+    ],
+    "icao": "EKSD",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSE": {
+    "name": "Slagelse Hems",
+    "coordinate": [
+      11.372883,
+      55.400597
+    ],
+    "icao": "EKSE",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSG": {
+    "name": "Schelenborg",
+    "coordinate": [
+      10.635833,
+      55.543889
+    ],
+    "icao": "EKSG",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSH": {
+    "name": "Aarhus Heartcenter Hems",
+    "coordinate": [
+      10.174941,
+      56.190768
+    ],
+    "icao": "EKSH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSI": {
+    "name": "Siri",
+    "coordinate": [
+      4.911128,
+      56.482714
+    ],
+    "icao": "EKSI",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSK": {
+    "name": "Skive Hems",
+    "coordinate": [
+      8.975611,
+      56.557417
+    ],
+    "icao": "EKSK",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSL": {
+    "name": "Slaglille",
+    "coordinate": [
+      11.644722,
+      55.452222
+    ],
+    "icao": "EKSL",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSN": {
+    "name": "Sindal Flyveplads",
+    "coordinate": [
+      10.226944,
+      57.503333
+    ],
+    "icao": "EKSN",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSP": {
+    "name": "Vojens-Skrydstrup",
+    "coordinate": [
+      9.263931,
+      55.225553
+    ],
+    "icao": "EKSP",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSS": {
+    "name": "Samsoe",
+    "coordinate": [
+      10.613753,
+      55.889864
+    ],
+    "icao": "EKSS",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKST": {
+    "name": "Sydfyns Flyveplads",
+    "coordinate": [
+      10.56639,
+      55.01667
+    ],
+    "icao": "EKST",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKSV": {
+    "name": "Skive Lufthavn",
+    "coordinate": [
+      9.172983,
+      56.550208
+    ],
+    "icao": "EKSV",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKTD": {
+    "name": "Toender",
+    "coordinate": [
+      8.840317,
+      54.929625
+    ],
+    "icao": "EKTD",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKTE": {
+    "name": "Tyra E",
+    "coordinate": [
+      4.802078,
+      55.721522
+    ],
+    "icao": "EKTE",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKTH": {
+    "name": "Thisted Hems",
+    "coordinate": [
+      8.705833,
+      56.964861
+    ],
+    "icao": "EKTH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKTO": {
+    "name": "Toelloese",
+    "coordinate": [
+      11.76,
+      55.581389
+    ],
+    "icao": "EKTO",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKTR": {
+    "name": "Aarhus Traumacenter Hems",
+    "coordinate": [
+      10.167538,
+      56.192944
+    ],
+    "icao": "EKTR",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKTS": {
+    "name": "Thisted Lufthavn",
+    "coordinate": [
+      8.705225,
+      57.0688
+    ],
+    "icao": "EKTS",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKTW": {
+    "name": "Tyra W",
+    "coordinate": [
+      4.750325,
+      55.716528
+    ],
+    "icao": "EKTW",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKVA": {
+    "name": "Vandel",
+    "coordinate": [
+      9.213611,
+      55.701111
+    ],
+    "icao": "EKVA",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKVB": {
+    "name": "Viborg",
+    "coordinate": [
+      9.409394,
+      56.40995
+    ],
+    "icao": "EKVB",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKVD": {
+    "name": "Vamdrup",
+    "coordinate": [
+      9.330833,
+      55.436389
+    ],
+    "icao": "EKVD",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKVH": {
+    "name": "Vesthimmerland",
+    "coordinate": [
+      9.458539,
+      56.847022
+    ],
+    "icao": "EKVH",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKVJ": {
+    "name": "Stauning Lufthavn",
+    "coordinate": [
+      8.353611,
+      55.990278
+    ],
+    "icao": "EKVJ",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKVL": {
+    "name": "Vaerloese",
+    "coordinate": [
+      12.323889,
+      55.769444
+    ],
+    "icao": "EKVL",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKVO": {
+    "name": "Vejroe",
+    "coordinate": [
+      11.348611,
+      55.025833
+    ],
+    "icao": "EKVO",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "EKYT": {
+    "name": "Aalborg",
+    "coordinate": [
+      9.849164,
+      57.092789
+    ],
+    "icao": "EKYT",
+    "division": "EUD",
+    "subdivision": "SCA",
+    "fir": "EKDK",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "prefixes": [
+          "EK"
+        ],
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "ZJC0": {
+    "name": "Sredniye Pakhachi",
+    "coordinate": [
+      169.07616666667,
+      60.816216666667
+    ],
+    "icao": "ZJC0",
+    "division": "PRC",
+    "fir": "UHMM",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
   "ZBAA": {
     "name": "Beijing Capital",
     "coordinate": [
@@ -3541,6 +6132,46 @@
       }
     ]
   },
+  "ZPMZ": {
+    "name": "Honghe Mengzi",
+    "coordinate": [
+      103.347166,
+      23.464863
+    ],
+    "icao": "ZPMZ",
+    "division": "PRC",
+    "fir": "ZPKM",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "ZULF": {
+    "name": "Leshan",
+    "coordinate": [
+      103.747975,
+      29.439188
+    ],
+    "icao": "ZULF",
+    "division": "PRC",
+    "fir": "ZPKM",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
   "ZSAM": {
     "name": "Xiamen Gaoqi",
     "coordinate": [
@@ -4588,6 +7219,26 @@
       29.933783
     ],
     "icao": "ZSZS",
+    "division": "PRC",
+    "fir": "ZSHA",
+    "positions": [],
+    "resolvedPositions": [],
+    "callsigns": [
+      {
+        "suffixes": [
+          "CTR"
+        ],
+        "callsign": "Control"
+      }
+    ]
+  },
+  "ZSZF": {
+    "name": "Zaozhuang Yiyun",
+    "coordinate": [
+      117.4,
+      34.905833
+    ],
+    "icao": "ZSZF",
     "division": "PRC",
     "fir": "ZSHA",
     "positions": [],

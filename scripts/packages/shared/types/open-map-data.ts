@@ -201,6 +201,8 @@ export interface Sector {
     name?: string;
     runwayConfig?: RunwayConfiguration[];
     timeConfig?: TimeConfiguration[];
+    runwayConfigs?: RunwayConfiguration[];
+    timeConfigs?: TimeConfiguration[];
     label?: string;
     labelCoordinate?: Position;
 }
@@ -227,7 +229,7 @@ export interface Sectors {
 
 export interface VolumeUnitDefinition {
     value: number;
-    unit: 'FL' | 'ft';
+    unit: 'FL' | 'ft' | 'm';
 }
 
 export interface VolumeProperties {

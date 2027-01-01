@@ -1,5 +1,5 @@
 import type {
-    AirportCompiled,
+    AirportCompiled, Country,
     DatafeedV3, DatafeedV4,
     Division,
     PositionDefinitionCompiled,
@@ -11,6 +11,11 @@ import {OpenMapDataError} from "./utils/error.ts";
 import {fetchDatafeed} from "./utils/datafeed.ts";
 import {getPositionsPrefixesMap, init} from "./utils/init.ts";
 
+import {getAirportCountry, getAirportOwnership, getActiveRunways, mapController, mapControllers} from "./utils/mapping.ts";
+import {getVolumesForSector} from "./utils/volumes.ts";
+import type {MapDatabase} from "./utils/database.ts";
+import type {CombinedWorker} from "./utils/combined-worker.ts";
+
 export interface CachedCombinedData {
     volumes: VolumeCompiled[];
 }
@@ -18,6 +23,7 @@ export interface CachedCombinedData {
 type MaybePromise<T> = T | PromiseLike<T>;
 
 export interface DataResult {
+    version: string
     airports: Record<string, AirportCompiled>
     data: {
         divisions: Record<string, Division>
@@ -27,9 +33,11 @@ export interface DataResult {
     volumes: Record<string, VolumeCompiled>
 }
 
-export type RequiredDatafeed = Pick<DatafeedV3 | DatafeedV4, 'controllers'>
+export type RequiredDatafeed = Pick<DatafeedV3 | DatafeedV4, 'controllers' | 'atis'>
+export type RunwayConfig = Record<string, string[]>
 
 export interface OpenMapDataOptions {
+    runwayConfig?: (icao: string) => MaybePromise<string[] | undefined>
     /**
      * @description will automatically create IndexedDB to cache data during initialization
      * @default false
@@ -40,7 +48,10 @@ export interface OpenMapDataOptions {
      * @note This option is designed such way so you don't store everything in memory - you shall use Redis/anything else (SSR) or IDB/API (CSR) so you don't store unnecessary data
      */
     dataGet?: {
+        version: string
+        getCountries: () => Country[]
         getAirport: (key: string) => MaybePromise<AirportCompiled | null | undefined>
+        getAirports: () => MaybePromise<AirportCompiled[]>
         getDivision: (key: string) => MaybePromise<Division | null | undefined>
         getDivisions: () => MaybePromise<Division[]>
         getPosition: (key: string) => MaybePromise<PositionDefinitionCompiled | null | undefined>
@@ -114,16 +125,16 @@ export interface OpenMapDataOptions {
      * @description will combine dataset based on passed altitude unless 000-999 polygon exists for passed rules
      */
     combinedOptions?: {
-        /**
-         * @description will combine data in-flight when requested
-         * @default false
-         */
+        /** Default for getVolumesForSector(). Combining is always on demand. */
         autoCombine?: boolean;
         /**
          * @description will automatically create IndexedDB to cache combined config. In case this is true getCachedData will only be used server-side
          */
         browserIDBCache?: boolean;
-        getCachedData: (key: string) => CachedCombinedData | Promise<CachedCombinedData>;
+        /** @default true */
+        useWorker?: boolean;
+        getCachedData?: (key: string) => MaybePromise<CachedCombinedData | null | undefined>;
+        setCachedData?: (key: string, data: CachedCombinedData) => MaybePromise<void>;
     }
 }
 
@@ -141,6 +152,10 @@ export type OpenMapDataState = Omit<OpenMapDataOptions, 'datafeed' | 'datafeedVe
     datafeedRequest?: Promise<RequiredDatafeed>
     datafeedAbortController?: AbortController
     initPromise?: Promise<void>
+    countries?: {version: string, prefixes: Map<string, string>}
+    database?: MapDatabase
+    combinedWorker?: CombinedWorker
+    combinedRequests?: Map<string, Promise<VolumeCompiled>>
 }
 
 let activeInstance: OpenMapDataState | undefined
@@ -188,10 +203,21 @@ export function initOpenMapData(options: OpenMapDataOptions) {
             state.init = false
             state.datafeed = null
             state.datafeedAbortController?.abort()
+            state.combinedWorker?.destroy()
+            state.database?.close()
+            state.countries = undefined
+            state.localData = undefined
+            state.dataGet = undefined
         },
         data: {
             getPositionsPrefixesMap: callUtil({state}, getPositionsPrefixesMap),
         },
-        fetchDatafeed: callUtil({state}, fetchDatafeed)
+        fetchDatafeed: callUtil({state}, fetchDatafeed),
+        mapController: callUtil({state}, mapController),
+        mapControllers: callUtil({state}, mapControllers),
+        getAirportOwnership: callUtil({state}, getAirportOwnership),
+        getAirportCountry: callUtil({state}, getAirportCountry),
+        getActiveRunways: callUtil({state}, getActiveRunways),
+        getVolumesForSector: callUtil({state}, getVolumesForSector),
     }
 }

@@ -5,18 +5,19 @@
     "node": ">22"
   },
   "scripts": {
-    "build": "tsdown -c tsdown.config.ts"
+    "build": "tsdown -c tsdown.config.ts",
+    "export-volumes": "node bin/export-volumes.ts"
   },
   "dependencies": {
     "@turf/turf": "^7.4.0",
     "croner": "^11.2.1",
     "defu": "^6.1.7",
+    "dexie": "^4.4.7",
     "shared": "workspace:^"
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.4",
-    "dexie": "^4.4.7",
     "geojson": "^0.5.0",
     "tsc": "^2.0.4",
     "tsdown": "^0.23.13",

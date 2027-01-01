@@ -89,5 +89,18 @@
       100.918732,
       30.193473
     ]
+  },
+  "ZUUU-CDC": {
+    "name": "Chengdu ACC Central Sector - Kunming FIR - Chengdu",
+    "prefixes": [
+      "ZUUU_C"
+    ],
+    "suffixes": [
+      "CTR"
+    ],
+    "labelCoordinate": [
+      105.185885,
+      28.834494
+    ]
   }
 }

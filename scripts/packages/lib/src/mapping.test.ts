@@ -1,0 +1,251 @@
+import {afterEach, expect, it, vi} from "vitest";
+import type {DatafeedV4Controller, PositionDefinitionCompiled, SectorCompiled, VolumeCompiled} from "shared/types";
+import {initOpenMapData, type DataResult, type OpenMapDataOptions, type RequiredDatafeed} from "./index.ts";
+
+let map: ReturnType<typeof initOpenMapData>
+
+afterEach(() => {
+    map?.destroy()
+    vi.useRealTimers()
+})
+
+function controller(callsign: string, text_atis: string[] = []): DatafeedV4Controller & {text_atis: string[]} {
+    return {callsign, text_atis, frequency: '120.350', cid: 1, name: '', server: '', facility: 6, rating: 1, logon_time: '', last_updated: ''}
+}
+
+const area = {division: 'D', fir: 'F'}
+function position(id: string, prefix: string, sectors: string[], parents: string[] = []): PositionDefinitionCompiled {
+    return {...area, id, prefixes: [prefix], suffixes: ['CTR'], sectors, resolvedParent: parents.map(id => ({id}))}
+}
+
+function sector(id: string, owners: string[]): SectorCompiled {
+    return {...area, id, positions: [{id: owners[0]}], resolvedPositions: owners.map(id => ({id})), volumes: [id]}
+}
+
+function fixture(): DataResult {
+    return {
+        version: '1',
+        airports: {
+            TEST: {...area, icao: 'TEST', name: 'Test', prefixes: ['AAA'], coordinate: [0, 0],
+                resolvedPositions: [{id: 'child'}, {id: 'parent'}]},
+        },
+        data: {
+            divisions: {D: {code: 'D', region: '', name: '', firs: {}, configuration: {},
+                countries: [{name: 'A', prefixes: ['T']}, {name: 'B', prefixes: ['TE']}]}},
+            positions: {
+                parent: position('parent', 'BOS', ['one', 'two']),
+                child: position('child', 'BOS_11', ['one'], ['parent']),
+                other: position('other', 'OTHER', ['two'], ['parent']),
+            },
+            sectors: {one: sector('one', ['child', 'parent']), two: sector('two', ['other', 'parent'])},
+        },
+        volumes: {},
+    }
+}
+
+async function setup(data: DataResult, controllers: DatafeedV4Controller[], options: OpenMapDataOptions = {}, atis: RequiredDatafeed['atis'] = []) {
+    map = initOpenMapData({datafeed: () => ({controllers, atis}), ...options})
+    await map.init(data)
+}
+
+it('keeps equivalent relief controllers and uses backup sectors only when fully displaced', async () => {
+    const controllers = ['BOS_111_CTR', 'BOS_11_CTR', 'BOS_1_CTR'].map(name => controller(name))
+    await setup(fixture(), controllers)
+    const result = await map.mapControllers()
+    expect(result.map(item => item.mapData.sectors)).toEqual([['one'], ['one'], ['two']])
+    expect(result[0].mapData.positions).toEqual(['child'])
+    expect(result[0]).toEqual({...controllers[0], mapData: {positions: ['child'], sectors: ['one']}})
+    expect(await map.mapController(controllers[0])).toEqual(result[0])
+    controllers.push(controller('OTHER_CTR'))
+    expect((await map.mapController(controllers[2])).mapData.sectors).toEqual(['one', 'two'])
+})
+
+it('falls back to the airport prefix for lettered approach callsigns and keeps exact sector matches', async () => {
+    const data = fixture()
+    data.data.positions.child.prefixes = ['EKDK_B']
+    data.data.positions.parent.prefixes = ['EKDK']
+    data.data.positions.other.prefixes = ['EKCH']
+    data.data.positions.other.suffixes = ['APP']
+    data.airports.EKCH = {...data.airports.TEST, icao: 'EKCH', resolvedPositions: []}
+    const names = ['EKCH_W_APP', 'EKCH_O_APP', 'EKCH_P_APP', 'EKDK_B_CTR', 'EKDK__CTR']
+    await setup(data, names.map(name => controller(name)))
+    const result = await map.mapControllers()
+    expect(result.map(item => item.mapData.positions)).toEqual([
+        ['other'], ['other'], ['other'], ['child'], ['parent'],
+    ])
+    expect(result.slice(0, 3).map(item => item.mapData.sectors)).toEqual([['two'], ['two'], ['two']])
+    expect(result[3].mapData.sectors).toEqual(['one'])
+    expect((await map.getAirportOwnership('EKCH')).map(item => item.callsign)).toEqual(names.slice(0, 3))
+})
+
+it('keeps only the parent for a shared prefix and orders local controllers before sector owners', async () => {
+    const data = fixture()
+    data.data.positions.child.prefixes.push('BOS')
+    const names = ['BOS_CTR', 'TEST_TWR', 'AAA_RMP', 'TEST_1_GND', 'TEST_DEL']
+    await setup(data, names.map(name => controller(name)))
+    expect((await map.mapControllers())[0].mapData.positions).toEqual(['parent'])
+    expect((await map.getAirportOwnership('test')).map(item => item.callsign))
+        .toEqual(['TEST_DEL', 'AAA_RMP', 'TEST_1_GND', 'TEST_TWR', 'BOS_CTR'])
+    expect(map.getAirportCountry('TEST')).toBe('B')
+    expect(map.getAirportCountry('ZZZZ')).toBeUndefined()
+})
+
+it('activates EVENT only for its configured owner and checks extension frequency and identifier boundaries', async () => {
+    const data = fixture()
+    const config = data.data.divisions.D.configuration
+    const owner = {positions: [{id: 'parent'}], resolvedPositions: [{id: 'parent'}]}
+    config.ownership = {EVENT: {sectors: {one: owner}, airports: {TEST: owner}}}
+    config.extensions = [{frequencyRequired: true, suffixes: ['CTR'], mapping: [
+        {identifier: 'BJE', frequency: 120.35, sectors: ['two']},
+    ]}]
+    const child = controller('BOS_11_CTR', ['EVENT BJE1 120.350 BJE 120.300'])
+    await setup(data, [child])
+    expect((await map.mapControllers())[0].mapData).toEqual({positions: ['child'], sectors: ['one']})
+    child.text_atis = ['BJE 120.350']
+    expect((await map.mapControllers())[0].mapData.extended).toEqual({two: child.callsign})
+    const parent = controller('BOS_CTR', ['EVENT'])
+    const result = await map.mapController(parent)
+    expect(result.mapData).toEqual({positions: ['parent'], sectors: ['one', 'two'], ownership: ['EVENT']})
+    expect((await map.getAirportOwnership('TEST'))[0].callsign).toBe(child.callsign)
+})
+
+it('rebuilds the country index only after the external map version changes', async () => {
+    const getCountries = vi.fn(() => [{name: 'First', prefixes: ['TE']}])
+    const dataGet = {} as NonNullable<OpenMapDataOptions['dataGet']>
+    dataGet.version = '1'
+    dataGet.getCountries = getCountries
+    map = initOpenMapData({dataGet, datafeed: () => ({controllers: [], atis: []})})
+    await map.init()
+    expect(getCountries).not.toHaveBeenCalled()
+    expect(map.getAirportCountry('TEST')).toBe('First')
+    getCountries.mockReturnValue([{name: 'Second', prefixes: ['TE']}])
+    expect(map.getAirportCountry('TEST')).toBe('First')
+    dataGet.version = '2'
+    expect(map.getAirportCountry('TEST')).toBe('Second')
+    expect(getCountries).toHaveBeenCalledTimes(2)
+})
+
+it('shows extension frequencies in MHz by sector without changing the controller frequency', async () => {
+    const data = fixture()
+    const config = data.data.divisions.D.configuration
+    config.extensionsDefaults = {showExtensionFrequency: 'when-in-atis'}
+    config.extensions = [
+        {frequencyRequired: true, mapping: [{identifier: 'ARL', frequency: 127100000, sectors: ['one']}]},
+        {showExtensionFrequency: 'always', mapping: [{identifier: 'BJE', frequency: 120.35, sectors: ['two']}]},
+    ]
+    const atc = controller('EXTRA_CTR', ['ARL 127.100 BJE'])
+    await setup(data, [atc])
+    const mapped = await map.mapController(atc)
+    expect(mapped.frequency).toBe(atc.frequency)
+    expect(mapped.mapData.sectorFrequencies).toEqual({one: 127.1, two: 120.35})
+
+    config.extensions[0].frequencyRequired = false
+    atc.text_atis = ['ARL 127.200 BJE']
+    expect((await map.mapController(atc)).mapData.sectorFrequencies).toEqual({two: 120.35})
+    config.extensions[1].showExtensionFrequency = 'never'
+    expect((await map.mapController(atc)).mapData.sectorFrequencies).toBeUndefined()
+    config.extensions[0].frequencyRequired = true
+    expect((await map.mapController(atc)).mapData.sectors).toEqual(['two'])
+})
+
+it('uses runway overrides, ATIS and the default sector, and applies UTC filters across midnight', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-01-05T00:30:00Z'))
+    const data = fixture()
+    const {one, two} = data.data.sectors
+    one.runwayConfigs = [{airport: 'TEST', runway: '09L'}]
+    one.timeConfigs = [{start: {dateIndex: 7, hour: 23}, end: {dateIndex: 1, hour: 1}}]
+    two.runwayConfig = [{airport: 'TEST'}]
+    const runwayConfig = vi.fn<(icao: string) => string[] | undefined>(() => undefined)
+    const atis = [{...controller('TEST_A_ATIS', ['ARRIVAL RWY 09L']), atis_code: 'A'},
+        {...controller('TEST_D_ATIS', ['DEP RWY 27R']), atis_code: 'B'}]
+    await setup(data, [controller('BOS_11_CTR')], {runwayConfig}, atis)
+    expect(await map.getActiveRunways('TEST')).toEqual(['09L', '27R'])
+    runwayConfig.mockClear()
+    expect((await map.mapControllers())[0].mapData.sectors).toEqual(['one'])
+    expect(runwayConfig).toHaveBeenCalledTimes(1)
+    expect((await map.mapControllers({runwayConfig: {TEST: []}}))[0].mapData.positions).toEqual([])
+    atis.length = 0
+    expect(await map.getActiveRunways('TEST')).toEqual([])
+    two.runwayConfig = [{airport: 'TEST', runway: '27'}]
+    expect(await map.getActiveRunways('TEST')).toEqual(['09L'])
+    vi.setSystemTime(new Date('2026-01-05T01:00:00Z'))
+    expect((await map.mapControllers())[0].mapData).toEqual({positions: [], sectors: []})
+})
+
+function volume(id: string, from: number, to: number, x = 0): VolumeCompiled {
+    return {
+        id, type: 'Feature',
+        properties: {floor: {unit: 'FL', value: from}, ceiling: {unit: 'FL', value: to}},
+        geometry: {type: 'Polygon', coordinates: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]]},
+    }
+}
+
+it('resolves shared geometry and filters by height before falling back to the full range', async () => {
+    const data = fixture()
+    const low = volume('low', 0, 10)
+    const high = volume('high', 10, 20)
+    high.properties.floor = {unit: 'm', value: 304.8}
+    high.geometry = null
+    high.properties.geometryFromVolume = 'low'
+    data.volumes = {low, high, full: volume('full', 0, 999)}
+    data.data.sectors.one.volumes = ['full', 'low', 'high', 'high']
+    await setup(data, [])
+    const get = (altitude: number | null, all = false) => map.getVolumesForSector('one', {altitude, all})
+    expect((await get(null)).features[0].id).toBe('full')
+    expect((await get(0)).features[0].id).toBe('low')
+    expect((await get(1000)).features[0]).toEqual({...high, geometry: low.geometry})
+    expect((await get(2000)).features).toEqual([])
+    expect((await get(null, true)).features).toHaveLength(3)
+    low.geometry = null
+    low.properties.geometryFromVolume = 'high'
+    await expect(get(0)).rejects.toThrow('Circular')
+    low.properties.geometryFromVolume = undefined
+    await expect(get(0)).rejects.toThrow('Empty geometry')
+})
+
+it('uses the active ownership volume override and preserves the original owner as a backup', async () => {
+    const data = fixture()
+    data.volumes = {one: volume('one', 0, 999), event: volume('event', 0, 999)}
+    data.data.divisions.D.configuration.ownership = {
+        EVENT: {sectors: {one: {positions: [{id: 'parent'}], resolvedPositions: [{id: 'parent'}], volumes: ['event']}}},
+    }
+    const parent = controller('BOS_CTR', ['EVENT'])
+    await setup(data, [parent, controller('BOS_11_CTR')])
+    expect((await map.mapControllers()).map(item => item.mapData.sectors)).toEqual([['one', 'two'], ['one']])
+    const get = () => map.getVolumesForSector('one', {altitude: null})
+    expect((await get()).features[0].id).toBe('event')
+    parent.text_atis = []
+    expect((await get()).features[0].id).toBe('one')
+})
+
+it('uses FL000–999 only for an overview or when there are no detailed layers', async () => {
+    const data = fixture()
+    data.volumes = {full: volume('full', 0, 999), lower: volume('lower', 0, 100), upper: volume('upper', 100, 999)}
+    data.data.sectors.one.volumes = ['full', 'lower', 'upper']
+    await setup(data, [])
+    const get = async (altitude: number | null) => (await map.getVolumesForSector('one', {altitude})).features.map(f => f.id)
+    expect(await get(null)).toEqual(['full'])
+    expect(await get(-50)).toEqual(['lower'])
+    expect(await get(10000)).toEqual(['upper'])
+    expect(await get(100000)).toEqual(['upper'])
+    data.data.sectors.one.volumes = ['full']
+    expect(await get(100000)).toEqual(['full'])
+})
+
+it('combines on demand, shares concurrent work and invalidates the cache for changed geometry', async () => {
+    const data = fixture()
+    data.volumes = {a: volume('a', 0, 10), b: volume('b', 10, 20, 2)}
+    data.data.sectors.one.volumes = ['a', 'b']
+    const setCachedData = vi.fn()
+    await setup(data, [], {combinedOptions: {useWorker: false, setCachedData}})
+    const get = (combined: boolean) => map.getVolumesForSector('one', {altitude: null, combined})
+    expect((await get(false)).features).toEqual([])
+    const [first, second] = await Promise.all([get(true), get(true)])
+    expect(first).toEqual(second)
+    expect(first.features[0].geometry.type).toBe('MultiPolygon')
+    expect(setCachedData).toHaveBeenCalledTimes(1)
+    data.volumes.b.geometry = volume('b', 10, 20, 1).geometry
+    expect((await get(true)).features[0].geometry.type).toBe('Polygon')
+    expect(setCachedData).toHaveBeenCalledTimes(2)
+})

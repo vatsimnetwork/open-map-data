@@ -3,5 +3,12 @@
     "simawareIds": [
       { "id": "VOK", "fir": "ZBAA" }
     ]
+  },
+  "EUD": {
+    "subdivisions": {
+      "SCA": {
+        "prefixes": ["EK"]
+      }
+    }
   }
 }

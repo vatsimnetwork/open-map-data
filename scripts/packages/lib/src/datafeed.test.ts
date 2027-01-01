@@ -3,7 +3,7 @@ import {initOpenMapData, type OpenMapDataOptions} from "./index.ts";
 import {OpenMapDataError} from "./utils/error.ts";
 
 const dataGet = {} as OpenMapDataOptions['dataGet']
-const feed = {controllers: []}
+const feed = {controllers: [], atis: []}
 const response = () => Response.json(feed)
 let instance: ReturnType<typeof initOpenMapData>
 

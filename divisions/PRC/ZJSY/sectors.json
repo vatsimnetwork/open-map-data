@@ -30,5 +30,21 @@
     "positions": [
       "ZJSY-SAO"
     ]
+  },
+  "ZJSY-SAN1": {
+    "volumes": [
+      "ZJSY-SAN1"
+    ],
+    "positions": [
+      "ZJSY-SAN1"
+    ]
+  },
+  "ZJSY-SAS": {
+    "volumes": [
+      "ZJSY-SAS"
+    ],
+    "positions": [
+      "ZJSY-SAS"
+    ]
   }
 }

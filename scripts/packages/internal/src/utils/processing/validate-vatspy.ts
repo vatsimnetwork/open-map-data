@@ -31,13 +31,14 @@ export function validateVatSpyReferences(
         }
     }
 
-    const mismatches: Array<[string, string[]]> = [
+    const checks: Array<[string, string[]]> = [
         ['FIRs without GeoJSON boundary', [...firBoundaries].filter(id => !geojsonIds.has(id))],
         ['FIRs without DAT boundary', [...firBoundaries].filter(id => !datIds.has(id))],
         ['GeoJSON boundaries without DAT boundary', [...geojsonIds].filter(id => !datIds.has(id))],
         ['DAT boundaries without GeoJSON boundary', [...datIds].filter(id => !geojsonIds.has(id))],
         ['UIRs with unknown FIR', [...uirFirs].filter(id => !firIds.has(id))],
-    ].filter(([, ids]) => ids.length);
+    ];
+    const mismatches = checks.filter(([, ids]) => ids.length);
 
     if (mismatches.length) {
         throw new Error(`Inconsistent VAT-Spy data: ${mismatches.map(([kind, ids]) => `${kind}: ${ids.join(', ')}`).join('; ')}`);

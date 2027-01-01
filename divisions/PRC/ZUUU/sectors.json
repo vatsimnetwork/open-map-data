@@ -54,5 +54,13 @@
     "positions": [
       "ZUUU-CDW"
     ]
+  },
+  "ZUUU-CDC": {
+    "volumes": [
+      "ZUUU-CDC"
+    ],
+    "positions": [
+      "ZUUU-CDC"
+    ]
   }
 }

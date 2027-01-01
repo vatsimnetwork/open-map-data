@@ -1,5 +1,39 @@
 {
   "divisions": {
+    "EUD": {
+      "code": "EUD",
+      "name": "Europe (except UK)",
+      "region": "EMEA",
+      "countries": [
+        {
+          "name": "Denmark",
+          "prefixes": [
+            "EK"
+          ]
+        }
+      ],
+      "subdivisions": {
+        "SCA": {
+          "callsigns": [
+            {
+              "prefixes": [
+                "EK"
+              ],
+              "suffixes": [
+                "CTR"
+              ],
+              "callsign": "Control"
+            }
+          ],
+          "name": "Scandinavia"
+        }
+      },
+      "firs": {
+        "EKDK": {
+          "configuration": {}
+        }
+      }
+    },
     "PRC": {
       "code": "PRC",
       "name": "People's Republic of China",
@@ -43,259 +77,259 @@
                 "identifier": "ZBAA",
                 "frequency": 128.3,
                 "sectors": [
-                  "sector:ZBAA"
+                  "sector:ZBAA/ZBAA"
                 ]
               },
               {
                 "identifier": "BJE",
                 "frequency": 120.35,
                 "sectors": [
-                  "sector:ZBAA-E"
+                  "sector:ZBAA/ZBAA-BJE"
                 ]
               },
               {
                 "identifier": "BJE1",
                 "frequency": 125.9,
                 "sectors": [
-                  "sector:ZBAA-E1"
+                  "sector:ZBAA/ZBAA-BJE1"
                 ]
               },
               {
                 "identifier": "BJE2",
                 "frequency": 125.6,
                 "sectors": [
-                  "sector:ZBAA-E2"
+                  "sector:ZBAA/ZBAA-BJE2"
                 ]
               },
               {
                 "identifier": "BJS",
                 "frequency": 127.35,
                 "sectors": [
-                  "sector:ZBAA-S"
+                  "sector:ZBAA/ZBAA-BJS"
                 ]
               },
               {
                 "identifier": "BJS1",
                 "frequency": 126.95,
                 "sectors": [
-                  "sector:ZBAA-S1"
+                  "sector:ZBAA/ZBAA-BJS1"
                 ]
               },
               {
                 "identifier": "BJW",
                 "frequency": 128.1,
                 "sectors": [
-                  "sector:ZBAA-W"
+                  "sector:ZBAA/ZBAA-BJW"
                 ]
               },
               {
                 "identifier": "BJW1",
                 "frequency": 124.55,
                 "sectors": [
-                  "sector:ZBAA-W1"
+                  "sector:ZBAA/ZBAA-BJW1"
                 ]
               },
               {
                 "identifier": "BJW2",
                 "frequency": 126.7,
                 "sectors": [
-                  "sector:ZBAA-W2"
+                  "sector:ZBAA/ZBAA-BJW2"
                 ]
               },
               {
                 "identifier": "BJN",
                 "frequency": 133.025,
                 "sectors": [
-                  "sector:ZBAA-N"
+                  "sector:ZBAA/ZBAA-BJN"
                 ]
               },
               {
                 "identifier": "BJN1",
                 "frequency": 127.7,
                 "sectors": [
-                  "sector:ZBAA-N1"
+                  "sector:ZBAA/ZBAA-BJN1"
                 ]
               },
               {
                 "identifier": "ZBHH",
                 "frequency": 133.7,
                 "sectors": [
-                  "sector:ZBHH"
+                  "sector:ZBHH/ZBHH"
                 ]
               },
               {
                 "identifier": "HHW",
                 "frequency": 119.325,
                 "sectors": [
-                  "sector:ZBHH-W"
+                  "sector:ZBHH/ZBHH-HHW"
                 ]
               },
               {
                 "identifier": "ZGGG",
                 "frequency": 118.95,
                 "sectors": [
-                  "sector:ZGGG"
+                  "sector:ZGGG/ZGGG"
                 ]
               },
               {
                 "identifier": "GZE",
                 "frequency": 133.475,
                 "sectors": [
-                  "sector:ZGGG-E"
+                  "sector:ZGGG/ZGGG-GZE"
                 ]
               },
               {
                 "identifier": "GZE1",
                 "frequency": 133.975,
                 "sectors": [
-                  "sector:ZGGG-E1"
+                  "sector:ZGGG/ZGGG-GZE1"
                 ]
               },
               {
                 "identifier": "GZS",
                 "frequency": 124.45,
                 "sectors": [
-                  "sector:ZGGG-S"
+                  "sector:ZGGG/ZGGG-GZS"
                 ]
               },
               {
                 "identifier": "GZS1",
                 "frequency": 125.35,
                 "sectors": [
-                  "sector:ZGGG-S1"
+                  "sector:ZGGG/ZGGG-GZS1"
                 ]
               },
               {
                 "identifier": "GZW",
                 "frequency": 133.525,
                 "sectors": [
-                  "sector:ZGGG-W"
+                  "sector:ZGGG/ZGGG-GZW"
                 ]
               },
               {
                 "identifier": "GZW1",
                 "frequency": 132.75,
                 "sectors": [
-                  "sector:ZGGG-W1"
+                  "sector:ZGGG/ZGGG-GZW1"
                 ]
               },
               {
                 "identifier": "GZN",
                 "frequency": 118.9,
                 "sectors": [
-                  "sector:ZGGG-N"
+                  "sector:ZGGG/ZGGG-GZN"
                 ]
               },
               {
                 "identifier": "GZN1",
                 "frequency": 134.1,
                 "sectors": [
-                  "sector:ZGGG-N1"
+                  "sector:ZGGG/ZGGG-GZN1"
                 ]
               },
               {
                 "identifier": "GZC",
                 "frequency": 126.15,
                 "sectors": [
-                  "sector:ZGGG-C"
+                  "sector:ZGGG/ZGGG-GZC"
                 ]
               },
               {
                 "identifier": "GZC1",
                 "frequency": 135.45,
                 "sectors": [
-                  "sector:ZGGG-C1"
+                  "sector:ZGGG/ZGGG-GZC1"
                 ]
               },
               {
                 "identifier": "ZHCC",
                 "frequency": 119.35,
                 "sectors": [
-                  "sector:ZHCC"
+                  "sector:ZHCC/ZHCC"
                 ]
               },
               {
                 "identifier": "ZZW",
                 "frequency": 134.6,
                 "sectors": [
-                  "sector:ZHCC-W"
+                  "sector:ZHCC/ZHCC-ZZW"
                 ]
               },
               {
                 "identifier": "ZHHH",
                 "frequency": 119.7,
                 "sectors": [
-                  "sector:ZHHH"
+                  "sector:ZHHH/ZHHH"
                 ]
               },
               {
                 "identifier": "WHW",
                 "frequency": 119.3,
                 "sectors": [
-                  "sector:ZHHH-W"
+                  "sector:ZHHH/ZHHH-WHW"
                 ]
               },
               {
                 "identifier": "ZLLL",
                 "frequency": 134.7,
                 "sectors": [
-                  "sector:ZLLL"
+                  "sector:ZLLL/ZLLL"
                 ]
               },
               {
                 "identifier": "LZS",
                 "frequency": 124.525,
                 "sectors": [
-                  "sector:ZLLL-S"
+                  "sector:ZLLL/ZLLL-LZS"
                 ]
               },
               {
                 "identifier": "LZS1",
                 "frequency": 120.525,
                 "sectors": [
-                  "sector:ZLLL-S1"
+                  "sector:ZLLL/ZLLL-LZS1"
                 ]
               },
               {
                 "identifier": "LZS2",
                 "frequency": 132.8,
                 "sectors": [
-                  "sector:ZLLL-S2"
+                  "sector:ZLLL/ZLLL-LZS2"
                 ]
               },
               {
                 "identifier": "LZN",
                 "frequency": 128.725,
                 "sectors": [
-                  "sector:ZLLL-N"
+                  "sector:ZLLL/ZLLL-LZN"
                 ]
               },
               {
                 "identifier": "LZN1",
                 "frequency": 133.35,
                 "sectors": [
-                  "sector:ZLLL-N1"
+                  "sector:ZLLL/ZLLL-LZN1"
                 ]
               },
               {
                 "identifier": "LZC",
                 "frequency": 123.75,
                 "sectors": [
-                  "sector:ZLLL-C"
+                  "sector:ZLLL/ZLLL-LZC"
                 ]
               },
               {
                 "identifier": "ZLXY",
                 "frequency": 125.3,
                 "sectors": [
-                  "sector:ZLXY"
+                  "sector:ZLXY/ZLXY"
                 ]
               },
               {
                 "identifier": "XAS",
                 "frequency": 122.2,
                 "sectors": [
-                  "sector:ZLXY-S"
+                  "sector:ZLXY/ZLXY-XAS"
                 ]
               },
               {
@@ -351,483 +385,483 @@
                 "identifier": "ZSJN",
                 "frequency": 122.9,
                 "sectors": [
-                  "sector:ZSJN"
+                  "sector:ZSJN/ZSJN"
                 ]
               },
               {
                 "identifier": "JNE",
                 "frequency": 132.375,
                 "sectors": [
-                  "sector:ZSJN-E"
+                  "sector:ZSJN/ZSJN-JNE"
                 ]
               },
               {
                 "identifier": "ZSOF",
                 "frequency": 125.775,
                 "sectors": [
-                  "sector:ZSOF"
+                  "sector:ZSOF/ZSOF"
                 ]
               },
               {
                 "identifier": "HFN",
                 "frequency": 126.125,
                 "sectors": [
-                  "sector:ZSOF-N"
+                  "sector:ZSOF/ZSOF-HFN"
                 ]
               },
               {
                 "identifier": "ZSQD",
                 "frequency": 128.55,
                 "sectors": [
-                  "sector:ZSQD"
+                  "sector:ZSQD/ZSQD"
                 ]
               },
               {
                 "identifier": "QDH",
                 "frequency": 133.05,
                 "sectors": [
-                  "sector:ZSQD-H"
+                  "sector:ZSQD/ZSQD-QDH"
                 ]
               },
               {
                 "identifier": "ZSSS",
                 "frequency": 120.95,
                 "sectors": [
-                  "sector:ZSSS"
+                  "sector:ZSSS/ZSSS"
                 ]
               },
               {
                 "identifier": "SHE",
                 "frequency": 120.75,
                 "sectors": [
-                  "sector:ZSSS-E"
+                  "sector:ZSSS/ZSSS-SHE"
                 ]
               },
               {
                 "identifier": "SHE1",
                 "frequency": 135,
                 "sectors": [
-                  "sector:ZSSS-E1"
+                  "sector:ZSSS/ZSSS-SHE1"
                 ]
               },
               {
                 "identifier": "SHS",
                 "frequency": 128.35,
                 "sectors": [
-                  "sector:ZSSS-S"
+                  "sector:ZSSS/ZSSS-SHS"
                 ]
               },
               {
                 "identifier": "SHS1",
                 "frequency": 128.15,
                 "sectors": [
-                  "sector:ZSSS-S1"
+                  "sector:ZSSS/ZSSS-SHS1"
                 ]
               },
               {
                 "identifier": "SHS2",
                 "frequency": 128.7,
                 "sectors": [
-                  "sector:ZSSS-S2"
+                  "sector:ZSSS/ZSSS-SHS2"
                 ]
               },
               {
                 "identifier": "SHW",
                 "frequency": 132.4,
                 "sectors": [
-                  "sector:ZSSS-W"
+                  "sector:ZSSS/ZSSS-SHW"
                 ]
               },
               {
                 "identifier": "SHW1",
                 "frequency": 134.25,
                 "sectors": [
-                  "sector:ZSSS-W1"
+                  "sector:ZSSS/ZSSS-SHW1"
                 ]
               },
               {
                 "identifier": "SHW2",
                 "frequency": 120.1,
                 "sectors": [
-                  "sector:ZSSS-W2"
+                  "sector:ZSSS/ZSSS-SHW2"
                 ]
               },
               {
                 "identifier": "SHC",
                 "frequency": 132.625,
                 "sectors": [
-                  "sector:ZSSS-C"
+                  "sector:ZSSS/ZSSS-SHC"
                 ]
               },
               {
                 "identifier": "SHC1",
                 "frequency": 135.75,
                 "sectors": [
-                  "sector:ZSSS-C1"
+                  "sector:ZSSS/ZSSS-SHC1"
                 ]
               },
               {
                 "identifier": "ZYTL",
                 "frequency": 132.95,
                 "sectors": [
-                  "sector:ZYTL"
+                  "sector:ZYTL/ZYTL"
                 ]
               },
               {
                 "identifier": "DLE",
                 "frequency": 120.7,
                 "sectors": [
-                  "sector:ZYTL-E"
+                  "sector:ZYTL/ZYTL-DLE"
                 ]
               },
               {
                 "identifier": "DLS",
                 "frequency": 133.15,
                 "sectors": [
-                  "sector:ZYTL-S"
+                  "sector:ZYTL/ZYTL-DLS"
                 ]
               },
               {
                 "identifier": "DLW",
                 "frequency": 123.2,
                 "sectors": [
-                  "sector:ZYTL-W"
+                  "sector:ZYTL/ZYTL-DLW"
                 ]
               },
               {
                 "identifier": "DLN",
                 "frequency": 128.125,
                 "sectors": [
-                  "sector:ZYTL-N"
+                  "sector:ZYTL/ZYTL-DLN"
                 ]
               },
               {
                 "identifier": "ZYTX",
                 "frequency": 118.9,
                 "sectors": [
-                  "sector:ZYTX"
+                  "sector:ZYTX/ZYTX"
                 ]
               },
               {
                 "identifier": "SYS",
                 "frequency": 125.325,
                 "sectors": [
-                  "sector:ZYTX-S"
+                  "sector:ZYTX/ZYTX-SYS"
                 ]
               },
               {
                 "identifier": "SYW",
                 "frequency": 125.95,
                 "sectors": [
-                  "sector:ZYTX-W"
+                  "sector:ZYTX/ZYTX-SYW"
                 ]
               },
               {
                 "identifier": "SYN",
                 "frequency": 133.25,
                 "sectors": [
-                  "sector:ZYTX-N"
+                  "sector:ZYTX/ZYTX-SYN"
                 ]
               },
               {
                 "identifier": "SYN1",
                 "frequency": 120.975,
                 "sectors": [
-                  "sector:ZYTX-N1"
+                  "sector:ZYTX/ZYTX-SYN1"
                 ]
               },
               {
                 "identifier": "ZGHA",
                 "frequency": 132.55,
                 "sectors": [
-                  "sector:ZGHA"
+                  "sector:ZGHA/ZGHA"
                 ]
               },
               {
                 "identifier": "CSW",
                 "frequency": 123.9,
                 "sectors": [
-                  "sector:ZGHA-W"
+                  "sector:ZGHA/ZGHA-CSW"
                 ]
               },
               {
                 "identifier": "ZGNN",
                 "frequency": 133.6,
                 "sectors": [
-                  "sector:ZGNN"
+                  "sector:ZGNN/ZGNN"
                 ]
               },
               {
                 "identifier": "NNE",
                 "frequency": 132.7,
                 "sectors": [
-                  "sector:ZGNN-E"
+                  "sector:ZGNN/ZGNN-NNE"
                 ]
               },
               {
                 "identifier": "NNS",
                 "frequency": 133.95,
                 "sectors": [
-                  "sector:ZGNN-S"
+                  "sector:ZGNN/ZGNN-NNS"
                 ]
               },
               {
                 "identifier": "NNW",
                 "frequency": 133.1,
                 "sectors": [
-                  "sector:ZGNN-W"
+                  "sector:ZGNN/ZGNN-NNW"
                 ]
               },
               {
                 "identifier": "ZJSY",
                 "frequency": 120.5,
                 "sectors": [
-                  "sector:ZJSY"
+                  "sector:ZJSY/ZJSY"
                 ]
               },
               {
                 "identifier": "SAN",
                 "frequency": 134.45,
                 "sectors": [
-                  "sector:ZJSY-N"
+                  "sector:ZJSY/ZJSY-SAN"
                 ]
               },
               {
                 "identifier": "SAL",
                 "frequency": 133.2,
                 "sectors": [
-                  "sector:ZJSY-L"
+                  "sector:ZJSY/ZJSY-SAL"
                 ]
               },
               {
                 "identifier": "SAO",
                 "frequency": 130.2,
                 "sectors": [
-                  "sector:ZJSY-O"
+                  "sector:ZJSY/ZJSY-SAO"
                 ]
               },
               {
                 "identifier": "ZPPP",
                 "frequency": 125.75,
                 "sectors": [
-                  "sector:ZPPP"
+                  "sector:ZPPP/ZPPP"
                 ]
               },
               {
                 "identifier": "KME",
                 "frequency": 120.975,
                 "sectors": [
-                  "sector:ZPPP-E"
+                  "sector:ZPPP/ZPPP-KME"
                 ]
               },
               {
                 "identifier": "KME1",
                 "frequency": 134.35,
                 "sectors": [
-                  "sector:ZPPP-E1"
+                  "sector:ZPPP/ZPPP-KME1"
                 ]
               },
               {
                 "identifier": "KME2",
                 "frequency": 127.5,
                 "sectors": [
-                  "sector:ZPPP-E2"
+                  "sector:ZPPP/ZPPP-KME2"
                 ]
               },
               {
                 "identifier": "KMW",
                 "frequency": 132.425,
                 "sectors": [
-                  "sector:ZPPP-W"
+                  "sector:ZPPP/ZPPP-KMW"
                 ]
               },
               {
                 "identifier": "KMW1",
                 "frequency": 132.175,
                 "sectors": [
-                  "sector:ZPPP-W1"
+                  "sector:ZPPP/ZPPP-KMW1"
                 ]
               },
               {
                 "identifier": "ZSAM",
                 "frequency": 125.7,
                 "sectors": [
-                  "sector:ZSAM"
+                  "sector:ZSAM/ZSAM"
                 ]
               },
               {
                 "identifier": "XMS",
                 "frequency": 133.175,
                 "sectors": [
-                  "sector:ZSAM-S"
+                  "sector:ZSAM/ZSAM-XMS"
                 ]
               },
               {
                 "identifier": "ZSCN",
                 "frequency": 124.15,
                 "sectors": [
-                  "sector:ZSCN"
+                  "sector:ZSCN/ZSCN"
                 ]
               },
               {
                 "identifier": "NCE",
                 "frequency": 125.375,
                 "sectors": [
-                  "sector:ZSCN-E"
+                  "sector:ZSCN/ZSCN-NCE"
                 ]
               },
               {
                 "identifier": "ZUGY",
                 "frequency": 132.85,
                 "sectors": [
-                  "sector:ZUGY"
+                  "sector:ZUGY/ZUGY"
                 ]
               },
               {
                 "identifier": "GYE",
                 "frequency": 120.7,
                 "sectors": [
-                  "sector:ZUGY-E"
+                  "sector:ZUGY/ZUGY-GYE"
                 ]
               },
               {
                 "identifier": "ZUUU",
                 "frequency": 120.9,
                 "sectors": [
-                  "sector:ZUUU"
+                  "sector:ZUUU/ZUUU"
                 ]
               },
               {
                 "identifier": "CDE",
                 "frequency": 134,
                 "sectors": [
-                  "sector:ZUUU-E"
+                  "sector:ZUUU/ZUUU-CDE"
                 ]
               },
               {
                 "identifier": "CDS",
                 "frequency": 133.125,
                 "sectors": [
-                  "sector:ZUUU-S"
+                  "sector:ZUUU/ZUUU-CDS"
                 ]
               },
               {
                 "identifier": "CDW",
                 "frequency": 133.8,
                 "sectors": [
-                  "sector:ZUUU-W"
+                  "sector:ZUUU/ZUUU-CDW"
                 ]
               },
               {
                 "identifier": "CDN",
                 "frequency": 132.3,
                 "sectors": [
-                  "sector:ZUUU-N"
+                  "sector:ZUUU/ZUUU-CDN"
                 ]
               },
               {
                 "identifier": "CDN1",
                 "frequency": 123.7,
                 "sectors": [
-                  "sector:ZUUU-N1"
+                  "sector:ZUUU/ZUUU-CDN1"
                 ]
               },
               {
                 "identifier": "CDG",
                 "frequency": 124.95,
                 "sectors": [
-                  "sector:ZUUU-G"
+                  "sector:ZUUU/ZUUU-CDG"
                 ]
               },
               {
                 "identifier": "ZULS",
                 "frequency": 132.35,
                 "sectors": [
-                  "sector:ZULS"
+                  "sector:ZULS/ZULS"
                 ]
               },
               {
                 "identifier": "LSE",
                 "frequency": 119.375,
                 "sectors": [
-                  "sector:ZULS-E"
+                  "sector:ZULS/ZULS-LSE"
                 ]
               },
               {
                 "identifier": "ZWWW",
                 "frequency": 118.9,
                 "sectors": [
-                  "sector:ZWWW"
+                  "sector:ZWWW/ZWWW"
                 ]
               },
               {
                 "identifier": "WUE",
                 "frequency": 120.575,
                 "sectors": [
-                  "sector:ZWWW-E"
+                  "sector:ZWWW/ZWWW-WUE"
                 ]
               },
               {
                 "identifier": "WUS",
                 "frequency": 118.975,
                 "sectors": [
-                  "sector:ZWWW-S"
+                  "sector:ZWWW/ZWWW-WUS"
                 ]
               },
               {
                 "identifier": "WUS1",
                 "frequency": 125.325,
                 "sectors": [
-                  "sector:ZWWW-S1"
+                  "sector:ZWWW/ZWWW-WUS1"
                 ]
               },
               {
                 "identifier": "WUW",
                 "frequency": 128.15,
                 "sectors": [
-                  "sector:ZWWW-W"
+                  "sector:ZWWW/ZWWW-WUW"
                 ]
               },
               {
                 "identifier": "WUW1",
                 "frequency": 119.3,
                 "sectors": [
-                  "sector:ZWWW-W1"
+                  "sector:ZWWW/ZWWW-WUW1"
                 ]
               },
               {
                 "identifier": "ZYHB",
                 "frequency": 120.55,
                 "sectors": [
-                  "sector:ZYHB"
+                  "sector:ZYHB/ZYHB"
                 ]
               },
               {
                 "identifier": "HBE",
                 "frequency": 133.2,
                 "sectors": [
-                  "sector:ZYHB-E"
+                  "sector:ZYHB/ZYHB-HBE"
                 ]
               },
               {
                 "identifier": "HBE1",
                 "frequency": 128.75,
                 "sectors": [
-                  "sector:ZYHB-E1"
+                  "sector:ZYHB/ZYHB-HBE1"
                 ]
               },
               {
                 "identifier": "HBE2",
                 "frequency": 118.95,
                 "sectors": [
-                  "sector:ZYHB-E2"
+                  "sector:ZYHB/ZYHB-HBE2"
                 ]
               },
               {
                 "identifier": "HBW",
                 "frequency": 123.9,
                 "sectors": [
-                  "sector:ZYHB-W"
+                  "sector:ZYHB/ZYHB-HBW"
                 ]
               }
             ]
@@ -1047,6 +1081,457 @@
     }
   },
   "positions": {
+    "position:NWC": {
+      "callsign": "North Western Russia Control",
+      "suffixes": [
+        "FSS"
+      ],
+      "prefixes": [
+        "RU-NWC"
+      ],
+      "id": "position:NWC",
+      "division": "EUD",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:ULLL/R1",
+        "sector:ULLL/R2",
+        "sector:ULLL/R3",
+        "sector:ULLL/R4",
+        "sector:ULLL/R5",
+        "sector:ULLL/R6",
+        "sector:ULLL/ULLL-APP",
+        "sector:ULLL/ULLI-APP",
+        "sector:ULLL/R1",
+        "sector:ULLL/R2",
+        "sector:ULLL/R3",
+        "sector:ULLL/R4",
+        "sector:ULLL/R5",
+        "sector:ULLL/R6",
+        "sector:ULLL/ULLL-APP",
+        "sector:ULLL/ULLI-APP"
+      ]
+    },
+    "position:BICC": {
+      "name": "Iceland Radio",
+      "prefixes": [
+        "BICC"
+      ],
+      "suffixes": [
+        "FSS"
+      ],
+      "id": "position:BICC",
+      "division": "EUD",
+      "resolvedParent": [],
+      "sectors": []
+    },
+    "position:EKDK/EKDK": {
+      "name": "Kobenhavn",
+      "prefixes": [
+        "EKDK"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        8.949445,
+        56.472916
+      ],
+      "id": "position:EKDK/EKDK",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK",
+        "sector:EKDK/EKDK",
+        "sector:EKDK/EKDK",
+        "sector:EKDK/EKDK"
+      ]
+    },
+    "position:EKDK/EKDK-E": {
+      "name": "Kobenhavn (East)",
+      "prefixes": [
+        "EKDK_A"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.6085,
+        55.4116
+      ],
+      "id": "position:EKDK/EKDK-E",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E"
+      ]
+    },
+    "position:EKDK/EKDK_B": {
+      "name": "Kobenhavn (East)",
+      "prefixes": [
+        "EKDK_B"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.6085,
+        55.4116
+      ],
+      "id": "position:EKDK/EKDK_B",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E"
+      ]
+    },
+    "position:EKDK/EKDK_C": {
+      "name": "Kobenhavn (East)",
+      "prefixes": [
+        "EKDK_C"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.6085,
+        55.4116
+      ],
+      "id": "position:EKDK/EKDK_C",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E"
+      ]
+    },
+    "position:EKDK/EKDK_D": {
+      "name": "Kobenhavn (East)",
+      "prefixes": [
+        "EKDK_D"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.6085,
+        55.4116
+      ],
+      "id": "position:EKDK/EKDK_D",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E"
+      ]
+    },
+    "position:EKDK/EKDK_E": {
+      "name": "Kobenhavn (East)",
+      "prefixes": [
+        "EKDK_E"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.6085,
+        55.4116
+      ],
+      "id": "position:EKDK/EKDK_E",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E"
+      ]
+    },
+    "position:EKDK/EKDK_I": {
+      "name": "Kobenhavn (East)",
+      "prefixes": [
+        "EKDK_I"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.6085,
+        55.4116
+      ],
+      "id": "position:EKDK/EKDK_I",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E"
+      ]
+    },
+    "position:EKDK/EKDK_UA": {
+      "name": "Kobenhavn (East)",
+      "prefixes": [
+        "EKDK_UA"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.6085,
+        55.4116
+      ],
+      "id": "position:EKDK/EKDK_UA",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E"
+      ]
+    },
+    "position:EKDK/EKDK_UC": {
+      "name": "Kobenhavn (East)",
+      "prefixes": [
+        "EKDK_UC"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.6085,
+        55.4116
+      ],
+      "id": "position:EKDK/EKDK_UC",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E",
+        "sector:EKDK/EKDK-E"
+      ]
+    },
+    "position:EKDK/EKDK-L": {
+      "name": "Kobenhavn (West Low)",
+      "prefixes": [
+        "EKDK_L"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        10.093472222222221,
+        56.79636111111112
+      ],
+      "id": "position:EKDK/EKDK-L",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-L",
+        "sector:EKDK/EKDK-L",
+        "sector:EKDK/EKDK-L",
+        "sector:EKDK/EKDK-L"
+      ]
+    },
+    "position:EKDK/EKDK-W": {
+      "name": "Kobenhavn (West)",
+      "prefixes": [
+        "EKDK_V"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        6.872173826086955,
+        56.010350231884054
+      ],
+      "id": "position:EKDK/EKDK-W",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-W",
+        "sector:EKDK/EKDK-W",
+        "sector:EKDK/EKDK-W",
+        "sector:EKDK/EKDK-W"
+      ]
+    },
+    "position:EKDK/EKDK_N": {
+      "name": "Kobenhavn (West)",
+      "prefixes": [
+        "EKDK_N"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        6.872173826086955,
+        56.010350231884054
+      ],
+      "id": "position:EKDK/EKDK_N",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKDK-W",
+        "sector:EKDK/EKDK-W",
+        "sector:EKDK/EKDK-W",
+        "sector:EKDK/EKDK-W"
+      ]
+    },
+    "position:EKDK/EKAH-APP": {
+      "name": "Aarhus Approach",
+      "prefixes": [
+        "EKAH"
+      ],
+      "suffixes": [
+        "APP"
+      ],
+      "id": "position:EKDK/EKAH-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKAH-APP",
+        "sector:EKDK/EKAH-APP",
+        "sector:EKDK/EKAH-APP",
+        "sector:EKDK/EKAH-APP"
+      ]
+    },
+    "position:EKDK/EKBI-APP": {
+      "name": "Billund Approach",
+      "prefixes": [
+        "EKBI"
+      ],
+      "suffixes": [
+        "APP"
+      ],
+      "id": "position:EKDK/EKBI-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKBI-APP",
+        "sector:EKDK/EKBI-APP",
+        "sector:EKDK/EKBI-APP",
+        "sector:EKDK/EKBI-APP"
+      ]
+    },
+    "position:EKDK/EKCH-APP": {
+      "name": "Copenhagen Approach",
+      "prefixes": [
+        "EKCH"
+      ],
+      "suffixes": [
+        "APP"
+      ],
+      "id": "position:EKDK/EKCH-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKCH-APP",
+        "sector:EKDK/EKCH-APP",
+        "sector:EKDK/EKCH-APP",
+        "sector:EKDK/EKCH-APP"
+      ]
+    },
+    "position:EKDK/EKKA-APP": {
+      "name": "Karup Approach",
+      "prefixes": [
+        "EKKA"
+      ],
+      "suffixes": [
+        "APP"
+      ],
+      "id": "position:EKDK/EKKA-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKKA-APP",
+        "sector:EKDK/EKKA-APP",
+        "sector:EKDK/EKKA-APP",
+        "sector:EKDK/EKKA-APP"
+      ]
+    },
+    "position:EKDK/EKSP-APP": {
+      "name": "Skrydstrup Approach",
+      "prefixes": [
+        "EKSP"
+      ],
+      "suffixes": [
+        "APP"
+      ],
+      "id": "position:EKDK/EKSP-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKSP-APP",
+        "sector:EKDK/EKSP-APP",
+        "sector:EKDK/EKSP-APP",
+        "sector:EKDK/EKSP-APP"
+      ]
+    },
+    "position:EKDK/EKYT-APP": {
+      "name": "Aalborg Approach",
+      "prefixes": [
+        "EKYT"
+      ],
+      "suffixes": [
+        "APP"
+      ],
+      "id": "position:EKDK/EKYT-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:EKDK/EKYT-APP",
+        "sector:EKDK/EKYT-APP",
+        "sector:EKDK/EKYT-APP",
+        "sector:EKDK/EKYT-APP"
+      ]
+    },
     "position:ZBAA/ZBAA": {
       "name": "Beijing ACC - Beijing FIR - Beijing",
       "prefixes": [
@@ -2259,6 +2744,50 @@
         "sector:ZJSY/ZJSY-SAO",
         "sector:ZJSY/ZJSY-SAO",
         "sector:ZJSY/ZJSY-SAO"
+      ]
+    },
+    "position:ZJSY/ZJSY-SAN1": {
+      "name": "Sanya ACC North 1 Sector - Sanya FIR - Sanya",
+      "prefixes": [
+        "ZJSY_N1"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        110.259774,
+        21.427439
+      ],
+      "id": "position:ZJSY/ZJSY-SAN1",
+      "division": "PRC",
+      "fir": "ZJSY",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:ZJSY/ZJSY-SAN1",
+        "sector:ZJSY/ZJSY-SAN1",
+        "sector:ZJSY/ZJSY-SAN1"
+      ]
+    },
+    "position:ZJSY/ZJSY-SAS": {
+      "name": "Sanya ACC South Sector - Sanya FIR - Sanya",
+      "prefixes": [
+        "ZJSY_S"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        111.732575,
+        16.798906
+      ],
+      "id": "position:ZJSY/ZJSY-SAS",
+      "division": "PRC",
+      "fir": "ZJSY",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:ZJSY/ZJSY-SAS",
+        "sector:ZJSY/ZJSY-SAS",
+        "sector:ZJSY/ZJSY-SAS"
       ]
     },
     "position:ZLHW/ZLIC-APP": {
@@ -3875,6 +4404,28 @@
         "sector:ZUUU/ZUUU-CDW"
       ]
     },
+    "position:ZUUU/ZUUU-CDC": {
+      "name": "Chengdu ACC Central Sector - Kunming FIR - Chengdu",
+      "prefixes": [
+        "ZUUU_C"
+      ],
+      "suffixes": [
+        "CTR"
+      ],
+      "labelCoordinate": [
+        105.185885,
+        28.834494
+      ],
+      "id": "position:ZUUU/ZUUU-CDC",
+      "division": "PRC",
+      "fir": "ZUUU",
+      "resolvedParent": [],
+      "sectors": [
+        "sector:ZUUU/ZUUU-CDC",
+        "sector:ZUUU/ZUUU-CDC",
+        "sector:ZUUU/ZUUU-CDC"
+      ]
+    },
     "position:ZWUQ/ZWAK-APP": {
       "name": "Aksu Approach",
       "prefixes": [
@@ -4445,36 +4996,6 @@
         "sector:ZYTX/ZYTX-SYW"
       ]
     },
-    "position:NWC": {
-      "callsign": "North Western Russia Control",
-      "suffixes": [
-        "FSS"
-      ],
-      "prefixes": [
-        "RU-NWC"
-      ],
-      "id": "position:NWC",
-      "division": "RUS",
-      "resolvedParent": [],
-      "sectors": [
-        "sector:ULLL/R1",
-        "sector:ULLL/R2",
-        "sector:ULLL/R3",
-        "sector:ULLL/R4",
-        "sector:ULLL/R5",
-        "sector:ULLL/R6",
-        "sector:ULLL/ULLL-APP",
-        "sector:ULLL/ULLI-APP",
-        "sector:ULLL/R1",
-        "sector:ULLL/R2",
-        "sector:ULLL/R3",
-        "sector:ULLL/R4",
-        "sector:ULLL/R5",
-        "sector:ULLL/R6",
-        "sector:ULLL/ULLL-APP",
-        "sector:ULLL/ULLI-APP"
-      ]
-    },
     "position:ULLL/ULLL": {
       "name": "Sankt-Peterburg ACC - Peterburg",
       "callsign": "Peterburg Control",
@@ -4907,6 +5428,244 @@
     }
   },
   "sectors": {
+    "sector:EKDK/EKDK": {
+      "volumes": [
+        "volume:EKDK/EKDK"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKDK"
+        }
+      ],
+      "id": "sector:EKDK/EKDK",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKDK"
+        }
+      ]
+    },
+    "sector:EKDK/EKDK-E": {
+      "volumes": [
+        "volume:EKDK/EKDK-E"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKDK-E"
+        },
+        {
+          "id": "position:EKDK/EKDK_B"
+        },
+        {
+          "id": "position:EKDK/EKDK_C"
+        },
+        {
+          "id": "position:EKDK/EKDK_D"
+        },
+        {
+          "id": "position:EKDK/EKDK_E"
+        },
+        {
+          "id": "position:EKDK/EKDK_I"
+        },
+        {
+          "id": "position:EKDK/EKDK_UA"
+        },
+        {
+          "id": "position:EKDK/EKDK_UC"
+        }
+      ],
+      "id": "sector:EKDK/EKDK-E",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKDK-E"
+        },
+        {
+          "id": "position:EKDK/EKDK_B"
+        },
+        {
+          "id": "position:EKDK/EKDK_C"
+        },
+        {
+          "id": "position:EKDK/EKDK_D"
+        },
+        {
+          "id": "position:EKDK/EKDK_E"
+        },
+        {
+          "id": "position:EKDK/EKDK_I"
+        },
+        {
+          "id": "position:EKDK/EKDK_UA"
+        },
+        {
+          "id": "position:EKDK/EKDK_UC"
+        }
+      ]
+    },
+    "sector:EKDK/EKDK-L": {
+      "volumes": [
+        "volume:EKDK/EKDK-L"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKDK-L"
+        }
+      ],
+      "id": "sector:EKDK/EKDK-L",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKDK-L"
+        }
+      ]
+    },
+    "sector:EKDK/EKDK-W": {
+      "volumes": [
+        "volume:EKDK/EKDK-W"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKDK-W"
+        },
+        {
+          "id": "position:EKDK/EKDK_N"
+        }
+      ],
+      "id": "sector:EKDK/EKDK-W",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKDK-W"
+        },
+        {
+          "id": "position:EKDK/EKDK_N"
+        }
+      ]
+    },
+    "sector:EKDK/EKAH-APP": {
+      "volumes": [
+        "volume:EKDK/EKAH-APP"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKAH-APP"
+        }
+      ],
+      "id": "sector:EKDK/EKAH-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKAH-APP"
+        }
+      ]
+    },
+    "sector:EKDK/EKBI-APP": {
+      "volumes": [
+        "volume:EKDK/EKBI-APP"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKBI-APP"
+        }
+      ],
+      "id": "sector:EKDK/EKBI-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKBI-APP"
+        }
+      ]
+    },
+    "sector:EKDK/EKCH-APP": {
+      "volumes": [
+        "volume:EKDK/EKCH-APP"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKCH-APP"
+        }
+      ],
+      "id": "sector:EKDK/EKCH-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKCH-APP"
+        }
+      ]
+    },
+    "sector:EKDK/EKKA-APP": {
+      "volumes": [
+        "volume:EKDK/EKKA-APP"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKKA-APP"
+        }
+      ],
+      "id": "sector:EKDK/EKKA-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKKA-APP"
+        }
+      ]
+    },
+    "sector:EKDK/EKSP-APP": {
+      "volumes": [
+        "volume:EKDK/EKSP-APP"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKSP-APP"
+        }
+      ],
+      "id": "sector:EKDK/EKSP-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKSP-APP"
+        }
+      ]
+    },
+    "sector:EKDK/EKYT-APP": {
+      "volumes": [
+        "volume:EKDK/EKYT-APP"
+      ],
+      "positions": [
+        {
+          "id": "position:EKDK/EKYT-APP"
+        }
+      ],
+      "id": "sector:EKDK/EKYT-APP",
+      "division": "EUD",
+      "subdivision": "SCA",
+      "fir": "EKDK",
+      "resolvedPositions": [
+        {
+          "id": "position:EKDK/EKYT-APP"
+        }
+      ]
+    },
     "sector:ZBAA/ZBAA": {
       "volumes": [
         "volume:ZBAA/ZBAA"
@@ -5966,6 +6725,42 @@
       "resolvedPositions": [
         {
           "id": "position:ZJSY/ZJSY-SAO"
+        }
+      ]
+    },
+    "sector:ZJSY/ZJSY-SAN1": {
+      "volumes": [
+        "volume:ZJSY/ZJSY-SAN1"
+      ],
+      "positions": [
+        {
+          "id": "position:ZJSY/ZJSY-SAN1"
+        }
+      ],
+      "id": "sector:ZJSY/ZJSY-SAN1",
+      "division": "PRC",
+      "fir": "ZJSY",
+      "resolvedPositions": [
+        {
+          "id": "position:ZJSY/ZJSY-SAN1"
+        }
+      ]
+    },
+    "sector:ZJSY/ZJSY-SAS": {
+      "volumes": [
+        "volume:ZJSY/ZJSY-SAS"
+      ],
+      "positions": [
+        {
+          "id": "position:ZJSY/ZJSY-SAS"
+        }
+      ],
+      "id": "sector:ZJSY/ZJSY-SAS",
+      "division": "PRC",
+      "fir": "ZJSY",
+      "resolvedPositions": [
+        {
+          "id": "position:ZJSY/ZJSY-SAS"
         }
       ]
     },
@@ -7388,6 +8183,24 @@
       "resolvedPositions": [
         {
           "id": "position:ZUUU/ZUUU-CDW"
+        }
+      ]
+    },
+    "sector:ZUUU/ZUUU-CDC": {
+      "volumes": [
+        "volume:ZUUU/ZUUU-CDC"
+      ],
+      "positions": [
+        {
+          "id": "position:ZUUU/ZUUU-CDC"
+        }
+      ],
+      "id": "sector:ZUUU/ZUUU-CDC",
+      "division": "PRC",
+      "fir": "ZUUU",
+      "resolvedPositions": [
+        {
+          "id": "position:ZUUU/ZUUU-CDC"
         }
       ]
     },

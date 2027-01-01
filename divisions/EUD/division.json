@@ -1,0 +1,29 @@
+{
+  "code": "EUD",
+  "name": "Europe (except UK)",
+  "region": "EMEA",
+  "countries": [
+    {
+      "name": "Denmark",
+      "prefixes": [
+        "EK"
+      ]
+    }
+  ],
+  "subdivisions": {
+    "SCA": {
+      "callsigns": [
+        {
+          "prefixes": [
+            "EK"
+          ],
+          "suffixes": [
+            "CTR"
+          ],
+          "callsign": "Control"
+        }
+      ],
+      "name": "Scandinavia"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import {assertActive, type DataResult, type OpenMapDataState} from "../class.ts";
+import {MapDatabase} from "./database.ts";
 import {fetchDatafeed} from "./datafeed.ts";
 import {OpenMapDataError} from "./error.ts";
 import type {PositionDefinitionCompiled} from "shared/types";
@@ -9,14 +10,13 @@ export function getPositionsPrefixesMap(this: OpenMapDataState, positions?: Data
     if (!positions)
         throw new OpenMapDataError('Data is not defined in getPrefixesCache. You can pass it via parameter or set up dataGet')
 
-    const map: Record<string, PositionDefinitionCompiled[]> = {}
+    const map: Record<string, PositionDefinitionCompiled[]> = Object.create(null)
 
-    for (let key in positions) {
-        const position = positions[key]
-
-        for (const suffix of position.suffixes) {
-            if (!map[suffix]) map[suffix] ??= []
-            map[suffix].push(position)
+    for (const position of Object.values(positions)) {
+        for (const prefix of position.prefixes) {
+            const key = prefix.toUpperCase()
+            map[key] ??= []
+            map[key].push(position)
         }
     }
 
@@ -36,33 +36,56 @@ async function initialize(this: OpenMapDataState, data?: DataResult) {
         const {readFileSync} = await import("node:fs")
         assertActive(this)
         const dist = new URL("dist/", import.meta.resolve("internal/package.json"))
-        this.localData = {
+        data = {
+            version: Date.now().toString(),
             airports: JSON.parse(readFileSync(new URL("airports.json", dist), 'utf-8')),
             data: JSON.parse(readFileSync(new URL("data.json", dist), 'utf-8')),
             volumes: JSON.parse(readFileSync(new URL("volumes.json", dist), 'utf-8')),
         }
-
-        const prefixes = getPositionsPrefixesMap.call(this)
-
-        this.dataGet = {
-            getAirport: key => this.localData!.airports[key],
-            getDivision: key => this.localData!.data.divisions[key],
-            getDivisions: () => Object.values(this.localData!.data.divisions),
-            getPosition: key => this.localData!.data.positions[key],
-            getPositions: () => Object.values(this.localData!.data.positions),
-            getPositionsByPrefix: key => prefixes[key],
-            getSector: key => this.localData!.data.sectors[key],
-            getSectors: () => Object.values(this.localData!.data.sectors),
-            getVolume: key => this.localData!.volumes[key],
-            getVolumes: () => Object.values(this.localData!.volumes),
-        }
     } else if (this.dataFetchOptions && this.dataFetchOptions.autoUpdate !== false && typeof window === 'undefined') {
         throw new OpenMapDataError('Not implemented')
-    } else if (data) {
-        throw new OpenMapDataError('Not implemented')
-    } else if (!this.dataGet) {
-        throw new OpenMapDataError('You must define at least one source for Open Map Data')
     }
+
+    if (typeof window !== 'undefined' && (this.browserIDBCache || this.combinedOptions?.browserIDBCache)) {
+        this.database ??= new MapDatabase()
+        if (this.browserIDBCache && (data || !this.dataGet)) {
+            try {
+                const stored = await this.database.loadMap(data)
+                assertActive(this)
+                if (stored) {
+                    this.dataGet = stored
+                    data = undefined
+                }
+            } catch (error) {
+                assertActive(this)
+                if (!data) throw error
+                console.error(error)
+            }
+        }
+    }
+
+    if (data) {
+        this.localData = data
+        const prefixes = getPositionsPrefixesMap.call(this)
+        const divisions = Object.values(data.data.divisions)
+        const countries = divisions.flatMap(division => division.countries ?? [])
+        this.dataGet = {
+            version: data.version,
+            getCountries: () => countries,
+            getAirport: key => data.airports[key],
+            getAirports: () => Object.values(data.airports),
+            getDivision: key => data.data.divisions[key],
+            getDivisions: () => divisions,
+            getPosition: key => data.data.positions[key],
+            getPositions: () => Object.values(data.data.positions),
+            getPositionsByPrefix: key => prefixes[key.toUpperCase()] ?? [],
+            getSector: key => data.data.sectors[key],
+            getSectors: () => Object.values(data.data.sectors),
+            getVolume: key => data.volumes[key],
+            getVolumes: () => Object.values(data.volumes),
+        }
+    }
+    if (!this.dataGet) throw new OpenMapDataError('You must define at least one source for Open Map Data')
 
     const options = this.autoFetchDatafeed
     const interval = (typeof options === 'object' ? options.interval : undefined) ?? 5000

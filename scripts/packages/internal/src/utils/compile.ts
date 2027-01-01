@@ -71,6 +71,20 @@ export interface CompileContext extends CompileSettings {
     }>
 }
 
+function collectConfigurationReferences(context: CompileContext, config: Configuration) {
+    const area = {
+        division: context.currentDivision,
+        subdivision: context.currentSubdivision ?? undefined,
+        fir: context.currentFir ?? undefined,
+    }
+    for (const extension of config.extensions ?? []) {
+        for (const mapping of extension.mapping ?? []) {
+            context.leftovers.push({...area, config: mapping})
+        }
+    }
+    if (config.ownership) context.leftovers.push({...area, ownership: config.ownership})
+}
+
 export function compileDirectory(context: CompileContext) {
     const path = context.currentPath
 
@@ -85,28 +99,7 @@ export function compileDirectory(context: CompileContext) {
             config = context.divisions[context.currentDivision]!.configuration
         }
 
-        if (config && config.extensionsDefaults && config.extensions?.length) {
-            config.extensions!.forEach((x) => {
-                Object.assign(x, config.extensionsDefaults!)
-            })
-        }
-
-        for (const extension of config?.extensions ?? []) {
-            for (const mapping of extension.mapping ?? []) {
-                context.leftovers.push({
-                    config: mapping,
-                    division: context.currentDivision,
-                    subdivision: context.currentSubdivision ?? undefined,
-                    fir: context.currentFir ?? undefined,
-                })
-            }
-        }
-        if (config?.ownership) context.leftovers.push({
-            ownership: config.ownership,
-            division: context.currentDivision,
-            subdivision: context.currentSubdivision ?? undefined,
-            fir: context.currentFir ?? undefined,
-        })
+        if (config) collectConfigurationReferences(context, config)
     }
 
     for (const dir of readdirSync(path, {withFileTypes: true})) {
@@ -126,19 +119,7 @@ export function compileDirectory(context: CompileContext) {
         if (existsSync(join(context.currentPath, 'configuration.json'))) {
             context.divisions[context.currentDivision]!.firs[fir].configuration = checkSchema('configuration', JSON.parse(readFileSync(join(context.currentPath, 'configuration.json'), 'utf-8')), context.validate)
 
-            if (context.divisions[context.currentDivision]!.firs[fir].configuration.extensionsDefaults && context.divisions[context.currentDivision]!.firs[fir].configuration.extensions?.length) {
-                context.divisions[context.currentDivision]!.firs[fir].configuration.extensions!.forEach((x) => {
-                    Object.assign(x, context.divisions[context.currentDivision]!.firs[fir].configuration.extensionsDefaults!)
-                })
-            }
-
-            const config = context.divisions[context.currentDivision]!.firs[fir].configuration
-            if (config.ownership) context.leftovers.push({
-                ownership: config.ownership,
-                division: context.currentDivision,
-                subdivision: context.currentSubdivision ?? undefined,
-                fir,
-            })
+            collectConfigurationReferences(context, context.divisions[context.currentDivision]!.firs[fir].configuration)
         }
 
         if (existsSync(join(context.currentPath, 'positions.json'))) {
@@ -217,8 +198,11 @@ export function compileAllSet(settings: CompileSettings = {}) {
                 if (existsSync(path)) {
                     context.currentPath = path;
 
-                    const positions = checkSchema('positions', JSON.parse(readFileSync(join(context.currentPath, 'positions.json'), 'utf-8')), validate);
-                    processPositions(positions, context)
+                    const positionsPath = join(path, 'positions.json')
+                    if (existsSync(positionsPath)) {
+                        const positions = checkSchema('positions', JSON.parse(readFileSync(positionsPath, 'utf-8')), validate);
+                        processPositions(positions, context)
+                    }
 
                     compileDirectory(context);
                 }
