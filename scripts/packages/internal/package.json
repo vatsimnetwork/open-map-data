@@ -1,6 +1,7 @@
 {
   "name": "internal",
   "type": "module",
+  "private": true,
   "engines": {
     "node": ">22"
   },

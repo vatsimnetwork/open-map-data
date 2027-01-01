@@ -1,6 +1,7 @@
 {
   "name": "shared",
   "type": "module",
+  "private": true,
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
     "@types/node": "^26.6.4",

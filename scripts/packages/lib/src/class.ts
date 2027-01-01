@@ -1,0 +1,197 @@
+import type {
+    AirportCompiled,
+    DatafeedV3, DatafeedV4,
+    Division,
+    PositionDefinitionCompiled,
+    SectorCompiled,
+    VolumeCompiled
+} from "shared/types";
+import {defu} from "defu";
+import {OpenMapDataError} from "./utils/error.ts";
+import {fetchDatafeed} from "./utils/datafeed.ts";
+import {getPositionsPrefixesMap, init} from "./utils/init.ts";
+
+export interface CachedCombinedData {
+    volumes: VolumeCompiled[];
+}
+
+type MaybePromise<T> = T | PromiseLike<T>;
+
+export interface DataResult {
+    airports: Record<string, AirportCompiled>
+    data: {
+        divisions: Record<string, Division>
+        positions: Record<string, PositionDefinitionCompiled>
+        sectors: Record<string, SectorCompiled>
+    }
+    volumes: Record<string, VolumeCompiled>
+}
+
+export type RequiredDatafeed = Pick<DatafeedV3 | DatafeedV4, 'controllers'>
+
+export interface OpenMapDataOptions {
+    /**
+     * @description will automatically create IndexedDB to cache data during initialization
+     * @default false
+     */
+    browserIDBCache?: boolean;
+    /**
+     * @description Library will handle this automatically by using browserIDBCache and passing whole data during initialization. Otherwise, this is required
+     * @note This option is designed such way so you don't store everything in memory - you shall use Redis/anything else (SSR) or IDB/API (CSR) so you don't store unnecessary data
+     */
+    dataGet?: {
+        getAirport: (key: string) => MaybePromise<AirportCompiled | null | undefined>
+        getDivision: (key: string) => MaybePromise<Division | null | undefined>
+        getDivisions: () => MaybePromise<Division[]>
+        getPosition: (key: string) => MaybePromise<PositionDefinitionCompiled | null | undefined>
+        getPositions: () => MaybePromise<PositionDefinitionCompiled[]>
+        getPositionsByPrefix: (prefix: string) => MaybePromise<PositionDefinitionCompiled[]>
+        getSector: (key: string) => MaybePromise<SectorCompiled | null | undefined>
+        getSectors: () => MaybePromise<SectorCompiled[]>
+        getVolume: (key: string) => MaybePromise<VolumeCompiled | null | undefined>
+        getVolumes: () => MaybePromise<VolumeCompiled[]>
+    }
+    /**
+     * @description This method can ONLY be used on server side, and will have no effect when used in browser. This method will also do nothing if there is nothing to update
+     * @note This is a placeholder yet
+     */
+    dataFetchOptions?: {
+        /**
+         * @description Will automatically update Open Map Data (server side only)
+         * @default true when this object is set to anything other than undefined
+         */
+        autoUpdate?: boolean;
+        /**
+         * @default once per hour
+         */
+        updateCheckInterval?: number;
+        /**
+         * @description Directory to store files. When empty, you are expected to handle this instead via onUpdate hook
+         */
+        dir?: string;
+        onUpdate?: (data: DataResult) => MaybePromise<unknown>
+    }
+    /**
+     * @description to use generated config from this repository
+     * @internal
+     */
+    localConfig?: boolean
+    /**
+     * @default 3
+     */
+    datafeedVersion?: 3 | 4;
+    /**
+     * @description Will automatically fetch datafeed according to a version set in datafeedVersion.
+     * @default false
+     */
+    autoFetchDatafeed?: boolean | {
+        /**
+         * @description Will automatically update datafeed (server side only). On client side you must use datafeed function
+         * @default true when this object is set to anything other than undefined. When false or client-side, interval will be used to check data from datafeed function
+         */
+        autoUpdate?: boolean;
+        /**
+         * @default 5000
+         */
+        interval?: number;
+        /**
+         * @default automatically assigned based on version
+         */
+        url?: string;
+        onFetch?: (data: DatafeedV4 | DatafeedV3) => MaybePromise<unknown>
+    }
+    /**
+     * @description pass datafeed manually
+     */
+    datafeed?: () => RequiredDatafeed;
+    /**
+     * @description will automatically convert old VATSpy and SimAware TRACON data to a new dataset unless new dataset already has such data
+     * @note this will default to false in future versions
+     * @default true
+     */
+    useLegacyData?: boolean;
+    /**
+     * @description will combine dataset based on passed altitude unless 000-999 polygon exists for passed rules
+     */
+    combinedOptions?: {
+        /**
+         * @description will combine data in-flight when requested
+         * @default false
+         */
+        autoCombine?: boolean;
+        /**
+         * @description will automatically create IndexedDB to cache combined config. In case this is true getCachedData will only be used server-side
+         */
+        browserIDBCache?: boolean;
+        getCachedData: (key: string) => CachedCombinedData | Promise<CachedCombinedData>;
+    }
+}
+
+export type OpenMapDataState = Omit<OpenMapDataOptions, 'datafeed' | 'datafeedVersion' | 'autoFetchDatafeed' | 'useLegacyData'> &
+    Required<Pick<OpenMapDataOptions, 'datafeedVersion' | 'autoFetchDatafeed' | 'useLegacyData'>>
+    & {
+    init: boolean;
+    /**
+     * @internal
+     */
+    localData?: DataResult
+    localDatafeed: OpenMapDataOptions['datafeed']
+    datafeed: RequiredDatafeed | null
+    datafeedInterval?: ReturnType<typeof setInterval>
+    datafeedRequest?: Promise<RequiredDatafeed>
+    datafeedAbortController?: AbortController
+    initPromise?: Promise<void>
+}
+
+let activeInstance: OpenMapDataState | undefined
+
+export function assertActive(state: OpenMapDataState) {
+    if (activeInstance !== state) throw new OpenMapDataError('Only one OpenMapData instance can be present at the same time')
+}
+
+export function callUtil<F extends (...args: any[]) => any>(options: {
+    state: OpenMapDataState,
+    skipInitCheck?: boolean
+}, func: F): (...args: Parameters<F>) => ReturnType<F> {
+  return (...args: Parameters<F>) => {
+      assertActive(options.state)
+      if (!options.state.init && !options.skipInitCheck) throw new OpenMapDataError('You must call .init before calling anything else');
+      return func.call(options.state, ...args)
+  }
+}
+
+export function initOpenMapData(options: OpenMapDataOptions) {
+    if (activeInstance) {
+        throw new OpenMapDataError('Call destroy() on the previous OpenMapData instance before calling initOpenMapData() again')
+    }
+
+    const {datafeed: localDatafeed, ...settings} = options
+    const state: OpenMapDataState = {
+        ...defu(settings, {
+            datafeedVersion: 3 as const,
+            autoFetchDatafeed: false,
+            useLegacyData: true,
+        }),
+        init: false,
+        localDatafeed,
+        datafeed: null,
+    }
+    activeInstance = state
+
+    return {
+        init: callUtil({state, skipInitCheck: true}, init),
+        destroy() {
+            if (activeInstance !== state) return
+            activeInstance = undefined
+            clearInterval(state.datafeedInterval)
+            state.datafeedInterval = undefined
+            state.init = false
+            state.datafeed = null
+            state.datafeedAbortController?.abort()
+        },
+        data: {
+            getPositionsPrefixesMap: callUtil({state}, getPositionsPrefixesMap),
+        },
+        fetchDatafeed: callUtil({state}, fetchDatafeed)
+    }
+}
