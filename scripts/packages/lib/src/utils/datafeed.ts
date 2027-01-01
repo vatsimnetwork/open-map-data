@@ -7,6 +7,7 @@ const DATAFEED_URLS = {
     4: 'https://data-dev.vatsim.net/v4/vatsim-data',
 }
 
+/** Refreshes the controller and ATIS snapshot. Concurrent callers share one request. A successful refresh invalidates the mapping cache. */
 export function fetchDatafeed(this: OpenMapDataState): Promise<RequiredDatafeed> {
     this.datafeedRequest ??= Promise.resolve().then(async () => {
         assertActive(this)
@@ -36,7 +37,11 @@ export function fetchDatafeed(this: OpenMapDataState): Promise<RequiredDatafeed>
         if (!Array.isArray(data?.controllers) || !Array.isArray(data.atis)) {
             throw new OpenMapDataError('Invalid datafeed: expected controllers and atis arrays')
         }
-        this.datafeed = data
+        this.datafeed = {
+            controllers: new Map(data.controllers.map(controller => [controller.callsign.toUpperCase(), controller])),
+            atis: data.atis,
+        }
+        this.mapDataCache = undefined
 
         if (responseData && options?.onFetch) {
             try {
@@ -45,7 +50,7 @@ export function fetchDatafeed(this: OpenMapDataState): Promise<RequiredDatafeed>
                 console.error(error)
             }
         }
-        return data
+        return {controllers: data.controllers, atis: data.atis}
     }).finally(() => {
         this.datafeedAbortController = undefined
         this.datafeedRequest = undefined

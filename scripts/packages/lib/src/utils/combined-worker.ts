@@ -21,6 +21,7 @@ export class CombinedWorker {
     private pending = new Map<number, PendingJob>()
     private destroyed = false
 
+    /** Starts the shared worker on demand and posts a job with a unique ID. Runs the union locally if no worker is available. */
     async run(sectorId: string, volumes: RenderVolume[]) {
         clearTimeout(this.timer)
         if (!this.worker) {
@@ -41,6 +42,7 @@ export class CombinedWorker {
         })
     }
 
+    /** Creates a Web Worker in the browser or a Node.js worker thread and registers response and error handlers. */
     private async start() {
         try {
             if (typeof window !== 'undefined') {
@@ -71,6 +73,7 @@ export class CombinedWorker {
         }
     }
 
+    /** Resolves or rejects the pending job by ID and starts the idle timer when the queue is empty. */
     private finish(result: Result) {
         const pending = this.pending.get(result.id)
         if (!pending) return
@@ -80,12 +83,14 @@ export class CombinedWorker {
         if (!this.pending.size) this.timer = setTimeout(() => this.stop(), 30000)
     }
 
+    /** Cancels the idle timer and terminates the worker. The next request can start a new one. */
     private stop() {
         clearTimeout(this.timer)
         this.worker?.terminate()
         this.worker = undefined
     }
 
+    /** Runs all pending jobs on the current thread after a worker failure. */
     private fallback() {
         this.stop()
         for (const {job, resolve, reject} of this.pending.values()) {
@@ -98,6 +103,7 @@ export class CombinedWorker {
         this.pending.clear()
     }
 
+    /** Terminates the worker and rejects unfinished jobs when the instance is destroyed. */
     destroy() {
         this.destroyed = true
         this.stop()

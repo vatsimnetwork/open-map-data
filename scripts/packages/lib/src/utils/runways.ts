@@ -1,18 +1,21 @@
 import type {SectorCompiled, TimeConfiguration, TimeConfigurationStart} from "shared/types";
-import type {OpenMapDataState, RequiredDatafeed, RunwayConfig} from "../class.ts";
+import type {OpenMapDataState, StoredDatafeed, RunwayConfig} from "../class.ts";
 import {getActiveRunways as parseRunways} from "./runway-detection.ts";
 
+/** Normalizes runway designators, for example 9l to 09L. */
 function normalizeRunway(name: string) {
     return name.trim().toUpperCase().replace(/^([0-9])([LRC]?)$/, '0$1$2')
 }
 
+/** Reads runway rules from either supported sector configuration format. */
 export function runwayRules(sector: SectorCompiled) {
     return sector.runwayConfigs ?? sector.runwayConfig ?? []
 }
 
+/** Checks explicit settings, then ATIS. If no runway is known, prefers a rule without a runway or selects the first listed runway. */
 export async function selectRunways(
-    state: OpenMapDataState, feed: RequiredDatafeed, icao: string,
-    sectors: SectorCompiled[], config?: RunwayConfig,
+    state: OpenMapDataState, feed: StoredDatafeed, icao: string,
+    sectors: SectorCompiled[] | (() => Promise<SectorCompiled[]>), config?: RunwayConfig,
 ) {
     const supplied = config?.[icao] ?? await state.runwayConfig?.(icao)
     if (supplied) return [...new Set(supplied.map(normalizeRunway))]
@@ -27,11 +30,13 @@ export async function selectRunways(
     if (runways.size) return [...runways]
 
     // A runway-independent sector takes precedence over guessing a runway.
-    const rules = sectors.flatMap(runwayRules).filter(rule => rule.airport.toUpperCase() === icao)
+    const candidates = typeof sectors === 'function' ? await sectors() : sectors
+    const rules = candidates.flatMap(runwayRules).filter(rule => rule.airport.toUpperCase() === icao)
     if (!rules.length || rules.some(rule => !rule.runway)) return []
     return [normalizeRunway(rules[0].runway!)]
 }
 
+/** Checks whether any runway rule matches the sector. A rule without a runway number applies when no runway is selected. */
 export function matchesRunway(sector: SectorCompiled, active: Map<string, string[]>) {
     const rules = runwayRules(sector)
     return !rules.length || rules.some(rule => {
@@ -42,10 +47,12 @@ export function matchesRunway(sector: SectorCompiled, active: Map<string, string
     })
 }
 
+/** Converts an interval boundary to minutes since midnight. */
 function minutes(time: TimeConfigurationStart) {
     return time.hour * 60 + (time.minute ?? 0)
 }
 
+/** Checks a UTC interval with an inclusive start and exclusive end, accounting for midnight and week boundaries. */
 function inInterval({start, end}: TimeConfiguration, now: Date) {
     const day = (now.getUTCDay() + 6) % 7
     const minute = now.getUTCHours() * 60 + now.getUTCMinutes()
@@ -66,6 +73,7 @@ function inInterval({start, end}: TimeConfiguration, now: Date) {
     return offset < duration
 }
 
+/** Checks the sector schedule. A sector without a schedule is always active. */
 export function matchesTime(sector: SectorCompiled, now: Date) {
     const rules = sector.timeConfigs ?? sector.timeConfig
     return !rules?.length || rules.some(rule => inInterval(rule, now))

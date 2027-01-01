@@ -9,6 +9,7 @@ type ExportFeature = Feature<Polygon | MultiPolygon, VolumePropertiesCompiled & 
     callsigns: string[]
 }>
 
+/** Validates the optional altitude in feet. Omitting it selects the overview mode. */
 function parseAltitude(args: string[]) {
     if (!args.length) return null
     const altitude = Number(args[0])
@@ -18,6 +19,7 @@ function parseAltitude(args: string[]) {
     return altitude
 }
 
+/** Loads the map and feed, collects volumes for active sectors and atomically replaces volumes.geojson after a successful calculation. */
 async function exportVolumes(altitude: number | null) {
     const map = initOpenMapData({
         localConfig: true,

@@ -121,6 +121,7 @@ const notamRegex = /^NOTAMS?\b/;
 const nilRegex = /^(NIL|NONE)\b/;
 const notamReferenceBeforeRegex = /(?:^| )(?:NO|NIL|(?:SEE|PER|CHECK|CONSULT|REFER TO)(?: THE)?)$/;
 
+/** Strips trailing periods and commas before matching ATIS markers. */
 const stripPunctuation = (word: string | undefined) => word?.replace(/[,.]+$/, '') ?? '';
 
 /** Text that markers are compared with: everything read so far, without one trailing comma or dot */
@@ -153,6 +154,7 @@ function getAtisWords(atis: string | string[]) {
         .map(word => word.replace(faaRunwayRegex, 'RWY$1$2'));
 }
 
+/** Reads a runway number and side from adjacent words such as 06 LEFT. Ignores circuit direction instructions. */
 function getPairedRunway(words: string[], index: number) {
     const suffix = words[index + 1];
     // "33 RIGHT HAND CIRCUIT" describes the circuit for runway 33.
@@ -183,6 +185,7 @@ function getRunwayListEnd(words: string[], index: number) {
     return index;
 }
 
+/** Checks whether the words following a runway list specify arrivals, departures or both. */
 function getTrailingUse(words: string[], index: number) {
     if (words[index - 1].endsWith('.')) return null;
     const after = words.slice(index, index + 4).join(' ');
@@ -192,6 +195,7 @@ function getTrailingUse(words: string[], index: number) {
     return null;
 }
 
+/** Checks whether the text ends with a runway-use marker. A common marker applies to both arrivals and departures. */
 function hasMarker(str: string, depMarkers: string[]) {
     const base = getMarkerBase(str);
 
@@ -218,6 +222,7 @@ function isBroadMarker(str: string) {
     return broadMarkers.some(marker => base.endsWith(marker));
 }
 
+/** Extracts distinct departure and arrival runways from ATIS, accounting for closures and the context of each number. */
 export function getActiveRunways(atis: string | string[]): { departure: string[]; arrival: string[] } {
     const words = getAtisWords(atis);
     const depRunways = new Set<string>();
@@ -246,7 +251,7 @@ export function getActiveRunways(atis: string | string[]): { departure: string[]
     let previousRunwayLike = false;
     let lastWord = '';
 
-    /** A broad word only connects runways within its own sentence, so a sentence end closes it and the tentative runways */
+    /** Ends the current sentence so broad markers in the next sentence cannot pick up unrelated numbers. */
     function endSentence() {
         tentativeRunways.forEach(tentative => tentative.sentenceEnded = true);
 

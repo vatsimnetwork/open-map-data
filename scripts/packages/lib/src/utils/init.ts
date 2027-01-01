@@ -2,8 +2,9 @@ import {assertActive, type DataResult, type OpenMapDataState} from "../class.ts"
 import {MapDatabase} from "./database.ts";
 import {fetchDatafeed} from "./datafeed.ts";
 import {OpenMapDataError} from "./error.ts";
-import type {PositionDefinitionCompiled} from "shared/types";
+import type {AirportCompiled, PositionDefinitionCompiled} from "shared/types";
 
+/** Groups positions by the part of the prefix before the first underscore. BOS and BOS_11 both belong to the BOS group. */
 export function getPositionsPrefixesMap(this: OpenMapDataState, positions?: DataResult['data']['positions']) {
     positions ??= this.localData?.data.positions
 
@@ -13,8 +14,8 @@ export function getPositionsPrefixesMap(this: OpenMapDataState, positions?: Data
     const map: Record<string, PositionDefinitionCompiled[]> = Object.create(null)
 
     for (const position of Object.values(positions)) {
-        for (const prefix of position.prefixes) {
-            const key = prefix.toUpperCase()
+        const keys = new Set(position.prefixes.map(prefix => prefix.split('_')[0].toUpperCase()))
+        for (const key of keys) {
             map[key] ??= []
             map[key].push(position)
         }
@@ -23,6 +24,19 @@ export function getPositionsPrefixesMap(this: OpenMapDataState, positions?: Data
     return map;
 }
 
+/** Indexes additional airport prefixes. ICAO lookups use getAirport separately. */
+export function getAirportsPrefixesMap(this: OpenMapDataState, airports?: DataResult['airports']) {
+    airports ??= this.localData?.airports
+    if (!airports) throw new OpenMapDataError('Provide airports to getAirportsPrefixesMap')
+
+    const map: Record<string, AirportCompiled> = Object.create(null)
+    for (const airport of Object.values(airports)) {
+        for (const prefix of airport.prefixes ?? []) map[prefix.toUpperCase()] = airport
+    }
+    return map
+}
+
+/** Shares one initialization attempt across concurrent calls and allows a retry after failure. */
 export function init(this: OpenMapDataState, data?: DataResult): Promise<void> {
     if (this.init) return Promise.resolve()
     this.initPromise ??= initialize.call(this, data).finally(() => {
@@ -31,12 +45,13 @@ export function init(this: OpenMapDataState, data?: DataResult): Promise<void> {
     return this.initPromise
 }
 
+/** Selects the map source, loads the first feed and starts polling. Only localConfig keeps the full map in memory. */
 async function initialize(this: OpenMapDataState, data?: DataResult) {
     if (this.localConfig) {
         const {readFileSync} = await import("node:fs")
         assertActive(this)
         const dist = new URL("dist/", import.meta.resolve("internal/package.json"))
-        data = {
+        this.localData = {
             version: Date.now().toString(),
             airports: JSON.parse(readFileSync(new URL("airports.json", dist), 'utf-8')),
             data: JSON.parse(readFileSync(new URL("data.json", dist), 'utf-8')),
@@ -48,44 +63,51 @@ async function initialize(this: OpenMapDataState, data?: DataResult) {
 
     if (typeof window !== 'undefined' && (this.browserIDBCache || this.combinedOptions?.browserIDBCache)) {
         this.database ??= new MapDatabase()
-        if (this.browserIDBCache && (data || !this.dataGet)) {
+        if (this.browserIDBCache && !this.localConfig && (data || !this.dataGet)) {
             try {
                 const stored = await this.database.loadMap(data)
                 assertActive(this)
                 if (stored) {
+                    if (this.dataGet?.getMapData) stored.getMapData = this.dataGet.getMapData.bind(this.dataGet)
                     this.dataGet = stored
-                    data = undefined
                 }
             } catch (error) {
                 assertActive(this)
-                if (!data) throw error
+                if (!this.dataGet) throw error
                 console.error(error)
             }
         }
     }
 
-    if (data) {
-        this.localData = data
+    if (this.localData) {
+        const data = this.localData
         const prefixes = getPositionsPrefixesMap.call(this)
         const divisions = Object.values(data.data.divisions)
         const countries = divisions.flatMap(division => division.countries ?? [])
+        const airportPrefixes = getAirportsPrefixesMap.call(this)
         this.dataGet = {
+            getMapData: this.dataGet?.getMapData?.bind(this.dataGet),
             version: data.version,
             getCountries: () => countries,
             getAirport: key => data.airports[key],
+            getAirportByPrefix: prefix => airportPrefixes[prefix.toUpperCase()],
             getAirports: () => Object.values(data.airports),
             getDivision: key => data.data.divisions[key],
             getDivisions: () => divisions,
             getPosition: key => data.data.positions[key],
-            getPositions: () => Object.values(data.data.positions),
+            getPositions: ids => ids
+                ? ids.map(id => data.data.positions[id]).filter(Boolean)
+                : Object.values(data.data.positions),
             getPositionsByPrefix: key => prefixes[key.toUpperCase()] ?? [],
             getSector: key => data.data.sectors[key],
-            getSectors: () => Object.values(data.data.sectors),
+            getSectors: ids => ids
+                ? ids.map(id => data.data.sectors[id]).filter(Boolean)
+                : Object.values(data.data.sectors),
             getVolume: key => data.volumes[key],
             getVolumes: () => Object.values(data.volumes),
         }
     }
-    if (!this.dataGet) throw new OpenMapDataError('You must define at least one source for Open Map Data')
+    if (!this.dataGet) throw new OpenMapDataError('Provide dataGet, localConfig or browserIDBCache to load Open Map Data')
 
     const options = this.autoFetchDatafeed
     const interval = (typeof options === 'object' ? options.interval : undefined) ?? 5000

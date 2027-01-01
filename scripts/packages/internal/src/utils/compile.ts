@@ -71,6 +71,7 @@ export interface CompileContext extends CompileSettings {
     }>
 }
 
+/** Stores extension and ownership references with their configuration scope for resolution after all positions and sectors are loaded. */
 function collectConfigurationReferences(context: CompileContext, config: Configuration) {
     const area = {
         division: context.currentDivision,
@@ -85,6 +86,7 @@ function collectConfigurationReferences(context: CompileContext, config: Configu
     if (config.ownership) context.leftovers.push({...area, ownership: config.ownership})
 }
 
+/** Reads the division or subdivision configuration and collects data from its FIR directories. */
 export function compileDirectory(context: CompileContext) {
     const path = context.currentPath
 
@@ -147,6 +149,7 @@ export function compileDirectory(context: CompileContext) {
     context.currentPath = path
 }
 
+/** Compiles the source directories, resolves references and writes the map and VATSpy files. */
 export function compileAllSet(settings: CompileSettings = {}) {
     const context: CompileContext = {
         airportFaa: new Set(),

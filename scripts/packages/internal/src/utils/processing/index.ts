@@ -71,6 +71,7 @@ function getPositionId(
     return undefined
 }
 
+/** Assigns stable IDs to positions and records parent references for later resolution. */
 export function processPositions(positions: Positions, context: CompileContext) {
     for (let id in positions) {
         if (id === '$schema') continue
@@ -108,6 +109,7 @@ export function processPositions(positions: Positions, context: CompileContext) 
     }
 }
 
+/** Compiles airports, checks identifier uniqueness and inherits callsign rules from the subdivision or division. */
 export function processAirports(airports: Airports, context: CompileContext) {
     const division = context.divisions[context.currentDivision]
     const subdivision = context.currentSubdivision ? division?.subdivisions?.[context.currentSubdivision] : undefined
@@ -289,6 +291,7 @@ function findReferencesRecursive(
     } else return [normalizedPosition];
 }
 
+/** Resolves references after all data has been loaded and links positions back to their sectors. */
 export function processLeftovers(context: CompileContext) {
     const previousState = {
         division: context.currentDivision,

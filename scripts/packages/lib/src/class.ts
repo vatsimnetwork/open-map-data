@@ -1,6 +1,6 @@
 import type {
     AirportCompiled, Country,
-    DatafeedV3, DatafeedV4,
+    DatafeedV3, DatafeedV4, DatafeedV4Controller,
     Division,
     PositionDefinitionCompiled,
     SectorCompiled,
@@ -9,9 +9,9 @@ import type {
 import {defu} from "defu";
 import {OpenMapDataError} from "./utils/error.ts";
 import {fetchDatafeed} from "./utils/datafeed.ts";
-import {getPositionsPrefixesMap, init} from "./utils/init.ts";
+import {getAirportsPrefixesMap, getPositionsPrefixesMap, init} from "./utils/init.ts";
 
-import {getAirportCountry, getAirportOwnership, getActiveRunways, mapController, mapControllers} from "./utils/mapping.ts";
+import {getAirportCountry, getAirportOwnership, getActiveRunways, mapController, mapControllers, type ControllerMapping} from "./utils/mapping.ts";
 import {getVolumesForSector} from "./utils/volumes.ts";
 import type {MapDatabase} from "./utils/database.ts";
 import type {CombinedWorker} from "./utils/combined-worker.ts";
@@ -34,9 +34,15 @@ export interface DataResult {
 }
 
 export type RequiredDatafeed = Pick<DatafeedV3 | DatafeedV4, 'controllers' | 'atis'>
+export interface StoredDatafeed {
+    controllers: Map<string, DatafeedV4Controller>
+    atis: RequiredDatafeed['atis']
+}
 export type RunwayConfig = Record<string, string[]>
 
 export interface OpenMapDataOptions {
+    /** Reuse the mapping for the current feed and map version. Defaults to true. */
+    cacheMapData?: boolean
     runwayConfig?: (icao: string) => MaybePromise<string[] | undefined>
     /**
      * @description will automatically create IndexedDB to cache data during initialization
@@ -44,21 +50,25 @@ export interface OpenMapDataOptions {
      */
     browserIDBCache?: boolean;
     /**
-     * @description Library will handle this automatically by using browserIDBCache and passing whole data during initialization. Otherwise, this is required
+     * @description Required unless using localConfig or browserIDBCache.
      * @note This option is designed such way so you don't store everything in memory - you shall use Redis/anything else (SSR) or IDB/API (CSR) so you don't store unnecessary data
      */
     dataGet?: {
         version: string
+        /** Return the application's current mapping by callsign. Takes precedence over the built-in cache. */
+        getMapData?: (callsigns: string[]) => MaybePromise<ReadonlyMap<string, ControllerMapping>>
         getCountries: () => Country[]
         getAirport: (key: string) => MaybePromise<AirportCompiled | null | undefined>
+        getAirportByPrefix: (prefix: string) => MaybePromise<AirportCompiled | null | undefined>
         getAirports: () => MaybePromise<AirportCompiled[]>
         getDivision: (key: string) => MaybePromise<Division | null | undefined>
         getDivisions: () => MaybePromise<Division[]>
         getPosition: (key: string) => MaybePromise<PositionDefinitionCompiled | null | undefined>
-        getPositions: () => MaybePromise<PositionDefinitionCompiled[]>
+        getPositions: (ids?: string[]) => MaybePromise<PositionDefinitionCompiled[]>
+        /** All positions sharing the part before the first underscore, e.g. BOS, BOS_1 and BOS_11. */
         getPositionsByPrefix: (prefix: string) => MaybePromise<PositionDefinitionCompiled[]>
         getSector: (key: string) => MaybePromise<SectorCompiled | null | undefined>
-        getSectors: () => MaybePromise<SectorCompiled[]>
+        getSectors: (ids?: string[]) => MaybePromise<SectorCompiled[]>
         getVolume: (key: string) => MaybePromise<VolumeCompiled | null | undefined>
         getVolumes: () => MaybePromise<VolumeCompiled[]>
     }
@@ -147,7 +157,8 @@ export type OpenMapDataState = Omit<OpenMapDataOptions, 'datafeed' | 'datafeedVe
      */
     localData?: DataResult
     localDatafeed: OpenMapDataOptions['datafeed']
-    datafeed: RequiredDatafeed | null
+    datafeed: StoredDatafeed | null
+    mapDataCache?: {version: string, result: Promise<ReadonlyMap<string, ControllerMapping>>}
     datafeedInterval?: ReturnType<typeof setInterval>
     datafeedRequest?: Promise<RequiredDatafeed>
     datafeedAbortController?: AbortController
@@ -160,10 +171,12 @@ export type OpenMapDataState = Omit<OpenMapDataOptions, 'datafeed' | 'datafeedVe
 
 let activeInstance: OpenMapDataState | undefined
 
+/** Checks that the instance is still active. A caller may have called destroy() while an asynchronous operation was pending. */
 export function assertActive(state: OpenMapDataState) {
     if (activeInstance !== state) throw new OpenMapDataError('Only one OpenMapData instance can be present at the same time')
 }
 
+/** Binds a utility to the instance and checks that the map is ready. init can run before the map is loaded. */
 export function callUtil<F extends (...args: any[]) => any>(options: {
     state: OpenMapDataState,
     skipInitCheck?: boolean
@@ -175,6 +188,7 @@ export function callUtil<F extends (...args: any[]) => any>(options: {
   }
 }
 
+/** Creates the single active library instance. Call init() to load the map and start polling. */
 export function initOpenMapData(options: OpenMapDataOptions) {
     if (activeInstance) {
         throw new OpenMapDataError('Call destroy() on the previous OpenMapData instance before calling initOpenMapData() again')
@@ -195,6 +209,7 @@ export function initOpenMapData(options: OpenMapDataOptions) {
 
     return {
         init: callUtil({state, skipInitCheck: true}, init),
+        /** Stops polling, cancels pending work, closes the database and releases data references. Safe to call more than once. */
         destroy() {
             if (activeInstance !== state) return
             activeInstance = undefined
@@ -202,6 +217,8 @@ export function initOpenMapData(options: OpenMapDataOptions) {
             state.datafeedInterval = undefined
             state.init = false
             state.datafeed = null
+            state.mapDataCache = undefined
+            state.localDatafeed = undefined
             state.datafeedAbortController?.abort()
             state.combinedWorker?.destroy()
             state.database?.close()
@@ -211,6 +228,7 @@ export function initOpenMapData(options: OpenMapDataOptions) {
         },
         data: {
             getPositionsPrefixesMap: callUtil({state}, getPositionsPrefixesMap),
+            getAirportsPrefixesMap: callUtil({state}, getAirportsPrefixesMap),
         },
         fetchDatafeed: callUtil({state}, fetchDatafeed),
         mapController: callUtil({state}, mapController),

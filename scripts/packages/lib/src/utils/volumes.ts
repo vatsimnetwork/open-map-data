@@ -12,16 +12,19 @@ export interface VolumeOptions extends MappingOptions {
     combined?: boolean
 }
 
+/** Converts a vertical limit in flight levels, metres or feet to feet. */
 function feet(limit: VolumeUnitDefinition) {
     if (limit.unit === 'FL') return limit.value * 100
     if (limit.unit === 'm') return limit.value / 0.3048
     return limit.value
 }
 
+/** Identifies the FL000–999 overview volume used when no altitude is selected or no detailed layers exist. */
 function fullRange({properties: {floor, ceiling}}: VolumeCompiled) {
     return floor.unit === 'FL' && floor.value === 0 && ceiling.unit === 'FL' && ceiling.value === 999
 }
 
+/** Tests altitude against an inclusive floor and exclusive ceiling. FL000 and FL999 denote open bounds. */
 function containsAltitude({properties: {floor, ceiling}}: VolumeCompiled, altitude: number) {
     // FL000 and FL999 mark open bounds even on a layer with only one finite limit.
     const aboveFloor = (floor.unit === 'FL' && floor.value === 0) || altitude >= feet(floor)
@@ -29,6 +32,7 @@ function containsAltitude({properties: {floor, ceiling}}: VolumeCompiled, altitu
     return aboveFloor && belowCeiling
 }
 
+/** Follows geometryFromVolume references while preserving the selected volume ID and limits. Rejects cycles and empty geometry. */
 async function resolveGeometry(volume: VolumeCompiled, load: (id: string) => Promise<VolumeCompiled>): Promise<RenderVolume> {
     const seen = new Set<string>()
     let current = volume
@@ -41,6 +45,7 @@ async function resolveGeometry(volume: VolumeCompiled, load: (id: string) => Pro
     return {...volume, geometry: current.geometry}
 }
 
+/** Reads the combined outline from cache or computes and stores it. Falls back to the current thread if the worker is unavailable. */
 async function combine(state: OpenMapDataState, sectorId: string, volumes: RenderVolume[], inputs: string) {
     const options = state.combinedOptions
     const browser = typeof window !== 'undefined'
@@ -77,6 +82,7 @@ async function combine(state: OpenMapDataState, sectorId: string, volumes: Rende
     return result
 }
 
+/** Shares pending requests for the same geometry and map version so the union runs only once. */
 async function getCombined(state: OpenMapDataState, sectorId: string, volumes: RenderVolume[]) {
     const inputs = JSON.stringify([1, state.dataGet!.version, sectorId, volumes.map(volume => volume.geometry)])
     // Cache the actual shapes: an ownership change may replace the volumes without changing the map version.
@@ -91,6 +97,7 @@ async function getCombined(state: OpenMapDataState, sectorId: string, volumes: R
     return pending
 }
 
+/** Loads volumes for one sector, filters them by altitude and returns GeoJSON. Overview requests can combine detailed layers. */
 export async function getVolumesForSector(
     this: OpenMapDataState, sectorId: string, options: VolumeOptions,
 ): Promise<FeatureCollection<Geometry, VolumePropertiesCompiled>> {
@@ -104,6 +111,7 @@ export async function getVolumesForSector(
     if (!ids.length) return collection
 
     const loaded = new Map<string, Promise<VolumeCompiled>>()
+    /** Loads each volume ID once per request, including shared geometry references. */
     function load(id: string) {
         let volume = loaded.get(id)
         if (!volume) {

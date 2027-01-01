@@ -62,6 +62,16 @@ it('isolates callback failures and continues polling without waiting for callbac
     expect(console.error).toHaveBeenCalledTimes(2)
 })
 
+it('returns only controllers and ATIS while onFetch receives the original response', async () => {
+    const full = {...feed, pilots: [{cid: 123}]}
+    const onFetch = vi.fn()
+    vi.stubGlobal('fetch', () => Response.json(full))
+    instance = initOpenMapData({dataGet, autoFetchDatafeed: {onFetch}})
+    await instance.init()
+    expect(await instance.fetchDatafeed()).toEqual(feed)
+    expect(onFetch).toHaveBeenCalledWith(full)
+})
+
 it('retries failed initialization and shares in-flight requests', async () => {
     const pending = Promise.withResolvers<Response>()
     const request = vi.fn()
