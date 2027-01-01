@@ -49,7 +49,7 @@
       },
       "frequency": {
         "type": "number",
-        "description": "Position primary frequency. When unspecified, any frequency will be valid for this position"
+        "description": "Position primary frequency in MHz. When unspecified, any frequency is valid for this position"
       },
       "parent": {
         "type": "string",

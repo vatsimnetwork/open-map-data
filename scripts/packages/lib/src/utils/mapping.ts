@@ -1,9 +1,11 @@
 import type {
-    AirportCompiled, Configuration, DatafeedV4Controller, Division, PositionDefinitionCompiled,
-    PositionReference, SectorCompiled,
+    AirportCompiled, DatafeedV4Controller, Division, PositionDefinitionCompiled,
+    SectorCompiled,
 } from "shared/types";
 import {assertActive, type OpenMapDataState, type StoredDatafeed, type RunwayConfig} from "../class.ts";
 import {matchesRunway, matchesTime, runwayRules, selectRunways} from "./runways.ts";
+import {basePrefix, matchPositions, splitCallsign} from "./callsign.ts";
+import {activeRule, addMode, distributeSectors, extraSectorIds, ownershipRules, type Owners} from "./ownership.ts";
 
 export interface ControllerMapping {
     positions: string[]
@@ -21,8 +23,6 @@ export interface MappingOptions {
 }
 
 type DataGet = NonNullable<OpenMapDataState['dataGet']>
-type Area = Pick<SectorCompiled, 'division' | 'subdivision' | 'fir'>
-type Owners = Map<string, MappedController[]>
 
 /** Returns the country with the longest matching ICAO prefix. Builds the index on first use and rebuilds it when the map version changes. */
 export function getAirportCountry(this: OpenMapDataState, icao: string): string | undefined {
@@ -62,45 +62,8 @@ export async function getActiveRunways(this: OpenMapDataState, icao: string, opt
     return result
 }
 
-/** Splits the callsign at the last underscore. EKDK_B_CTR yields the prefix EKDK_B and the suffix CTR. */
-function splitCallsign(callsign: string) {
-    const code = callsign.toUpperCase()
-    const separator = code.lastIndexOf('_')
-    if (separator < 0) return {prefix: code, suffix: ''}
-    return {prefix: code.slice(0, separator), suffix: code.slice(separator + 1)}
-}
-
-/** Returns the shared lookup key for callsigns and position prefixes such as BOS_11. */
-function basePrefix(value: string) {
-    return value.split('_')[0].toUpperCase()
-}
-
-/** Checks suffix and frequency, keeping the longest matching prefixes and excluding descendants of a matching parent. */
-function matchPositions(controller: DatafeedV4Controller, candidates: PositionDefinitionCompiled[]) {
-    const {prefix, suffix} = splitCallsign(controller.callsign)
-    let longest = 0
-    const positions: PositionDefinitionCompiled[] = []
-    for (const position of candidates) {
-        if (!position.suffixes.some(value => value.toUpperCase() === suffix)) continue
-        if (position.frequency !== undefined && position.frequency !== Number(controller.frequency)) continue
-
-        // A single lookup covers BOS, BOS_1 and BOS_11. Only the longest match wins.
-        for (const value of position.prefixes) {
-            if (value.length < longest || !prefix.startsWith(value.toUpperCase())) continue
-            if (value.length > longest) positions.length = 0
-            longest = value.length
-            positions.push(position)
-        }
-    }
-
-    // A shared callsign represents the parent. A child with its own callsign stays independent.
-    const ids = new Set(positions.map(position => position.id))
-    return positions.filter(position => !position.resolvedParent?.some(parent => ids.has(parent.id)))
-}
-
 /** Looks up the airport by ICAO and checks for longer configured prefixes that match the callsign. */
-async function matchAirport(source: DataGet, callsign: string) {
-    const {prefix} = splitCallsign(callsign)
+async function matchAirport(source: DataGet, prefix: string) {
     const icao = prefix.slice(0, 4)
     const airport = icao.length === 4 ? await source.getAirport(icao) : undefined
     // A longer configured alias can override the ICAO at the start of the callsign.
@@ -115,87 +78,6 @@ async function matchAirport(source: DataGet, callsign: string) {
     return airport
 }
 
-/** Returns configurations in priority order, starting with the FIR, followed by the subdivision and division. */
-function configurations(area: Area, divisions: Map<string, Division>): Configuration[] {
-    const division = divisions.get(area.division)
-    if (!division) return []
-    const fir = division.firs?.[area.fir]?.configuration
-    const subdivision = area.subdivision ? division.subdivisions?.[area.subdivision]?.configuration : undefined
-    return [fir, subdivision, division.configuration].filter((config): config is Configuration => !!config)
-}
-
-/** Matches a standalone ownership or extension identifier in ATIS. If a frequency is specified, it must immediately follow the identifier. */
-function hasIdentifier(controller: DatafeedV4Controller, identifier: string, frequency?: number) {
-    const escaped = identifier.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    const next = frequency === undefined ? '' : '\\s+' + frequency.toFixed(3).replace('.', '\\.') + '(?!\\.\\d)'
-    // Match whole identifiers, including multi-word names, without matching BJE inside BJE1.
-    const pattern = new RegExp('(?:^|[^A-Z0-9_])' + escaped + next + '(?=$|[^A-Z0-9_])', 'i')
-    return pattern.test(controller.text_atis?.join(' ') ?? '')
-}
-
-/** Selects the first ownership rule announced in ATIS by one of the eligible controllers for the sector or airport. */
-function activeRule(
-    area: Area, id: string, kind: 'sectors' | 'airports', divisions: Map<string, Division>, owners: Owners,
-    usualOwners: PositionReference[],
-) {
-    for (const config of configurations(area, divisions)) {
-        for (const [name, rules] of Object.entries(config.ownership ?? {})) {
-            const rule = rules[kind]?.[id]
-            if (!rule) continue
-            const positions = rule.positions ? rule.resolvedPositions ?? [] : usualOwners
-            if (positions.some(position => owners.get(position.id)?.some(controller => hasIdentifier(controller, name)))) {
-                return {name, rule}
-            }
-        }
-    }
-}
-
-/** Adds the active mode to mapData.ownership once. */
-function addMode(controller: MappedController, name?: string) {
-    if (!name) return
-    const modes = controller.mapData.ownership ??= []
-    if (!modes.includes(name)) modes.push(name)
-}
-
-/** Records the sector ID and active mode. Multiple ownership paths can lead to the same sector. */
-function assignSector(controller: MappedController, id: string, name?: string) {
-    if (!controller.mapData.sectors.includes(id)) controller.mapData.sectors.push(id)
-    addMode(controller, name)
-}
-
-/** Finds a controller who can extend into an unoccupied sector. Checks the scope, callsign, ATIS and frequency display settings. */
-function extensionOwner(
-    sector: SectorCompiled, divisions: Map<string, Division>, controllers: MappedController[],
-    positionsById: Map<string, PositionDefinitionCompiled>,
-) {
-    for (const config of configurations(sector, divisions)) {
-        for (const extension of config.extensions ?? []) {
-            const {prefixes, suffixes, frequencyRequired, showExtensionFrequency} = {...config.extensionsDefaults, ...extension}
-            for (const mapping of extension.mapping ?? []) {
-                if (!mapping.sectors.some(ref => (typeof ref === 'string' ? ref : ref.id) === sector.id)) continue
-                if (frequencyRequired && mapping.frequency === undefined) continue
-                // The schema uses Hz, while existing division files can specify MHz.
-                const frequency = mapping.frequency !== undefined && mapping.frequency >= 1_000_000
-                    ? mapping.frequency / 1_000_000
-                    : mapping.frequency
-                for (const controller of controllers) {
-                    if (!controller.text_atis?.length) continue
-                    const positions = controller.mapData.positions
-                    if (positions.length && !positions.some(id => positionsById.get(id)?.division === sector.division)) continue
-                    const {prefix, suffix} = splitCallsign(controller.callsign)
-                    if (prefixes && !prefixes.some(value => prefix.startsWith(value.toUpperCase()))) continue
-                    if (suffixes && !suffixes.some(value => value === suffix)) continue
-                    if (!hasIdentifier(controller, mapping.identifier)) continue
-                    const inAtis = frequency !== undefined && hasIdentifier(controller, mapping.identifier, frequency)
-                    if (frequencyRequired && !inAtis) continue
-                    const show = showExtensionFrequency === 'always' || (showExtensionFrequency === 'when-in-atis' && inAtis)
-                    return {controller, frequency: show ? frequency : undefined}
-                }
-            }
-        }
-    }
-}
-
 /** Loads each base prefix once, reusing groups already fetched for the target controller. */
 async function loadPositions(source: DataGet, prefixes: Set<string>, groups = new Map<string, PositionDefinitionCompiled[]>()) {
     await Promise.all([...prefixes].map(async prefix => {
@@ -204,67 +86,48 @@ async function loadPositions(source: DataGet, prefixes: Set<string>, groups = ne
     return groups
 }
 
-/** Creates working copies of controllers with mapData and groups them by matched position ID for owner selection. */
-function collectOwners(controllers: DatafeedV4Controller[], matches: PositionDefinitionCompiled[][]) {
-    const owners: Owners = new Map()
-    const mapped = controllers.map((controller, index): MappedController => {
-        const positions = [...new Set(matches[index].map(position => position.id))]
-        const result = {...controller, mapData: {positions, sectors: []}}
-        for (const id of positions) {
-            if (!owners.has(id)) owners.set(id, [])
-            owners.get(id)!.push(result)
-        }
-        return result
-    })
-    return {mapped, owners}
+interface ControllerMatch {
+    controller: DatafeedV4Controller
+    positions: PositionDefinitionCompiled[]
+    airport?: AirportCompiled | null
 }
 
-/** Assigns each sector to the first available owner or an extension. Gives fallback sectors only to controllers with no primary assignments. */
-function distributeSectors(
-    sectors: SectorCompiled[], divisions: Map<string, Division>, owners: Owners, controllers: MappedController[],
-    positionsById: Map<string, PositionDefinitionCompiled>,
-) {
-    const backups = new Map<MappedController, Array<{id: string, name?: string}>>()
-    for (const sector of sectors) {
-        const mode = activeRule(sector, sector.id, 'sectors', divisions, owners, sector.resolvedPositions)
-        const rule = mode?.rule
-        const positions = rule?.positions ? rule.resolvedPositions ?? [] : sector.resolvedPositions
+async function matchControllers(source: DataGet, controllers: DatafeedV4Controller[]) {
+    const prefixes = new Set(controllers.map(controller => basePrefix(controller.callsign)))
+    const groups = await loadPositions(source, prefixes)
+    const airports = new Map<string, ReturnType<typeof matchAirport>>()
+    const matches = await Promise.all(controllers.map(async controller => {
+        const {prefix} = splitCallsign(controller.callsign)
+        if (!airports.has(prefix)) airports.set(prefix, matchAirport(source, prefix))
+        const positions = matchPositions(controller, groups.get(basePrefix(controller.callsign))!)
+        return {controller, positions, airport: await airports.get(prefix)}
+    }))
+    return {matches, groups}
+}
 
-        const winner = positions.findIndex(position => owners.has(position.id))
-        if (winner !== -1) {
-            for (const controller of owners.get(positions[winner].id)!) {
-                assignSector(controller, sector.id, mode?.name)
-            }
-        } else {
-            const extension = extensionOwner(sector, divisions, controllers, positionsById)
-            if (extension) {
-                const {controller, frequency} = extension
-                assignSector(controller, sector.id, mode?.name)
-                controller.mapData.extended ??= {}
-                controller.mapData.extended[sector.id] = controller.callsign
-                if (frequency !== undefined) {
-                    controller.mapData.sectorFrequencies ??= {}
-                    controller.mapData.sectorFrequencies[sector.id] = frequency
-                }
+function addOwner(owners: Owners, id: string, controller: MappedController) {
+    if (!owners.has(id)) owners.set(id, [])
+    owners.get(id)!.push(controller)
+}
+
+function collectOwners(matches: ControllerMatch[], sectors: SectorCompiled[]) {
+    const activeIds = new Set(sectors.map(sector => sector.id))
+    const owners: Owners = new Map()
+    const positionsById = new Map<string, PositionDefinitionCompiled>()
+    const controllers = matches.map(({controller, positions, airport}) => {
+        const mapped: MappedController = {...controller, mapData: {positions: [], sectors: []}}
+        if (airport) mapped.mapData.airport = airport.icao
+        // Ownership overrides can refer to positions hidden by the current schedule or runways.
+        for (const position of positions) {
+            positionsById.set(position.id, position)
+            addOwner(owners, position.id, mapped)
+            if (!position.sectors.length || position.sectors.some(id => activeIds.has(id))) {
+                mapped.mapData.positions.push(position.id)
             }
         }
-
-        // A parent is a backup only if a descendant took the sector. An EVENT can
-        // also displace the original owners, who remain eligible as backups.
-        const primary = winner < 0 ? undefined : positionsById.get(positions[winner].id)
-        const fallback = primary?.resolvedParent?.filter(parent => positions.some(ref => ref.id === parent.id)) ?? []
-        if (rule?.positions) fallback.push(...sector.resolvedPositions)
-        for (const position of fallback) {
-            for (const controller of owners.get(position.id) ?? []) {
-                if (!backups.has(controller)) backups.set(controller, [])
-                backups.get(controller)!.push({id: sector.id, name: mode?.name})
-            }
-        }
-    }
-    for (const [controller, sectors] of backups) {
-        if (controller.mapData.sectors.length) continue
-        for (const sector of sectors) assignSector(controller, sector.id, sector.name)
-    }
+        return mapped
+    })
+    return {controllers, owners, positionsById}
 }
 
 /** Determines active runways once per airport referenced by the selected sectors. */
@@ -279,122 +142,79 @@ async function selectSectorRunways(
     return active
 }
 
-/** Finds additional sectors referenced by ownership modes and extensions mentioned in ATIS. Skips IDs already requested. */
-function extraSectorIds(divisions: Map<string, Division>, controllers: DatafeedV4Controller[], known: Set<string>) {
-    const ids = new Set<string>()
-    const withAtis = controllers.filter(controller => controller.text_atis?.length)
-    if (!withAtis.length) return []
-    for (const division of divisions.values()) {
-        const configs = [
-            division.configuration,
-            ...Object.values(division.subdivisions ?? {}).map(item => item.configuration),
-            ...Object.values(division.firs ?? {}).map(item => item.configuration),
-        ]
-        for (const config of configs) {
-            for (const [name, rule] of Object.entries(config?.ownership ?? {})) {
-                if (!withAtis.some(controller => hasIdentifier(controller, name))) continue
-                for (const id of Object.keys(rule.sectors ?? {})) ids.add(id)
-            }
-            for (const extension of config?.extensions ?? []) {
-                for (const mapping of extension.mapping ?? []) {
-                    if (!withAtis.some(controller => hasIdentifier(controller, mapping.identifier))) continue
-                    for (const ref of mapping.sectors) ids.add(typeof ref === 'string' ? ref : ref.id)
-                }
-            }
-        }
-    }
-    return [...ids].filter(id => !known.has(id))
-}
-
 /** Loads potential owners of the selected sectors and checks only callsigns with matching base prefixes. */
 async function findCompetitors(
     source: DataGet, controllers: DatafeedV4Controller[], sectors: SectorCompiled[], divisions: Map<string, Division>,
-    groups?: Map<string, PositionDefinitionCompiled[]>, target?: number, targetPositions: PositionDefinitionCompiled[] = [],
+    target?: ControllerMatch, groups?: Map<string, PositionDefinitionCompiled[]>,
 ) {
     const ids = new Set<string>()
     for (const sector of sectors) {
         for (const owner of sector.resolvedPositions) ids.add(owner.id)
-        for (const config of configurations(sector, divisions)) {
-            for (const rule of Object.values(config.ownership ?? {})) {
-                for (const owner of rule.sectors?.[sector.id]?.resolvedPositions ?? []) ids.add(owner.id)
-            }
+        for (const {rule} of ownershipRules(sector, divisions)) {
+            for (const owner of rule.resolvedPositions ?? []) ids.add(owner.id)
         }
     }
+    const targetPositions = target?.positions ?? []
     for (const position of targetPositions) ids.delete(position.id)
     const candidates = ids.size ? await source.getPositions([...ids]) : []
     const prefixes = new Set([...targetPositions, ...candidates].flatMap(item => item.prefixes.map(basePrefix)))
     const online = new Set(controllers.map(controller => basePrefix(controller.callsign)))
     const needed = new Set([...prefixes].filter(prefix => online.has(prefix)))
     const positions = await loadPositions(source, needed, groups)
-    return controllers.map((controller, index) => {
-        if (index === target) return targetPositions
+    return controllers.map((controller): ControllerMatch => {
+        if (controller === target?.controller) return target
         const prefix = basePrefix(controller.callsign)
-        if (!needed.has(prefix)) return []
-        return matchPositions(controller, positions.get(prefix)!)
+        const candidates = needed.has(prefix) ? positions.get(prefix) : undefined
+        return {controller, positions: candidates ? matchPositions(controller, candidates) : []}
     })
 }
 
-/** Maps the entire feed or the controller at the target index. Resolves positions and sectors before applying time, runway and ownership rules. */
-async function calculateMapping(
-    state: OpenMapDataState, feed: StoredDatafeed, options?: MappingOptions, target?: number,
-) {
-    const source = state.dataGet!
-    const now = new Date()
-    const controllers = [...feed.controllers.values()]
-    const selected = target === undefined ? controllers : [controllers[target]]
-    const prefixes = new Set(selected.map(controller => basePrefix(controller.callsign)))
-    const groups = await loadPositions(source, prefixes)
-    const selectedMatches = selected.map(controller => matchPositions(controller, groups.get(basePrefix(controller.callsign))!))
-    const positions = selectedMatches.flat()
-    const sectorIds = new Set(positions.flatMap(position => position.sectors))
+/** Load scheduled sectors first, then include additional sectors announced in ATIS. */
+async function loadSectors(source: DataGet, matches: ControllerMatch[], now: Date) {
+    const sectorIds = new Set(matches.flatMap(match => match.positions.flatMap(position => position.sectors)))
     const sectors = sectorIds.size ? await source.getSectors([...sectorIds]) : []
     const timed = sectors.filter(sector => matchesTime(sector, now))
-    const divisions = new Map<string, Division>()
-    const airports = new Map<string, Promise<AirportCompiled | null | undefined>>()
-    const airportMatches = await Promise.all(selected.map(controller => {
-        const {prefix} = splitCallsign(controller.callsign)
-        if (!airports.has(prefix)) airports.set(prefix, matchAirport(source, controller.callsign))
-        return airports.get(prefix)
-    }))
     const codes = new Set(timed.map(sector => sector.division))
     // An extension can originate at a position or airport with no sectors of its own.
-    for (const [index, controller] of selected.entries()) {
+    for (const {controller, positions, airport} of matches) {
         if (!controller.text_atis?.length) continue
-        for (const position of selectedMatches[index]) {
+        for (const position of positions) {
             if (!position.sectors.length) codes.add(position.division)
         }
-        const airport = airportMatches[index]
-        if (airport && !selectedMatches[index].length) codes.add(airport.division)
+        if (airport && !positions.length) codes.add(airport.division)
     }
+    const divisions = new Map<string, Division>()
     await Promise.all([...codes].map(async code => {
         const division = await source.getDivision(code)
         if (division) divisions.set(code, division)
     }))
 
-    const extraIds = extraSectorIds(divisions, selected, sectorIds)
+    const extraIds = extraSectorIds(divisions, matches.map(match => match.controller), sectorIds)
     if (extraIds.length) {
         const extra = await source.getSectors(extraIds)
         timed.push(...extra.filter(sector => matchesTime(sector, now)))
     }
-    const active = await selectSectorRunways(state, feed, timed, options)
-    const eligible = timed.filter(sector => matchesRunway(sector, active))
-    const activeIds = new Set(eligible.map(sector => sector.id))
-    const matches = target === undefined ? selectedMatches
-        : await findCompetitors(source, controllers, eligible, divisions, groups, target, positions)
-    const {mapped, owners} = collectOwners(controllers, matches)
+    return {timed, divisions}
+}
+
+/** A single-controller request expands to competing owners only after filtering the target's sectors. */
+async function calculateMapping(
+    state: OpenMapDataState, feed: StoredDatafeed, options?: MappingOptions, target?: DatafeedV4Controller,
+) {
+    const source = state.dataGet!
+    const now = new Date()
+    const controllers = [...feed.controllers.values()]
+    const {matches, groups} = await matchControllers(source, target ? [target] : controllers)
+    const {timed, divisions} = await loadSectors(source, matches, now)
+    const runways = await selectSectorRunways(state, feed, timed, options)
+    const eligible = timed.filter(sector => matchesRunway(sector, runways))
+    const participants = target
+        ? await findCompetitors(source, controllers, eligible, divisions, matches[0], groups)
+        : matches
     assertActive(state)
-    for (const [index, airport] of airportMatches.entries()) {
-        if (airport) mapped[target ?? index].mapData.airport = airport.icao
-    }
-    const positionsById = new Map(matches.flat().map(position => [position.id, position]))
-    for (const controller of mapped) {
-        controller.mapData.positions = controller.mapData.positions.filter(id => {
-            const position = positionsById.get(id)!
-            return !position.sectors.length || position.sectors.some(sector => activeIds.has(sector))
-        })
-    }
-    distributeSectors(eligible, divisions, owners, mapped, positionsById)
-    return mapped
+    const context = collectOwners(participants, eligible)
+    distributeSectors(eligible, {...context, divisions})
+    return context.controllers
 }
 
 /** Selects volumes for one sector by time, runway and ownership. Checks controllers only when a rule can override the volume list. */
@@ -414,15 +234,12 @@ export async function getSectorVolumeIds(
     const division = await source.getDivision(sector.division)
     if (!division) return sector.volumes
     const divisions = new Map([[division.code, division]])
-    const hasOverrides = configurations(sector, divisions).some(config =>
-        Object.values(config.ownership ?? {}).some(rule => rule.sectors?.[sector.id]?.volumes)
-    )
+    const hasOverrides = [...ownershipRules(sector, divisions)].some(({volumes}) => volumes)
     if (!hasOverrides) return sector.volumes
     const controllers = [...feed.controllers.values()]
     const matches = await findCompetitors(source, controllers, [sector], divisions)
-    const {owners} = collectOwners(controllers, matches)
-    const mode = activeRule(sector, sector.id, 'sectors', divisions, owners, sector.resolvedPositions)
-    return mode?.rule && 'volumes' in mode.rule ? mode.rule.volumes ?? sector.volumes : sector.volumes
+    const {owners} = collectOwners(matches, [sector])
+    return activeRule(sector, divisions, owners)?.volumes ?? sector.volumes
 }
 
 /** Reads mapData by callsign from the external provider or the shared cache. On a cache miss, maps the entire feed and retains only the mapping results. */
@@ -474,9 +291,9 @@ export async function mapController<T extends DatafeedV4Controller>(
     }
     const controllers = new Map(feed.controllers)
     controllers.set(key, controller)
-    const target = [...controllers.keys()].indexOf(key)
-    const mapped = await calculateMapping(this, {...feed, controllers}, options, target)
-    return mapped[target] as MappedController<T>
+    const mapped = await calculateMapping(this, {...feed, controllers}, options, controller)
+    const result = mapped.find(item => item.callsign === controller.callsign)!
+    return {...controller, mapData: result.mapData}
 }
 
 /** Returns controllers with mapData in feed order. */
@@ -502,10 +319,8 @@ export async function getAirportOwnership(this: OpenMapDataState, icao: string, 
     const owners: Owners = new Map()
     const local: MappedController[] = []
     const relevant = new Set(airport.resolvedPositions?.map(item => item.id))
-    for (const config of configurations(airport, divisions)) {
-        for (const rule of Object.values(config.ownership ?? {})) {
-            for (const position of rule.airports?.[code]?.resolvedPositions ?? []) relevant.add(position.id)
-        }
+    for (const {rule} of ownershipRules(airport, divisions)) {
+        for (const position of rule.resolvedPositions ?? []) relevant.add(position.id)
     }
     // Only materialize controllers who can appear in the requested airport's hierarchy.
     for (const [callsign, controller] of feed.controllers) {
@@ -515,18 +330,17 @@ export async function getAirportOwnership(this: OpenMapDataState, icao: string, 
         if (data.airport === code) local.push(mapped)
         for (const id of data.positions) {
             if (!relevant.has(id)) continue
-            if (!owners.has(id)) owners.set(id, [])
-            owners.get(id)!.push(mapped)
+            addOwner(owners, id, mapped)
         }
     }
-    const mode = activeRule(airport, code, 'airports', divisions, owners, airport.resolvedPositions ?? [])
+    const mode = activeRule(airport, divisions, owners)
     for (const suffix of ['DEL', 'RMP', 'GND', 'TWR']) {
         for (const controller of local) {
             if (splitCallsign(controller.callsign).suffix === suffix) result.add(controller)
         }
     }
     // The compiler expands airport references and parent chains in their configured order.
-    const positions = mode?.rule.positions ? mode.rule.resolvedPositions : airport.resolvedPositions
+    const positions = mode?.positions ?? airport.resolvedPositions
     // An airport without a top-down list can still have a directly mapped approach.
     if (!positions?.length) {
         for (const controller of local) {

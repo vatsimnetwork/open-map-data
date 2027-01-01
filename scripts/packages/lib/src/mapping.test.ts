@@ -198,7 +198,7 @@ it('shows extension frequencies in MHz by sector without changing the controller
     const config = data.data.divisions.D.configuration
     config.extensionsDefaults = {showExtensionFrequency: 'when-in-atis'}
     config.extensions = [
-        {frequencyRequired: true, mapping: [{identifier: 'ARL', frequency: 127100000, sectors: ['one']}]},
+        {frequencyRequired: true, mapping: [{identifier: 'ARL', frequency: 127.1, sectors: ['one']}]},
         {showExtensionFrequency: 'always', mapping: [{identifier: 'BJE', frequency: 120.35, sectors: ['two']}]},
     ]
     const atc = controller('EXTRA_CTR', ['ARL 127.100 BJE'])
@@ -214,6 +214,29 @@ it('shows extension frequencies in MHz by sector without changing the controller
     expect((await map.mapController(atc)).mapData.sectorFrequencies).toBeUndefined()
     config.extensions[0].frequencyRequired = true
     expect((await map.mapController(atc)).mapData.sectors).toEqual(['two'])
+})
+
+it('matches a position frequency in MHz against the three-decimal feed value', async () => {
+    const data = fixture()
+    data.data.positions.child.frequency = 120.35
+    await setup(data, [controller('BOS_11_CTR')])
+    expect((await map.mapControllers())[0].mapData.positions).toEqual(['child'])
+    const different = {...controller('BOS_11_CTR'), frequency: '136.555'}
+    expect((await map.mapController(different)).mapData.positions).toEqual(['parent'])
+})
+
+it('keeps the airport and positions of a modified controller in the middle of the feed', async () => {
+    const data = fixture()
+    data.airports.TEST.prefixes = ['BOS_11']
+    data.data.positions.child.prefixes.push('bos_11')
+    const child = controller('BOS_11_CTR')
+    await setup(data, [controller('BOS_CTR'), child, controller('OTHER_CTR')])
+
+    const modified = {...child, callsign: 'bos_11_ctr', name: 'Modified'}
+    const mapped = await map.mapController(modified)
+    expect(mapped.name).toBe('Modified')
+    expect(mapped.mapData).toEqual({airport: 'TEST', positions: ['child'], sectors: ['one']})
+    expect((await map.mapControllers())[1]).toEqual({...child, mapData: mapped.mapData})
 })
 
 it('loads only the requested sector and its competing positions for single-controller mapping', async () => {

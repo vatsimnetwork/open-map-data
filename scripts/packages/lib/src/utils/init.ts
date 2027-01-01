@@ -1,4 +1,5 @@
 import {assertActive, type DataResult, type OpenMapDataState} from "../class.ts";
+import {basePrefix} from "./callsign.ts";
 import {MapDatabase} from "./database.ts";
 import {fetchDatafeed} from "./datafeed.ts";
 import {OpenMapDataError} from "./error.ts";
@@ -14,7 +15,7 @@ export function getPositionsPrefixesMap(this: OpenMapDataState, positions?: Data
     const map: Record<string, PositionDefinitionCompiled[]> = Object.create(null)
 
     for (const position of Object.values(positions)) {
-        const keys = new Set(position.prefixes.map(prefix => prefix.split('_')[0].toUpperCase()))
+        const keys = new Set(position.prefixes.map(basePrefix))
         for (const key of keys) {
             map[key] ??= []
             map[key].push(position)

@@ -82,7 +82,7 @@
                     },
                     "frequency": {
                       "type": "number",
-                      "description": "Frequency that must follow identifier in ATIS. Example ATIS for frequency 127100000 would be Extending ARL 127.100"
+                      "description": "Frequency in MHz. For a value of 127.1, the ATIS must contain the identifier followed by 127.100, e.g. Extending ARL 127.100"
                     },
                     "sectors": {
                       "type": "array",
