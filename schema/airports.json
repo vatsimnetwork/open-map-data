@@ -7,6 +7,7 @@
     }
   },
   "additionalProperties": {
+    "additionalProperties": false,
     "type": "object",
     "properties": {
       "name": {
@@ -50,6 +51,7 @@
               "$ref": "./common/position-reference.json"
             },
             {
+              "additionalProperties": false,
               "type": "object",
               "properties": {
                 "icao": {
@@ -71,6 +73,7 @@
         "type": "array",
         "description": "Callsigns definitions for all matching positions in this airport, if different from division definition",
         "items": {
+          "additionalProperties": false,
           "type": "object",
           "properties": {
             "prefixes": {
@@ -124,6 +127,7 @@
               "type": "string"
             },
             {
+              "additionalProperties": false,
               "type": "object",
               "properties": {
                 "name": {

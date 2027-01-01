@@ -1,10 +1,12 @@
 {
+  "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "callsigns": {
       "type": "array",
       "description": "Callsigns definitions for all matching positions",
       "items": {
+        "additionalProperties": false,
         "type": "object",
         "properties": {
           "prefixes": {
@@ -58,6 +60,9 @@
   },
   "type": "object",
   "properties": {
+    "$schema": {
+      "type": "string"
+    },
     "code": {
       "type": "string",
       "description": "Division code. For example, EUD"
@@ -78,6 +83,7 @@
       "type": "object",
       "description": "Subdivisions definitions. Filling this will enforce subdivisions folder structure, with each folder named as specific subdivision code",
       "additionalProperties": {
+        "additionalProperties": false,
         "type": "object",
         "properties": {
           "name": {
@@ -101,6 +107,7 @@
       "type": "array",
       "description": "Countries prefixes definitions for airports in this division",
       "items": {
+        "additionalProperties": false,
         "type": "object",
         "properties": {
           "name": {

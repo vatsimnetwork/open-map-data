@@ -36,7 +36,7 @@ export type Approach =
 
 export interface RunwayDefinition {
     name: string;
-    similar?: string;
+    oppositeEndName?: string;
     course?: number;
     widthMeters?: number;
     lengthMeters?: number;

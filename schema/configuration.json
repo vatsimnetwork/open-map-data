@@ -1,4 +1,5 @@
 {
+  "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "defaults": {
@@ -49,11 +50,15 @@
       "type": "string"
     },
     "extensionsDefaults": {
-      "$ref": "#/$defs/defaults"
+      "type": "object",
+      "$ref": "#/$defs/defaults",
+      "unevaluatedProperties": false
     },
     "extensions": {
       "type": "array",
       "items": {
+        "type": "object",
+        "unevaluatedProperties": false,
         "allOf": [
           {
             "$ref": "#/$defs/defaults"
@@ -64,6 +69,7 @@
               "mapping": {
                 "type": "array",
                 "items": {
+                  "additionalProperties": false,
                   "type": "object",
                   "properties": {
                     "identifier": {
@@ -110,11 +116,13 @@
     "ownership": {
       "type": "object",
       "additionalProperties": {
+        "additionalProperties": false,
         "type": "object",
         "properties": {
           "sectors": {
             "type": "object",
             "additionalProperties": {
+              "additionalProperties": false,
               "type": "object",
               "properties": {
                 "volumes": {
@@ -145,6 +153,7 @@
           "airports": {
             "type": "object",
             "additionalProperties": {
+              "additionalProperties": false,
               "type": "object",
               "properties": {
                 "positions": {
@@ -157,6 +166,7 @@
                         "$ref": "./common/position-reference.json"
                       },
                       {
+                        "additionalProperties": false,
                         "type": "object",
                         "properties": {
                           "icao": {

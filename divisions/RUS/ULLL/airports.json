@@ -12,14 +12,14 @@
         "course": 95,
         "widthMeters": 60,
         "lengthMeters": 3397,
-        "similar": "28R",
+        "oppositeEndName": "28R",
         "approach": "ILS_CAT_IIIA",
         "approachFrequency": 110500000
       },
       {
         "name": "28R",
         "course": 275,
-        "similar": "10L",
+        "oppositeEndName": "10L",
         "approach": "ILS_CAT_IIIA",
         "approachFrequency": 111300000
       },
@@ -28,14 +28,14 @@
         "course": 95,
         "widthMeters": 60,
         "lengthMeters": 3780,
-        "similar": "28L",
+        "oppositeEndName": "28L",
         "approach": "ILS_CAT_II",
         "approachFrequency": 111900000
       },
       {
         "name": "28L",
         "course": 275,
-        "similar": "10R",
+        "oppositeEndName": "10R",
         "approach": "ILS_CAT_I",
         "approachFrequency": 108900000
       }

@@ -835,6 +835,9 @@
         ]
       },
       "firs": {
+        "UHMM": {
+          "configuration": {}
+        },
         "ZBAA": {
           "configuration": {}
         },
@@ -1017,6 +1020,9 @@
       },
       "firs": {
         "ULLL": {
+          "configuration": {}
+        },
+        "UULL": {
           "configuration": {}
         }
       }
