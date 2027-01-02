@@ -1,3 +1,4 @@
+import {getOne} from "./storage.ts";
 import type {FeatureCollection} from "geojson";
 import type {VolumeCompiled, VolumePropertiesCompiled, VolumeUnitDefinition} from "shared/types";
 import {assertActive, type OpenMapDataState} from "../class.ts";
@@ -103,19 +104,26 @@ export async function getVolumesForSector(
 ): Promise<FeatureCollection<Geometry, VolumePropertiesCompiled>> {
     const source = this.dataGet!
     const feed = this.datafeed!
-    const sector = await source.getSector(sectorId)
+    const sector = await getOne(source, 'sectors', sectorId)
     assertActive(this)
     if (!sector) throw new OpenMapDataError('Unknown sector ' + sectorId)
     const collection: FeatureCollection<Geometry, VolumePropertiesCompiled> = {type: 'FeatureCollection', features: []}
     const ids = await getSectorVolumeIds(this, feed, sector, options)
     if (!ids.length) return collection
 
-    const loaded = new Map<string, Promise<VolumeCompiled>>()
+    const requested = [...new Set(ids)]
+    const records = await source.get('volumes', requested)
+    const volumes = requested.map((id, index) => {
+        const volume = records[index]
+        if (!volume) throw new OpenMapDataError('Missing volume ' + id)
+        return volume
+    })
+    const loaded = new Map(volumes.map(volume => [volume.id, Promise.resolve(volume)]))
     /** Loads each volume ID once per request, including shared geometry references. */
     function load(id: string) {
         let volume = loaded.get(id)
         if (!volume) {
-            volume = Promise.resolve(source.getVolume(id)).then(value => {
+            volume = getOne(source, 'volumes', id).then(value => {
                 if (!value) throw new OpenMapDataError('Missing volume ' + id)
                 return value
             })
@@ -123,7 +131,6 @@ export async function getVolumesForSector(
         }
         return volume
     }
-    const volumes = await Promise.all([...new Set(ids)].map(load))
     const {altitude, all} = options
     const combined = options.combined ?? this.combinedOptions?.autoCombine ?? false
     const full = volumes.filter(fullRange)

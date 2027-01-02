@@ -1,6 +1,6 @@
 import {afterEach, expect, it, vi} from "vitest";
 import type {DatafeedV4Controller, PositionDefinitionCompiled, SectorCompiled, VolumeCompiled} from "shared/types";
-import {initOpenMapData, type DataResult, type OpenMapDataOptions, type RequiredDatafeed} from "./index.ts";
+import {createMapMetadata, createMemoryStorage, initOpenMapData, type DataResult, type OpenMapDataOptions, type RequiredDatafeed} from "./index.ts";
 
 let map: ReturnType<typeof initOpenMapData>
 
@@ -43,31 +43,79 @@ function fixture(): DataResult {
     }
 }
 
-function externalSource(data: DataResult): NonNullable<OpenMapDataOptions['dataGet']> {
-    const {airports, volumes, data: {divisions, positions, sectors}} = data
-    return {
-        version: data.version,
-        getCountries: () => Object.values(divisions).flatMap(item => item.countries ?? []),
-        getAirport: key => airports[key],
-        getAirportByPrefix: prefix => Object.values(airports).find(item => item.prefixes?.includes(prefix)),
-        getAirports: () => Object.values(airports),
-        getDivision: key => divisions[key],
-        getDivisions: () => Object.values(divisions),
-        getPosition: key => positions[key],
-        getPositions: ids => ids ? ids.map(id => positions[id]) : Object.values(positions),
-        getPositionsByPrefix: prefix => Object.values(positions).filter(item =>
-            item.prefixes.some(value => value.split('_')[0] === prefix)),
-        getSector: key => sectors[key],
-        getSectors: ids => ids ? ids.map(id => sectors[id]) : Object.values(sectors),
-        getVolume: key => volumes[key],
-        getVolumes: () => Object.values(volumes),
-    }
+async function setup(data: DataResult, controllers: DatafeedV4Controller[], options: OpenMapDataOptions = {}, atis: RequiredDatafeed['atis'] = []) {
+    map = initOpenMapData({dataGet: createMemoryStorage(data), ...options})
+    await map.init()
+    map.setDatafeed({controllers, atis})
 }
 
-async function setup(data: DataResult, controllers: DatafeedV4Controller[], options: OpenMapDataOptions = {}, atis: RequiredDatafeed['atis'] = []) {
-    map = initOpenMapData({dataGet: externalSource(data), datafeed: () => ({controllers, atis}), ...options})
-    await map.init()
-}
+it('builds compact prefix indexes once per external map version and returns independent copies', async () => {
+    const data = fixture()
+    data.data.positions.child.prefixes.push('bos_12')
+    data.airports.TEST.prefixes = ['bos_11']
+    const source = createMemoryStorage(data)
+    delete source.positionPrefixes
+    delete source.airportPrefixes
+    const get = vi.spyOn(source, 'get')
+    await setup(data, [controller('BOS_11_CTR')], {dataGet: source})
+    expect(get).not.toHaveBeenCalled()
+
+    const [ids, aliases, mapped] = await Promise.all([
+        map.data.getPositionsPrefixesMap(), map.data.getAirportsPrefixesMap(), map.mapControllers(),
+    ])
+    expect(ids).toEqual({BOS: ['parent', 'child'], OTHER: ['other']})
+    expect(aliases).toEqual({BOS_11: 'TEST'})
+    expect(mapped[0].mapData).toEqual({airport: 'TEST', positions: ['child'], sectors: ['one']})
+    ids.BOS.length = 0
+    delete aliases.BOS_11
+    expect((await map.data.getPositionsPrefixesMap()).BOS).toEqual(['parent', 'child'])
+    expect(await map.data.getAirportsPrefixesMap()).toEqual({BOS_11: 'TEST'})
+    expect(get.mock.calls.filter(([type]) => type === 'positions')).toEqual([
+        ['positions', undefined], ['positions', ['parent', 'child']],
+    ])
+    const scans = () => get.mock.calls.filter(([type, keys]) => type === 'airports' && !keys)
+    expect(scans()).toHaveLength(1)
+
+    data.airports.TEST.prefixes = ['new']
+    source.version = '2'
+    expect(await map.data.getAirportsPrefixesMap()).toEqual({NEW: 'TEST'})
+    expect(scans()).toHaveLength(2)
+})
+
+it('uses supplied prefix IDs without scanning external collections', async () => {
+    const data = fixture()
+    const source = createMemoryStorage(data)
+    source.positionPrefixes = {BOS: ['child']}
+    source.airportPrefixes = {BOS_11: 'TEST'}
+    const get = vi.spyOn(source, 'get')
+    await setup(data, [controller('BOS_11_CTR')], {dataGet: source})
+    expect((await map.mapControllers())[0].mapData.airport).toBe('TEST')
+    expect(get).toHaveBeenCalledWith('positions', ['child'])
+    expect(get.mock.calls.every(([, keys]) => keys?.length)).toBe(true)
+    expect(await map.data.getPositionsPrefixesMap()).toEqual(source.positionPrefixes)
+    expect(await map.data.getAirportsPrefixesMap()).toEqual(source.airportPrefixes)
+})
+
+it('reads an asynchronous store in batches and handles missing records in key order', async () => {
+    const data = fixture()
+    data.data.sectors.one.volumes = ['low', 'high']
+    data.volumes = {low: volume('low', 0, 100), high: volume('high', 100, 999)}
+    const storage = createMemoryStorage(data)
+    const source: NonNullable<OpenMapDataOptions['dataGet']> = {
+        ...createMapMetadata(data),
+        async get(type, keys) {
+            if (!keys) throw new Error('Unexpected full collection read')
+            return storage.get(type, keys)
+        },
+    }
+    const get = vi.spyOn(source, 'get')
+    await setup(data, [], {dataGet: source})
+    expect(map.getAirportCountry('TEST')).toBe('B')
+    expect((await map.getVolumesForSector('one', {altitude: 12000})).features[0].id).toBe('high')
+    expect(get).toHaveBeenCalledWith('volumes', ['low', 'high'])
+    delete data.volumes.low
+    await expect(map.getVolumesForSector('one', {altitude: 12000})).rejects.toThrow('Missing volume low')
+})
 
 it('keeps equivalent relief controllers and uses backup sectors only when fully displaced', async () => {
     const controllers = ['BOS_111_CTR', 'BOS_11_CTR', 'BOS_1_CTR'].map(name => controller(name))
@@ -78,14 +126,15 @@ it('keeps equivalent relief controllers and uses backup sectors only when fully 
     expect(result[0]).toEqual({...controllers[0], mapData: {positions: ['child'], sectors: ['one']}})
     expect(await map.mapController(controllers[0])).toEqual(result[0])
     controllers.push(controller('OTHER_CTR'))
-    await map.fetchDatafeed()
+    map.setDatafeed({controllers, atis: []})
     expect((await map.mapController(controllers[2])).mapData.sectors).toEqual(['one', 'two'])
 })
 
 it('shares a mapping across airport requests, refreshes it with the feed and isolates caller mutations', async () => {
     const data = fixture()
-    const source = externalSource(data)
-    const positions = vi.spyOn(source, 'getPositionsByPrefix')
+    const source = createMemoryStorage(data)
+    const get = vi.spyOn(source, 'get')
+    const positions = () => get.mock.calls.filter(([type]) => type === 'positions')
     const controllers = [controller('BOS_11_CTR')]
     await setup(data, controllers, {dataGet: source})
     const [mapped, owners] = await Promise.all([map.mapControllers(), map.getAirportOwnership('TEST')])
@@ -93,21 +142,22 @@ it('shares a mapping across airport requests, refreshes it with the feed and iso
     mapped[0].mapData.sectors.length = 0
     expect((await map.getAirportOwnership('TEST'))[0].mapData.sectors).toEqual(['one'])
     expect((await map.mapController(controllers[0])).mapData.sectors).toEqual(['one'])
-    expect(positions).toHaveBeenCalledTimes(1)
+    expect(positions()).toHaveLength(1)
 
     controllers[0] = controller('OTHER_CTR')
-    await map.fetchDatafeed()
+    map.setDatafeed({controllers, atis: []})
     expect((await map.mapControllers())[0].mapData.sectors).toEqual(['two'])
-    expect(positions).toHaveBeenCalledTimes(2)
+    expect(positions()).toHaveLength(2)
     source.version = '2'
     await map.mapControllers()
-    expect(positions).toHaveBeenCalledTimes(3)
+    expect(positions()).toHaveLength(3)
 })
 
 it('uses the external mapping on each request without calculating or caching positions', async () => {
     const data = fixture()
-    const source = externalSource(data)
-    const positions = vi.spyOn(source, 'getPositionsByPrefix')
+    const source = createMemoryStorage(data)
+    const get = vi.spyOn(source, 'get')
+    const positions = () => get.mock.calls.filter(([type]) => type === 'positions')
     const getMapData = vi.fn(() => new Map([['TEST_TWR', {airport: 'TEST', sectors: ['one'], positions: []}]]))
     source.getMapData = getMapData
     const atc = controller('TEST_TWR')
@@ -117,7 +167,7 @@ it('uses the external mapping on each request without calculating or caching pos
     expect((await map.getAirportOwnership('TEST'))[0].mapData.sectors).toEqual(['two'])
     expect((await map.mapController(atc)).mapData.sectors).toEqual(['two'])
     expect(getMapData).toHaveBeenCalledTimes(3)
-    expect(positions).not.toHaveBeenCalled()
+    expect(positions()).toHaveLength(0)
 })
 
 it('requires a developer-provided source when IndexedDB and localConfig are disabled', async () => {
@@ -167,7 +217,7 @@ it('activates EVENT only for its configured owner and checks extension frequency
     await setup(data, [child])
     expect((await map.mapControllers())[0].mapData).toEqual({positions: ['child'], sectors: ['one']})
     child.text_atis = ['BJE 120.350']
-    await map.fetchDatafeed()
+    map.setDatafeed({controllers: [child], atis: []})
     expect((await map.mapControllers())[0].mapData.extended).toEqual({two: child.callsign})
     const parent = controller('BOS_CTR', ['EVENT'])
     const result = await map.mapController(parent)
@@ -176,19 +226,14 @@ it('activates EVENT only for its configured owner and checks extension frequency
 })
 
 it('rebuilds the country index only after the external map version changes', async () => {
-    const getCountries = vi.fn(() => [{name: 'First', prefixes: ['TE']}])
-    const dataGet = {} as NonNullable<OpenMapDataOptions['dataGet']>
-    dataGet.version = '1'
-    dataGet.getCountries = getCountries
-    map = initOpenMapData({dataGet, datafeed: () => ({controllers: [], atis: []})})
-    await map.init()
-    expect(getCountries).not.toHaveBeenCalled()
+    const source = createMemoryStorage(fixture())
+    source.countries = [{name: 'First', prefixes: ['TE']}]
+    await setup(fixture(), [], {dataGet: source})
     expect(map.getAirportCountry('TEST')).toBe('First')
-    getCountries.mockReturnValue([{name: 'Second', prefixes: ['TE']}])
+    source.countries = [{name: 'Second', prefixes: ['TE']}]
     expect(map.getAirportCountry('TEST')).toBe('First')
-    dataGet.version = '2'
+    source.version = '2'
     expect(map.getAirportCountry('TEST')).toBe('Second')
-    expect(getCountries).toHaveBeenCalledTimes(2)
 })
 
 it('shows extension frequencies in MHz by sector without changing the controller frequency', async () => {
@@ -241,27 +286,22 @@ it('keeps the airport and positions of a modified controller in the middle of th
 
 it('loads only the requested sector and its competing positions for single-controller mapping', async () => {
     const data = fixture()
-    const getSectors = vi.fn((ids?: string[]) => ids!.map(id => data.data.sectors[id]))
-    const getPositions = vi.fn((ids?: string[]) => ids!.map(id => data.data.positions[id]))
-    const getPositionsByPrefix = vi.fn(externalSource(data).getPositionsByPrefix)
-    const getDivision = vi.fn((code: string) => data.data.divisions[code])
-    const fullScan = () => { throw new Error('Unexpected full map read') }
-    const dataGet: NonNullable<OpenMapDataOptions['dataGet']> = {
-        version: data.version, getCountries: () => [], getSectors, getPositions, getPositionsByPrefix, getDivision,
-        getAirport: key => data.airports[key], getAirportByPrefix: () => undefined,
-        getAirports: fullScan, getDivisions: fullScan, getSector: fullScan, getPosition: fullScan,
-        getVolume: fullScan, getVolumes: fullScan,
-    }
+    const dataGet = createMemoryStorage(data)
+    const get = vi.spyOn(dataGet, 'get')
     const child = controller('BOS_11_CTR')
     map = initOpenMapData({dataGet, datafeed: () => ({controllers: [child, controller('BOS_CTR'), controller('OTHER_CTR')], atis: []})})
     await map.init()
     expect((await map.mapController(child)).mapData.sectors).toEqual(['one'])
-    expect(getSectors.mock.calls).toEqual([[['one']]])
-    expect(getPositions.mock.calls).toEqual([[['parent']]])
-    expect(getPositionsByPrefix.mock.calls).toEqual([['BOS']])
-    expect(getDivision.mock.calls).toEqual([['D']])
+    expect(get.mock.calls.filter(([type]) => type !== 'airports')).toEqual([
+        ['positions', ['parent', 'child']],
+        ['sectors', ['one']],
+        ['divisions', ['D']],
+        ['positions', ['parent']],
+    ])
+    get.mockClear()
     await map.mapControllers()
-    expect(getSectors.mock.calls[1]).toEqual([['one', 'two']])
+    expect(get).toHaveBeenCalledWith('positions', ['parent', 'child', 'other'])
+    expect(get).toHaveBeenCalledWith('sectors', ['one', 'two'])
 })
 
 it('uses runway overrides, ATIS and the default sector, and applies UTC filters across midnight', async () => {
@@ -338,12 +378,13 @@ it('uses the active ownership volume override and preserves the original owner a
         EVENT: {sectors: {one: {positions: [{id: 'parent'}], resolvedPositions: [{id: 'parent'}], volumes: ['event']}}},
     }
     const parent = controller('BOS_CTR', ['EVENT'])
-    await setup(data, [parent, controller('BOS_11_CTR')])
+    const controllers = [parent, controller('BOS_11_CTR')]
+    await setup(data, controllers)
     expect((await map.mapControllers()).map(item => item.mapData.sectors)).toEqual([['one', 'two'], ['one']])
     const get = () => map.getVolumesForSector('one', {altitude: null})
     expect((await get()).features[0].id).toBe('event')
     parent.text_atis = []
-    await map.fetchDatafeed()
+    map.setDatafeed({controllers, atis: []})
     expect((await get()).features[0].id).toBe('one')
 })
 

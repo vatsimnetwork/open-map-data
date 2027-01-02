@@ -23,7 +23,7 @@ function parseAltitude(args: string[]) {
 async function exportVolumes(altitude: number | null) {
     const map = initOpenMapData({
         localConfig: true,
-        autoFetchDatafeed: {interval: 2147483647},
+        autoFetchDatafeed: {autoUpdate: false},
         combinedOptions: {autoCombine: true},
     })
     try {

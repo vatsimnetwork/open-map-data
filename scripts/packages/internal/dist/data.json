@@ -5427,6 +5427,336 @@
       ]
     }
   },
+  "positionPrefixes": {
+    "RU-NWC": [
+      "position:NWC"
+    ],
+    "BICC": [
+      "position:BICC"
+    ],
+    "EKDK": [
+      "position:EKDK/EKDK",
+      "position:EKDK/EKDK-E",
+      "position:EKDK/EKDK_B",
+      "position:EKDK/EKDK_C",
+      "position:EKDK/EKDK_D",
+      "position:EKDK/EKDK_E",
+      "position:EKDK/EKDK_I",
+      "position:EKDK/EKDK_UA",
+      "position:EKDK/EKDK_UC",
+      "position:EKDK/EKDK-L",
+      "position:EKDK/EKDK-W",
+      "position:EKDK/EKDK_N"
+    ],
+    "EKAH": [
+      "position:EKDK/EKAH-APP"
+    ],
+    "EKBI": [
+      "position:EKDK/EKBI-APP"
+    ],
+    "EKCH": [
+      "position:EKDK/EKCH-APP"
+    ],
+    "EKKA": [
+      "position:EKDK/EKKA-APP"
+    ],
+    "EKSP": [
+      "position:EKDK/EKSP-APP"
+    ],
+    "EKYT": [
+      "position:EKDK/EKYT-APP"
+    ],
+    "ZBAA": [
+      "position:ZBAA/ZBAA",
+      "position:ZBAA/ZBAA-BJE",
+      "position:ZBAA/ZBAA-BJE1",
+      "position:ZBAA/ZBAA-BJE2",
+      "position:ZBAA/ZBAA-BJN",
+      "position:ZBAA/ZBAA-BJN1",
+      "position:ZBAA/ZBAA-BJS",
+      "position:ZBAA/ZBAA-BJS1",
+      "position:ZBAA/ZBAA-BJW",
+      "position:ZBAA/ZBAA-BJW1",
+      "position:ZBAA/ZBAA-BJW2",
+      "position:ZBPE/ZBAA-APP",
+      "position:ZBPE/ZBAA_AA-APP",
+      "position:ZBPE/ZBAA_AD-APP",
+      "position:ZBPE/ZBAA_S-APP",
+      "position:ZBPE/ZBAA_W-APP"
+    ],
+    "VOK": [
+      "position:ZBAA/VOK-APP"
+    ],
+    "ZBHH": [
+      "position:ZBHH/ZBHH",
+      "position:ZBHH/ZBHH-HHW",
+      "position:ZBPE/ZBHH-APP"
+    ],
+    "ZBLA": [
+      "position:ZBPE/ZBLA-APP"
+    ],
+    "ZBSJ": [
+      "position:ZBPE/ZBSJ-APP"
+    ],
+    "ZBTJ": [
+      "position:ZBPE/ZBTJ-APP"
+    ],
+    "ZBYN": [
+      "position:ZBPE/ZBYN-APP"
+    ],
+    "ZGGG": [
+      "position:ZGGG/ZGGG",
+      "position:ZGGG/ZGGG-GZC",
+      "position:ZGGG/ZGGG-GZC1",
+      "position:ZGGG/ZGGG-GZE",
+      "position:ZGGG/ZGGG-GZE1",
+      "position:ZGGG/ZGGG-GZN",
+      "position:ZGGG/ZGGG-GZN1",
+      "position:ZGGG/ZGGG-GZS",
+      "position:ZGGG/ZGGG-GZS1",
+      "position:ZGGG/ZGGG-GZW",
+      "position:ZGGG/ZGGG-GZW1",
+      "position:ZGZU/ZGGG-APP"
+    ],
+    "ZGHA": [
+      "position:ZGHA/ZGHA",
+      "position:ZGHA/ZGHA-CSW",
+      "position:ZGZU/ZGHA-APP"
+    ],
+    "ZGNN": [
+      "position:ZGNN/ZGNN",
+      "position:ZGNN/ZGNN-NNE",
+      "position:ZGNN/ZGNN-NNS",
+      "position:ZGNN/ZGNN-NNW",
+      "position:ZGZU/ZGNN-APP"
+    ],
+    "ZGKL": [
+      "position:ZGZU/ZGKL-APP"
+    ],
+    "ZGOW": [
+      "position:ZGZU/ZGOW-APP"
+    ],
+    "ZGZJ": [
+      "position:ZGZU/ZGZJ-APP"
+    ],
+    "ZHCC": [
+      "position:ZHCC/ZHCC",
+      "position:ZHCC/ZHCC-ZZW",
+      "position:ZHWH/ZHCC-APP"
+    ],
+    "ZHHH": [
+      "position:ZHHH/ZHHH",
+      "position:ZHHH/ZHHH-WHW",
+      "position:ZHWH/ZHHH-APP"
+    ],
+    "ZJHK": [
+      "position:ZJSA/ZJHK-APP"
+    ],
+    "ZJSY": [
+      "position:ZJSA/ZJSY-APP",
+      "position:ZJSY/ZJSY",
+      "position:ZJSY/ZJSY-SAL",
+      "position:ZJSY/ZJSY-SAN",
+      "position:ZJSY/ZJSY-SAO",
+      "position:ZJSY/ZJSY-SAN1",
+      "position:ZJSY/ZJSY-SAS"
+    ],
+    "ZLIC": [
+      "position:ZLHW/ZLIC-APP"
+    ],
+    "ZLLL": [
+      "position:ZLHW/ZLLL-APP",
+      "position:ZLLL/ZLLL",
+      "position:ZLLL/ZLLL-LZC",
+      "position:ZLLL/ZLLL-LZN",
+      "position:ZLLL/ZLLL-LZN1",
+      "position:ZLLL/ZLLL-LZS",
+      "position:ZLLL/ZLLL-LZS1",
+      "position:ZLLL/ZLLL-LZS2"
+    ],
+    "ZLXN": [
+      "position:ZLHW/ZLXN-APP"
+    ],
+    "ZLXY": [
+      "position:ZLHW/ZLXY-APP",
+      "position:ZLXY/ZLXY",
+      "position:ZLXY/ZLXY-XAS"
+    ],
+    "ZPJH": [
+      "position:ZPKM/ZPJH-APP"
+    ],
+    "ZPLJ": [
+      "position:ZPKM/ZPLJ-APP"
+    ],
+    "ZPPP": [
+      "position:ZPKM/ZPPP-APP",
+      "position:ZPPP/ZPPP",
+      "position:ZPPP/ZPPP-KME",
+      "position:ZPPP/ZPPP-KME1",
+      "position:ZPPP/ZPPP-KME2",
+      "position:ZPPP/ZPPP-KMW",
+      "position:ZPPP/ZPPP-KMW1"
+    ],
+    "ZUCK": [
+      "position:ZPKM/ZUCK-APP"
+    ],
+    "ZUGY": [
+      "position:ZPKM/ZUGY-APP",
+      "position:ZUGY/ZUGY",
+      "position:ZUGY/ZUGY-GYE"
+    ],
+    "ZULS": [
+      "position:ZPKM/ZULS-APP",
+      "position:ZULS/ZULS",
+      "position:ZULS/ZULS-LSE"
+    ],
+    "ZULZ": [
+      "position:ZPKM/ZULZ-APP"
+    ],
+    "ZUUU": [
+      "position:ZPKM/ZUUU-APP",
+      "position:ZUUU/ZUUU",
+      "position:ZUUU/ZUUU-CDE",
+      "position:ZUUU/ZUUU-CDG",
+      "position:ZUUU/ZUUU-CDN",
+      "position:ZUUU/ZUUU-CDN1",
+      "position:ZUUU/ZUUU-CDS",
+      "position:ZUUU/ZUUU-CDW",
+      "position:ZUUU/ZUUU-CDC"
+    ],
+    "ZSAM": [
+      "position:ZSAM/ZSAM",
+      "position:ZSAM/ZSAM-XMS",
+      "position:ZSHA/ZSAM-APP"
+    ],
+    "ZSCN": [
+      "position:ZSCN/ZSCN",
+      "position:ZSCN/ZSCN-NCE",
+      "position:ZSHA/ZSCN-APP"
+    ],
+    "ZSCG": [
+      "position:ZSHA/ZSCG-APP"
+    ],
+    "ZSFZ": [
+      "position:ZSHA/ZSFZ-APP"
+    ],
+    "ZSHC": [
+      "position:ZSHA/ZSHC-APP"
+    ],
+    "ZSJN": [
+      "position:ZSHA/ZSJN-APP",
+      "position:ZSJN/ZSJN",
+      "position:ZSJN/ZSJN-JNE"
+    ],
+    "ZSNB": [
+      "position:ZSHA/ZSNB-APP"
+    ],
+    "ZSNJ": [
+      "position:ZSHA/ZSNJ-APP"
+    ],
+    "ZSOF": [
+      "position:ZSHA/ZSOF-APP",
+      "position:ZSOF/ZSOF",
+      "position:ZSOF/ZSOF-HFN"
+    ],
+    "ZSQD": [
+      "position:ZSHA/ZSQD-APP",
+      "position:ZSQD/ZSQD",
+      "position:ZSQD/ZSQD-QDH"
+    ],
+    "ZSQZ": [
+      "position:ZSHA/ZSQZ-APP"
+    ],
+    "ZSSS": [
+      "position:ZSHA/ZSSS-APP",
+      "position:ZSHA/ZSSS_E-APP",
+      "position:ZSHA/ZSSS_F-APP",
+      "position:ZSHA/ZSSS_PF-APP",
+      "position:ZSHA/ZSSS_S-APP",
+      "position:ZSHA/ZSSS_W-APP",
+      "position:ZSSS/ZSSS",
+      "position:ZSSS/ZSSS-SHC",
+      "position:ZSSS/ZSSS-SHC1",
+      "position:ZSSS/ZSSS-SHE",
+      "position:ZSSS/ZSSS-SHE1",
+      "position:ZSSS/ZSSS-SHS",
+      "position:ZSSS/ZSSS-SHS1",
+      "position:ZSSS/ZSSS-SHS2",
+      "position:ZSSS/ZSSS-SHW",
+      "position:ZSSS/ZSSS-SHW1",
+      "position:ZSSS/ZSSS-SHW2"
+    ],
+    "ZSWX": [
+      "position:ZSHA/ZSWX-APP"
+    ],
+    "ZSWZ": [
+      "position:ZSHA/ZSWZ-APP"
+    ],
+    "ZSYT": [
+      "position:ZSHA/ZSYT-APP"
+    ],
+    "ZWAK": [
+      "position:ZWUQ/ZWAK-APP"
+    ],
+    "ZWWW": [
+      "position:ZWUQ/ZWWW-APP",
+      "position:ZWWW/ZWWW",
+      "position:ZWWW/ZWWW-WUE",
+      "position:ZWWW/ZWWW-WUS",
+      "position:ZWWW/ZWWW-WUS1",
+      "position:ZWWW/ZWWW-WUW",
+      "position:ZWWW/ZWWW-WUW1"
+    ],
+    "ZYHB": [
+      "position:ZYHB/ZYHB",
+      "position:ZYHB/ZYHB-HBE",
+      "position:ZYHB/ZYHB-HBE1",
+      "position:ZYHB/ZYHB-HBE2",
+      "position:ZYHB/ZYHB-HBW",
+      "position:ZYSH/ZYHB-APP"
+    ],
+    "ZYCC": [
+      "position:ZYSH/ZYCC-APP"
+    ],
+    "ZYTL": [
+      "position:ZYSH/ZYTL-APP",
+      "position:ZYTL/ZYTL",
+      "position:ZYTL/ZYTL-DLE",
+      "position:ZYTL/ZYTL-DLN",
+      "position:ZYTL/ZYTL-DLS",
+      "position:ZYTL/ZYTL-DLW"
+    ],
+    "ZYTX": [
+      "position:ZYSH/ZYTX-APP",
+      "position:ZYTX/ZYTX",
+      "position:ZYTX/ZYTX-SYN",
+      "position:ZYTX/ZYTX-SYN1",
+      "position:ZYTX/ZYTX-SYS",
+      "position:ZYTX/ZYTX-SYW"
+    ],
+    "ULLL": [
+      "position:ULLL/ULLL",
+      "position:ULLL/ULLL-R",
+      "position:ULLL/ULLL-R1",
+      "position:ULLL/ULLL-R2",
+      "position:ULLL/ULLL-R3",
+      "position:ULLL/ULLL-R4",
+      "position:ULLL/ULLL-R5",
+      "position:ULLL/ULLL-R6",
+      "position:ULLL/ULLL-APP",
+      "position:ULLL/ULLL-SW"
+    ],
+    "ULLI": [
+      "position:ULLL/ULLI-APP"
+    ],
+    "UMKK": [
+      "position:ULLL/UMKK"
+    ],
+    "BOS": [
+      "position:KZBW/KZBW"
+    ]
+  },
+  "airportPrefixes": {},
   "sectors": {
     "sector:EKDK/EKDK": {
       "volumes": [

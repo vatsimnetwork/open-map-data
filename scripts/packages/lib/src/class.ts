@@ -1,5 +1,5 @@
 import type {
-    AirportCompiled, Country,
+    AirportCompiled,
     DatafeedV3, DatafeedV4, DatafeedV4Controller,
     Division,
     PositionDefinitionCompiled,
@@ -8,8 +8,11 @@ import type {
 } from "shared/types";
 import {defu} from "defu";
 import {OpenMapDataError} from "./utils/error.ts";
-import {fetchDatafeed} from "./utils/datafeed.ts";
-import {getAirportsPrefixesMap, getPositionsPrefixesMap, init} from "./utils/init.ts";
+import {fetchDatafeed, setDatafeed} from "./utils/datafeed.ts";
+import {init} from "./utils/init.ts";
+import type {MapStorage} from "./utils/storage.ts";
+import type {PrefixIndexes} from "../../shared/prefixes.ts";
+import {getAirportsPrefixesMap, getPositionsPrefixesMap} from "./utils/prefixes.ts";
 
 import {getAirportCountry, getAirportOwnership, getActiveRunways, mapController, mapControllers, type ControllerMapping} from "./utils/mapping.ts";
 import {getVolumesForSector} from "./utils/volumes.ts";
@@ -25,7 +28,7 @@ type MaybePromise<T> = T | PromiseLike<T>;
 export interface DataResult {
     version: string
     airports: Record<string, AirportCompiled>
-    data: {
+    data: Partial<PrefixIndexes> & {
         divisions: Record<string, Division>
         positions: Record<string, PositionDefinitionCompiled>
         sectors: Record<string, SectorCompiled>
@@ -53,25 +56,7 @@ export interface OpenMapDataOptions {
      * @description Required unless using localConfig or browserIDBCache.
      * @note This option is designed such way so you don't store everything in memory - you shall use Redis/anything else (SSR) or IDB/API (CSR) so you don't store unnecessary data
      */
-    dataGet?: {
-        version: string
-        /** Return the application's current mapping by callsign. Takes precedence over the built-in cache. */
-        getMapData?: (callsigns: string[]) => MaybePromise<ReadonlyMap<string, ControllerMapping>>
-        getCountries: () => Country[]
-        getAirport: (key: string) => MaybePromise<AirportCompiled | null | undefined>
-        getAirportByPrefix: (prefix: string) => MaybePromise<AirportCompiled | null | undefined>
-        getAirports: () => MaybePromise<AirportCompiled[]>
-        getDivision: (key: string) => MaybePromise<Division | null | undefined>
-        getDivisions: () => MaybePromise<Division[]>
-        getPosition: (key: string) => MaybePromise<PositionDefinitionCompiled | null | undefined>
-        getPositions: (ids?: string[]) => MaybePromise<PositionDefinitionCompiled[]>
-        /** All positions sharing the part before the first underscore, e.g. BOS, BOS_1 and BOS_11. */
-        getPositionsByPrefix: (prefix: string) => MaybePromise<PositionDefinitionCompiled[]>
-        getSector: (key: string) => MaybePromise<SectorCompiled | null | undefined>
-        getSectors: (ids?: string[]) => MaybePromise<SectorCompiled[]>
-        getVolume: (key: string) => MaybePromise<VolumeCompiled | null | undefined>
-        getVolumes: () => MaybePromise<VolumeCompiled[]>
-    }
+    dataGet?: MapStorage
     /**
      * @description This method can ONLY be used on server side, and will have no effect when used in browser. This method will also do nothing if there is nothing to update
      * @note This is a placeholder yet
@@ -102,12 +87,12 @@ export interface OpenMapDataOptions {
      */
     datafeedVersion?: 3 | 4;
     /**
-     * @description Will automatically fetch datafeed according to a version set in datafeedVersion.
+     * @description Fetch the datafeed on the server during init(). Omit for manual updates via setDatafeed().
      * @default false
      */
     autoFetchDatafeed?: boolean | {
         /**
-         * @description Will automatically update datafeed (server side only). On client side you must use datafeed function
+         * @description Poll after the initial server fetch. Set to false for a single fetch.
          * @default true when this object is set to anything other than undefined. When false or client-side, interval will be used to check data from datafeed function
          */
         autoUpdate?: boolean;
@@ -122,7 +107,7 @@ export interface OpenMapDataOptions {
         onFetch?: (data: DatafeedV4 | DatafeedV3) => MaybePromise<unknown>
     }
     /**
-     * @description pass datafeed manually
+     * @description Optional initial provider, read on init() and explicit fetchDatafeed() calls only. Prefer setDatafeed() for updates.
      */
     datafeed?: () => RequiredDatafeed;
     /**
@@ -230,6 +215,8 @@ export function initOpenMapData(options: OpenMapDataOptions) {
             getPositionsPrefixesMap: callUtil({state}, getPositionsPrefixesMap),
             getAirportsPrefixesMap: callUtil({state}, getAirportsPrefixesMap),
         },
+        /** Replace controllers and ATIS synchronously and invalidate the cached mapping. */
+        setDatafeed: callUtil({state}, setDatafeed),
         fetchDatafeed: callUtil({state}, fetchDatafeed),
         mapController: callUtil({state}, mapController),
         mapControllers: callUtil({state}, mapControllers),

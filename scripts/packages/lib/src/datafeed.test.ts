@@ -2,7 +2,7 @@ import {afterEach, beforeEach, expect, it, vi} from "vitest";
 import {initOpenMapData, type OpenMapDataOptions} from "./index.ts";
 import {OpenMapDataError} from "./utils/error.ts";
 
-const dataGet = {} as OpenMapDataOptions['dataGet']
+const dataGet = {version: '1', get: () => []} satisfies OpenMapDataOptions['dataGet']
 const feed = {controllers: [], atis: []}
 const response = () => Response.json(feed)
 let instance: ReturnType<typeof initOpenMapData>
@@ -19,7 +19,7 @@ afterEach(() => {
     vi.restoreAllMocks()
 })
 
-it('polls the local provider in the browser and when autoUpdate is false', async () => {
+it('reads the local provider once without polling', async () => {
     const datafeed = vi.fn(() => feed)
     for (const browser of [false, true]) {
         if (browser) vi.stubGlobal('window', {})
@@ -27,15 +27,59 @@ it('polls the local provider in the browser and when autoUpdate is false', async
         await instance.init()
         expect(datafeed).toHaveBeenCalledTimes(1)
         await vi.advanceTimersByTimeAsync(100)
-        expect(datafeed).toHaveBeenCalledTimes(2)
+        expect(datafeed).toHaveBeenCalledTimes(1)
+        expect(vi.getTimerCount()).toBe(0)
         instance.destroy()
         expect(vi.getTimerCount()).toBe(0)
         datafeed.mockClear()
     }
 })
 
+it('supports manual updates without a provider, network requests or timers', async () => {
+    const request = vi.fn()
+    vi.stubGlobal('fetch', request)
+    for (const browser of [false, true]) {
+        if (browser) vi.stubGlobal('window', {})
+        instance = initOpenMapData({dataGet})
+        await instance.init()
+        expect(await instance.mapControllers()).toEqual([])
+        expect(() => instance.setDatafeed({...feed, atis: null!})).toThrow('Invalid datafeed')
+        instance.setDatafeed(feed)
+        expect(vi.getTimerCount()).toBe(0)
+        expect(request).not.toHaveBeenCalled()
+        instance.destroy()
+        expect(() => instance.setDatafeed(feed)).toThrow(OpenMapDataError)
+    }
+})
+
+it('fetches once without a timer when autoUpdate is disabled', async () => {
+    const request = vi.fn(response)
+    vi.stubGlobal('fetch', request)
+    instance = initOpenMapData({dataGet, autoFetchDatafeed: {autoUpdate: false}})
+    await instance.init()
+    expect(request).toHaveBeenCalledTimes(1)
+    expect(vi.getTimerCount()).toBe(0)
+    await instance.fetchDatafeed()
+    expect(request).toHaveBeenCalledTimes(2)
+})
+
+it('keeps a manual update when an earlier fetch finishes late', async () => {
+    const pending = Promise.withResolvers<Response>()
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(response()).mockReturnValueOnce(pending.promise))
+    const onFetch = vi.fn()
+    instance = initOpenMapData({dataGet, autoFetchDatafeed: {autoUpdate: false, onFetch}})
+    await instance.init()
+    const refresh = instance.fetchDatafeed()
+    await Promise.resolve()
+    instance.setDatafeed(feed)
+    pending.resolve(Response.json({controllers: [{callsign: 'OLD_CTR'}], atis: []}))
+    await refresh
+    expect(await instance.mapControllers()).toEqual([])
+    expect(onFetch).toHaveBeenCalledTimes(1)
+})
+
 it('rejects invalid settings without starting a timer', async () => {
-    for (const options of [{}, {datafeed: () => feed, autoFetchDatafeed: true}, {autoFetchDatafeed: {interval: 0}}]) {
+    for (const options of [{datafeed: () => feed, autoFetchDatafeed: true}, {autoFetchDatafeed: {interval: 0}}]) {
         instance = initOpenMapData({dataGet, ...options})
         await expect(instance.init()).rejects.toThrow()
         expect(vi.getTimerCount()).toBe(0)
@@ -43,7 +87,7 @@ it('rejects invalid settings without starting a timer', async () => {
     }
     vi.stubGlobal('window', {})
     instance = initOpenMapData({dataGet, autoFetchDatafeed: true})
-    await expect(instance.init()).rejects.toThrow('datafeed')
+    await expect(instance.init()).rejects.toThrow('setDatafeed')
 })
 
 it('isolates callback failures and continues polling without waiting for callbacks', async () => {
@@ -118,6 +162,6 @@ it('blocks duplicate instances and ignores late responses after destroy', async 
     pending.resolve(response())
     await expect(init).rejects.toThrow(OpenMapDataError)
     expect(onFetch).not.toHaveBeenCalled()
-    expect(vi.getTimerCount()).toBe(1)
+    expect(vi.getTimerCount()).toBe(0)
     expect(() => initOpenMapData({})).toThrow('destroy()')
 })

@@ -1,10 +1,13 @@
+import {getOne, getMany} from "./storage.ts";
 import type {
     AirportCompiled, DatafeedV4Controller, Division, PositionDefinitionCompiled,
     SectorCompiled,
 } from "shared/types";
 import {assertActive, type OpenMapDataState, type StoredDatafeed, type RunwayConfig} from "../class.ts";
 import {matchesRunway, matchesTime, runwayRules, selectRunways} from "./runways.ts";
-import {basePrefix, matchPositions, splitCallsign} from "./callsign.ts";
+import {basePrefix} from "../../../shared/prefixes.ts";
+import {getAirportByPrefix, positionPrefixes} from "./prefixes.ts";
+import {matchPositions, splitCallsign} from "./callsign.ts";
 import {activeRule, addMode, distributeSectors, extraSectorIds, ownershipRules, type Owners} from "./ownership.ts";
 
 export interface ControllerMapping {
@@ -29,7 +32,7 @@ export function getAirportCountry(this: OpenMapDataState, icao: string): string 
     const source = this.dataGet!
     if (this.countries?.version !== source.version) {
         const prefixes = new Map<string, string>()
-        for (const country of source.getCountries()) {
+        for (const country of source.countries ?? []) {
             for (const prefix of country.prefixes) prefixes.set(prefix.toUpperCase(), country.name)
         }
         this.countries = {version: source.version, prefixes}
@@ -43,14 +46,14 @@ export function getAirportCountry(this: OpenMapDataState, icao: string): string 
 
 /** Loads sectors currently in effect for positions explicitly linked to the airport. These sectors provide the fallback runway rules. */
 async function airportSectors(source: DataGet, icao: string) {
-    const airport = await source.getAirport(icao)
+    const airport = await getOne(source, 'airports', icao)
     const refs = airport?.resolvedPositions ?? []
     if (!refs.length) return []
-    const positions = await source.getPositions(refs.map(ref => ref.id))
+    const positions = await getMany(source, 'positions', refs.map(ref => ref.id))
     const ids = [...new Set(positions.flatMap(position => position.sectors))]
     if (!ids.length) return []
     const now = new Date()
-    return (await source.getSectors(ids)).filter(sector => matchesTime(sector, now))
+    return (await getMany(source, 'sectors', ids)).filter(sector => matchesTime(sector, now))
 }
 
 /** Determines active runways from explicit settings, ATIS or the rules of linked sectors. */
@@ -65,11 +68,11 @@ export async function getActiveRunways(this: OpenMapDataState, icao: string, opt
 /** Looks up the airport by ICAO and checks for longer configured prefixes that match the callsign. */
 async function matchAirport(source: DataGet, prefix: string) {
     const icao = prefix.slice(0, 4)
-    const airport = icao.length === 4 ? await source.getAirport(icao) : undefined
+    const airport = icao.length === 4 ? await getOne(source, 'airports', icao) : undefined
     // A longer configured alias can override the ICAO at the start of the callsign.
     let alias = prefix
     while (alias && (!airport || alias.length > icao.length)) {
-        const match = await source.getAirportByPrefix(alias)
+        const match = await getAirportByPrefix(source, alias)
         if (match) return match
         const separator = alias.lastIndexOf('_')
         if (separator < 0) break
@@ -80,9 +83,16 @@ async function matchAirport(source: DataGet, prefix: string) {
 
 /** Loads each base prefix once, reusing groups already fetched for the target controller. */
 async function loadPositions(source: DataGet, prefixes: Set<string>, groups = new Map<string, PositionDefinitionCompiled[]>()) {
-    await Promise.all([...prefixes].map(async prefix => {
-        if (!groups.has(prefix)) groups.set(prefix, await source.getPositionsByPrefix(prefix))
-    }))
+    const missing = [...prefixes].filter(prefix => !groups.has(prefix))
+    if (!missing.length) return groups
+    const index = await positionPrefixes(source)
+    const ids = new Set(missing.flatMap(prefix => index[prefix] ?? []))
+    const positions = ids.size ? await getMany(source, 'positions', [...ids]) : []
+    const byId = new Map(positions.map(position => [position.id, position]))
+    for (const prefix of missing) {
+        const matches = (index[prefix] ?? []).map(id => byId.get(id)).filter(position => position !== undefined)
+        groups.set(prefix, matches)
+    }
     return groups
 }
 
@@ -156,7 +166,7 @@ async function findCompetitors(
     }
     const targetPositions = target?.positions ?? []
     for (const position of targetPositions) ids.delete(position.id)
-    const candidates = ids.size ? await source.getPositions([...ids]) : []
+    const candidates = ids.size ? await getMany(source, 'positions', [...ids]) : []
     const prefixes = new Set([...targetPositions, ...candidates].flatMap(item => item.prefixes.map(basePrefix)))
     const online = new Set(controllers.map(controller => basePrefix(controller.callsign)))
     const needed = new Set([...prefixes].filter(prefix => online.has(prefix)))
@@ -172,7 +182,7 @@ async function findCompetitors(
 /** Load scheduled sectors first, then include additional sectors announced in ATIS. */
 async function loadSectors(source: DataGet, matches: ControllerMatch[], now: Date) {
     const sectorIds = new Set(matches.flatMap(match => match.positions.flatMap(position => position.sectors)))
-    const sectors = sectorIds.size ? await source.getSectors([...sectorIds]) : []
+    const sectors = sectorIds.size ? await getMany(source, 'sectors', [...sectorIds]) : []
     const timed = sectors.filter(sector => matchesTime(sector, now))
     const codes = new Set(timed.map(sector => sector.division))
     // An extension can originate at a position or airport with no sectors of its own.
@@ -183,15 +193,12 @@ async function loadSectors(source: DataGet, matches: ControllerMatch[], now: Dat
         }
         if (airport && !positions.length) codes.add(airport.division)
     }
-    const divisions = new Map<string, Division>()
-    await Promise.all([...codes].map(async code => {
-        const division = await source.getDivision(code)
-        if (division) divisions.set(code, division)
-    }))
+    const records = codes.size ? await getMany(source, 'divisions', [...codes]) : []
+    const divisions = new Map(records.map(division => [division.code, division]))
 
     const extraIds = extraSectorIds(divisions, matches.map(match => match.controller), sectorIds)
     if (extraIds.length) {
-        const extra = await source.getSectors(extraIds)
+        const extra = await getMany(source, 'sectors', extraIds)
         timed.push(...extra.filter(sector => matchesTime(sector, now)))
     }
     return {timed, divisions}
@@ -231,7 +238,7 @@ export async function getSectorVolumeIds(
     }
 
     // A volume request only needs the owners of this sector, not a full render pass.
-    const division = await source.getDivision(sector.division)
+    const division = await getOne(source, 'divisions', sector.division)
     if (!division) return sector.volumes
     const divisions = new Map([[division.code, division]])
     const hasOverrides = [...ownershipRules(sector, divisions)].some(({volumes}) => volumes)
@@ -308,10 +315,10 @@ export async function getAirportOwnership(this: OpenMapDataState, icao: string, 
     const code = icao.toUpperCase()
     const source = this.dataGet!
     const feed = this.datafeed!
-    const airport = await source.getAirport(code)
+    const airport = await getOne(source, 'airports', code)
     if (!airport) return []
     const [mappings, division] = await Promise.all([
-        getMapData(this, feed, options), source.getDivision(airport.division),
+        getMapData(this, feed, options), getOne(source, 'divisions', airport.division),
     ])
     const divisions = new Map<string, Division>()
     if (division) divisions.set(division.code, division)

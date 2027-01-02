@@ -8,11 +8,6 @@ export function splitCallsign(callsign: string) {
     return {prefix: code.slice(0, separator), suffix: code.slice(separator + 1)}
 }
 
-/** Returns the shared lookup key for callsigns and position prefixes such as BOS_11. */
-export function basePrefix(value: string) {
-    return value.split('_')[0].toUpperCase()
-}
-
 /** Checks suffix and frequency, keeping the longest matching prefixes and excluding descendants of a matching parent. */
 export function matchPositions(controller: DatafeedV4Controller, candidates: PositionDefinitionCompiled[]) {
     const {prefix, suffix} = splitCallsign(controller.callsign)

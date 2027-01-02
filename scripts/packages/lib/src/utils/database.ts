@@ -1,8 +1,10 @@
+import {buildAirportPrefixes, buildPositionPrefixes} from "../../../shared/prefixes.ts";
 import Dexie, {type Table} from "dexie";
-import type {AirportCompiled, Country, Division, PositionDefinitionCompiled, SectorCompiled, VolumeCompiled} from "shared/types";
-import type {DataResult, OpenMapDataOptions} from "../class.ts";
+import type {AirportCompiled, Division, PositionDefinitionCompiled, SectorCompiled, VolumeCompiled} from "shared/types";
+import {createMapMetadata, type MapDataTypes, type MapStorage} from "./storage.ts";
+import type {DataResult} from "../class.ts";
 
-type Metadata = {version: string, countries: Country[]}
+type Metadata = ReturnType<typeof createMapMetadata>
 type CombinedEntry = {key: string, volume: VolumeCompiled, used: number}
 
 export class MapDatabase extends Dexie {
@@ -14,7 +16,7 @@ export class MapDatabase extends Dexie {
     volumes!: Table<VolumeCompiled, string>
     combined!: Table<CombinedEntry, string>
 
-    /** Defines the IndexedDB tables and Dexie indexes. Version 2 adds airport prefix lookups. */
+    /** Version 3 replaces raw multi-entry indexes with the same compact lookup tables as the compiler. */
     constructor() {
         super('vatsim-map-data')
         this.version(1).stores({
@@ -22,18 +24,23 @@ export class MapDatabase extends Dexie {
             sectors: 'id', volumes: 'id', combined: 'key,used',
         })
         this.version(2).stores({airports: 'icao,*prefixes'})
+        this.version(3).stores({airports: 'icao', positions: 'id'}).upgrade(async transaction => {
+            const metadata = transaction.table('metadata')
+            if (!await metadata.get('map')) return
+            await metadata.update('map', {
+                positionPrefixes: buildPositionPrefixes(await transaction.table('positions').toArray()),
+                airportPrefixes: buildAirportPrefixes(await transaction.table('airports').toArray()),
+            })
+        })
     }
 
     /** Replaces the map in one transaction or opens the saved version. Returns dataGet methods for targeted lookups. */
-    async loadMap(data?: DataResult): Promise<OpenMapDataOptions['dataGet']> {
+    async loadMap(data?: DataResult): Promise<MapStorage | undefined> {
         const tables = [this.metadata, this.airports, this.divisions, this.positions, this.sectors, this.volumes]
         const metadata = await this.transaction('rw', tables, async () => {
             if (!data) return this.metadata.get('map')
             const divisions = Object.values(data.data.divisions)
-            const info = {
-                version: data.version,
-                countries: divisions.flatMap(division => division.countries ?? []),
-            }
+            const info = createMapMetadata(data)
             // Replace the entire snapshot so deleted records cannot survive a map update.
             for (const table of tables) await table.clear()
             await this.airports.bulkPut(Object.values(data.airports))
@@ -45,26 +52,19 @@ export class MapDatabase extends Dexie {
             return info
         })
         if (!metadata) return
+        const tablesByType: {[K in keyof MapDataTypes]: Table<MapDataTypes[K], string>} = {
+            airports: this.airports,
+            divisions: this.divisions,
+            positions: this.positions,
+            sectors: this.sectors,
+            volumes: this.volumes,
+        }
         return {
-            version: metadata.version,
-            getCountries: () => metadata.countries,
-            getAirport: key => this.airports.get(key),
-            getAirportByPrefix: prefix => this.airports.where('prefixes').equalsIgnoreCase(prefix).first(),
-            getAirports: () => this.airports.toArray(),
-            getDivision: key => this.divisions.get(key),
-            getDivisions: () => this.divisions.toArray(),
-            getPosition: key => this.positions.get(key),
-            getPositions: async ids => ids
-                ? (await this.positions.bulkGet(ids)).filter(position => position !== undefined)
-                : this.positions.toArray(),
-            getPositionsByPrefix: prefix => this.positions.where('prefixes').equalsIgnoreCase(prefix)
-                .or('prefixes').startsWithIgnoreCase(prefix + '_').distinct().toArray(),
-            getSector: key => this.sectors.get(key),
-            getSectors: async ids => ids
-                ? (await this.sectors.bulkGet(ids)).filter(sector => sector !== undefined)
-                : this.sectors.toArray(),
-            getVolume: key => this.volumes.get(key),
-            getVolumes: () => this.volumes.toArray(),
+            ...metadata,
+            get(type, keys) {
+                const table = tablesByType[type]
+                return keys ? table.bulkGet(keys) : table.toArray()
+            },
         }
     }
 

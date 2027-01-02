@@ -1,3 +1,4 @@
+import {buildAirportPrefixes, buildPositionPrefixes} from "shared/prefixes.ts";
 import {join} from "node:path";
 import {existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync} from "node:fs";
 import type {
@@ -226,6 +227,8 @@ export function compileAllSet(settings: CompileSettings = {}) {
         writeFileSync('dist/data.json', JSON.stringify({
             divisions: context.divisions,
             positions: context.positions,
+            positionPrefixes: buildPositionPrefixes(Object.values(context.positions)),
+            airportPrefixes: buildAirportPrefixes(Object.values(context.airports)),
             sectors: context.sectors,
         }, undefined, 2))
 
